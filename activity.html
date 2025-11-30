@@ -332,11 +332,10 @@
 </head>
 <body>
 
-    <!-- Sidebar -->
     <aside class="sidebar">
         <div class="sidebar-header">
             <i class="ph ph-code"></i>
-            <h1>Engenharia Soft.</h1>
+            <h1>Engenharia de Software Interativa</h1>
         </div>
         
         <nav class="sidebar-nav">
@@ -347,6 +346,9 @@
             <div class="nav-category">Teoria Geral</div>
             <a href="fundamentals.html" class="nav-link">
                 <i class="ph ph-book-open"></i> <span>Fundamentos</span>
+            </a>
+            <a href="requirements.html" class="nav-link">
+                <i class="ph ph-list-checks"></i> <span>Requisitos</span>
             </a>
 
             <div class="nav-category">Processos</div>
@@ -359,6 +361,7 @@
             <a href="scrum.html" class="nav-link">
                 <i class="ph ph-arrows-clockwise"></i> <span>Agile / Scrum</span>
             </a>
+            <!-- Link Ativo -->
             <a href="xp.html" class="nav-link">
                 <i class="ph ph-lightning"></i> <span>XP (Extreme)</span>
             </a>
@@ -370,7 +373,9 @@
             <a href="usecase.html" class="nav-link">
                 <i class="ph ph-users-three"></i> <span>Casos de Uso</span>
             </a>
-            <!-- Link Ativo -->
+            <a href="expanded-usecase.html" class="nav-link">
+                <i class="ph ph-file-text"></i> <span>Caso de Uso Exp.</span>
+            </a>
             <a href="activity.html" class="nav-link active">
                 <i class="ph ph-git-commit"></i> <span>Atividades</span>
             </a>
@@ -521,7 +526,7 @@
                         <rect id="s-act1" x="140" y="130" width="120" height="40" class="node-action" />
                         <text x="200" y="150" class="node-text">Receber Pedido</text>
                         <path id="s-dec" d="M500 220 L520 240 L500 260 L480 240 Z" class="node-decision" />
-                        <text x="550" y="240" fill="#94a3b8" font-size="11">Estoque?</text>
+                        <text x="480" y="240" fill="#94a3b8" font-size="11">Estoque?</text>
                         <rect id="s-act2" x="440" y="290" width="120" height="40" class="node-action" />
                         <text x="500" y="310" class="node-text">Enviar Produto</text>
                         <path id="s-sig1" d="M140,370 L245,370 L260,390 L245,410 L140,410 Z" class="node-signal-send" />
@@ -560,7 +565,7 @@
                                 <text x="200" y="90" class="node-text">Soma=0, i=1</text>
                                 
                                 <path id="alg-dec" d="M200 150 L220 170 L200 190 L180 170 Z" class="node-decision" />
-                                <text x="150" y="170" fill="#94a3b8" font-size="11">i <= N?</text>
+                                <text x="180" y="170" fill="#94a3b8" font-size="11">i <= N?</text>
                                 
                                 <rect id="alg-calc" x="140" y="230" width="120" height="40" class="node-action" />
                                 <text x="200" y="250" class="node-text">Soma = Soma + i</text>
