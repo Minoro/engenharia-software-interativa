@@ -1,0 +1,151 @@
+.text-purple { color: var(--color-purple); }
+.text-blue { color: var(--color-blue); }
+.text-green { color: var(--color-green); }
+
+/* Anatomy Section */
+.seq-anatomy-container {
+    display: flex; flex-direction: column; gap: 2rem; align-items: center; margin-bottom: 3rem;
+}
+@media(min-width: 900px) {
+    .seq-anatomy-container { flex-direction: row; align-items: flex-start; justify-content: center; }
+}
+
+.seq-visual-box {
+    width: 400px; height: 300px; background: white; border: 2px dashed #94a3b8;
+    border-radius: 0.5rem; position: relative; box-shadow: var(--shadow-lg);
+    flex-shrink: 0;
+}
+
+.seq-info-panel {
+    flex: 1; min-width: 300px; background: var(--bg-sidebar); color: white;
+    padding: 2rem; border-radius: 1rem; text-align: center;
+    display: flex; flex-direction: column; justify-content: center; min-height: 300px;
+    box-shadow: var(--shadow-lg);
+}
+.seq-icon-main { font-size: 4rem; margin-bottom: 1rem; color: var(--color-purple); transition: transform 0.3s; }
+.seq-info-title { font-weight: 700; font-size: 1.5rem; margin-bottom: 1rem; }
+.seq-info-desc { font-size: 1rem; color: #cbd5e1; line-height: 1.6; }
+
+/* SVG Styles */
+.obj-box { fill: white; stroke: var(--text-primary); stroke-width: 2; rx: 4; cursor: pointer; transition: fill 0.3s; }
+.obj-box:hover { fill: var(--color-purple-light); stroke: var(--color-purple); }
+
+.obj-text { font-size: 12px; font-weight: 700; text-anchor: middle; pointer-events: none; fill: var(--text-primary); }
+
+.lifeline { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 5,5; }
+
+.activation-bar { fill: white; stroke: var(--text-primary); stroke-width: 1; cursor: pointer; transition: all 0.3s; }
+.activation-bar:hover { fill: var(--color-blue-light); stroke: var(--color-blue); }
+
+.msg-line { stroke: var(--text-primary); stroke-width: 1.5; cursor: pointer; }
+.msg-line:hover { stroke: var(--color-orange); stroke-width: 2; }
+
+.self-call-path { fill: none; stroke: var(--text-primary); stroke-width: 1.5; cursor: pointer; }
+.self-call-path:hover { stroke: var(--color-purple); stroke-width: 2; }
+
+.msg-text { font-size: 11px; fill: var(--text-primary); text-anchor: middle; background: white; }
+
+/* Glossary Grid */
+.anat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 3rem; }
+.anat-item { 
+    text-align: center; padding: 1rem; border: 1px solid var(--border-color); 
+    border-radius: 0.5rem; transition: transform 0.2s; cursor: default; background: white;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.anat-item:hover { transform: translateY(-3px); border-color: var(--color-purple); }
+.anat-icon { height: 50px; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; width: 100%; }
+.anat-label { font-weight: bold; font-size: 0.85rem; color: var(--text-primary); }
+.anat-desc { font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem; }
+
+
+/* TABS */
+.tabs-header {
+    display: flex; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 2px solid rgba(255,255,255,0.1);
+}
+.tab-btn {
+    background: none; border: none; color: #94a3b8; padding: 0.75rem 1.5rem;
+    font-weight: 600; cursor: pointer; transition: all 0.2s; border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+}
+.tab-btn:hover { color: white; }
+.tab-btn.active { color: var(--color-blue); border-bottom-color: var(--color-blue); }
+
+.tab-content { display: none; animation: fadeIn 0.3s; width: 100%; }
+.tab-content.active { display: block; }
+
+/* Simulation Container */
+.sim-container {
+    background: #1e293b; border-radius: 1rem; padding: 2rem;
+    position: relative; overflow: hidden; min-height: 450px;
+    box-shadow: var(--shadow-lg); display: flex; flex-direction: column; align-items: center;
+}
+
+/* SIMULATION GRID: Visual & Code Side-by-Side */
+.sim-grid {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.sim-visual-col {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+@media (max-width: 1024px) {
+    .sim-visual-col { padding-bottom: 2rem; }
+}
+
+.sim-svg { width: 100%; max-width: 700px; height: 350px; }
+
+/* Sim Elements */
+.sim-obj { fill: #334155; stroke: #94a3b8; stroke-width: 2; }
+.sim-text { fill: white; font-weight: 600; font-size: 13px; text-anchor: middle; }
+.sim-lifeline { stroke: #475569; stroke-width: 1; stroke-dasharray: 4,4; }
+
+.sim-activation { 
+    fill: #3b82f6; stroke: #60a5fa; stroke-width: 1; opacity: 0; transition: opacity 0.5s; 
+}
+.sim-activation.active { opacity: 1; }
+
+.sim-message { 
+    stroke: #34d399; stroke-width: 2; opacity: 0; transition: opacity 0.5s; 
+}
+.sim-message.active { opacity: 1; }
+
+.sim-msg-text { 
+    fill: #34d399; font-size: 11px; opacity: 0; transition: opacity 0.5s; text-anchor: middle; 
+}
+.sim-msg-text.active { opacity: 1; }
+
+/* Fragment Styles (Loop/Alt) */
+.sim-frag-box {
+    fill: none; stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 0; opacity: 0.3;
+}
+.sim-frag-label {
+    fill: #e2e8f0; font-size: 10px; font-weight: bold; opacity: 0.5;
+}
+.sim-alt-divider {
+    stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 4,2; opacity: 0.3;
+}
+
+/* Stereotype Symbols */
+.stereo-boundary { fill: none; stroke: #94a3b8; stroke-width: 2; }
+.stereo-control { fill: none; stroke: #94a3b8; stroke-width: 2; }
+.stereo-entity { fill: none; stroke: #94a3b8; stroke-width: 2; }
+.stereo-actor-head { fill: none; stroke: #94a3b8; stroke-width: 2; }
+.stereo-actor-body { stroke: #94a3b8; stroke-width: 2; }
+
+.sim-controls { margin-top: 1rem; display: flex; gap: 1rem; }
+.sim-status { color: #cbd5e1; margin-bottom: 1.5rem; font-family: monospace; min-height: 1.2rem; text-align: center; }
+
+/* Cards de Mensagens */
+.msg-card {
+    border-left: 4px solid; padding: 1rem; background: white; border-radius: 0.5rem; box-shadow: var(--shadow-sm);
+}
+.msg-card h4 { font-weight: 700; margin-bottom: 0.5rem; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+.msg-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
