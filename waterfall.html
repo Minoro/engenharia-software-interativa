@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engenharia de Software - Modelo Cascata</title>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos Globais -->
+    <link rel="stylesheet" href="resources/css/style.css">
+
+    <style>
+        /* ==========================================================================
+           ESTILOS COMUNS / ESTRUTURAIS DA PÁGINA
+           ========================================================================== */
+        
+        /* Espaçamento e Utilitários de Layout */
+        .mt-header { margin-top: 1.5rem; }
+        .mb-header { margin-bottom: 0.5rem; }
+        .mb-section { margin-bottom: 3rem; }
+        .mb-small { margin-bottom: 1rem; }
+        .text-center { text-align: center; }
+        
+        /* Utilitários de Exibição */
+        .hidden { display: none !important; }
+        .block { display: block !important; }
+        .invisible { opacity: 0; pointer-events: none; }
+        .visible { opacity: 1; pointer-events: auto; }
+        
+        /* Tipografia Auxiliar */
+        .section-subtitle {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .text-desc-light {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .text-small-muted {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Botões de Navegação Específicos */
+        .next-section-container {
+            margin-top: 3rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* ==========================================================================
+           ESTILOS ESPECÍFICOS (MODELO CASCATA)
+           ========================================================================== */
+
+        /* Container da Simulação */
+        .waterfall-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+            margin-bottom: 3rem;
+        }
+        
+        /* Linha Vertical Conectora */
+        .waterfall-line { 
+            position: absolute; 
+            left: 3rem; 
+            top: 2rem; 
+            bottom: 2rem; 
+            width: 4px; 
+            background: var(--border-color);
+            z-index: 0; 
+        }
+        
+        /* Item da Fase (Caixa) */
+        .phase-item {
+            position: relative;
+            margin-left: 3rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid;
+            transition: all 0.5s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            z-index: 1; /* Fica acima da linha */
+        }
+        
+        /* Ponto (Bolinha numerada) */
+        .phase-dot {
+            position: absolute;
+            left: -3.6rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: white;
+            border: 4px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        /* --- Estados das Fases --- */
+        
+        /* Ativo (Fase Atual) */
+        .phase-active { 
+            border-color: var(--color-blue); 
+            background: white; 
+            opacity: 1; 
+            transform: translateX(0);
+        }
+        .phase-active .phase-dot { 
+            border-color: var(--color-blue); 
+            color: var(--text-primary); 
+        }
+        
+        /* Pendente (Futuro) */
+        .phase-pending { 
+            border-color: var(--border-color); 
+            background: #f1f5f9; 
+            opacity: 0.6; 
+            filter: grayscale(1); 
+        }
+        .phase-pending .phase-dot { 
+            border-color: #cbd5e1; 
+            color: var(--text-muted); 
+        }
+        
+        /* Concluído (Passado) */
+        .phase-done { 
+            border-color: var(--color-green); 
+            background: var(--color-green-light); 
+            opacity: 1; 
+        }
+        .phase-done .phase-dot { 
+            border-color: var(--color-green); 
+            background: var(--color-green-light); 
+            color: var(--color-green-dark); 
+        }
+
+        /* Texto da Fase */
+        .phase-title { font-weight: 700; font-size: 1rem; color: inherit; }
+        .phase-desc { font-size: 0.85rem; margin-top: 0.25rem; color: var(--text-secondary); }
+
+        /* Controles da Fase */
+        .phase-controls {
+            display: flex;
+            gap: 0.5rem;
+            transition: opacity 0.3s;
+        }
+        .phase-btn-text { font-size: 0.75rem; }
+        
+        /* Label "Final" */
+        .phase-label-final {
+            font-size: 0.75rem;
+            color: var(--color-green);
+            font-weight: 700;
+        }
+
+        /* --- Componentes de Aviso e Feedback --- */
+        
+        .waterfall-warning-banner {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            color: #92400e;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .warning-icon { font-size: 1.1rem; }
+
+        .error-explanation-box {
+            background-color: var(--color-red-light);
+            border-left: 4px solid var(--color-red);
+            color: #991b1b;
+            padding: 1.5rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin-bottom: 1.5rem;
+            animation: slideDown 0.3s ease-out;
+        }
+        .error-title { font-weight: 700; margin-bottom: 0.5rem; }
+        .error-desc { font-size: 0.9rem; margin-bottom: 1rem; }
+
+        .feedback-container {
+            text-align: center;
+            margin-top: 1.5rem;
+            animation: fadeIn 0.5s;
+        }
+        .feedback-badge {
+            display: inline-block;
+            background: var(--color-green-light);
+            color: var(--color-green-dark);
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* Cards de Prós e Contras */
+        .card-pros { background: var(--color-green-light); border-color: #dcfce7; }
+        .card-cons { background: var(--color-red-light); border-color: #fee2e2; }
+        
+        .pros-title { 
+            font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; color: var(--color-green-dark); 
+        }
+        .cons-title { 
+            font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; color: var(--color-red-dark); 
+        }
+        
+        .list-pros { color: #14532d; list-style: none; line-height: 1.6; }
+        .list-cons { color: #7f1d1d; list-style: none; line-height: 1.6; }
+        .list-item { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+        .list-icon { margin-top: 4px; }
+
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar de Navegação -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="ph ph-code"></i>
+            <h1>Engenharia de Software Interativa</h1>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-link">
+                <i class="ph ph-house"></i> <span>Início</span>
+            </a>
+            
+            <div class="nav-category">Teoria Geral</div>
+            <a href="fundamentals.html" class="nav-link">
+                <i class="ph ph-book-open"></i> <span>Fundamentos</span>
+            </a>
+            <a href="requirements.html" class="nav-link">
+                <i class="ph ph-list-checks"></i> <span>Requisitos</span>
+            </a>
+
+            <div class="nav-category">Processos</div>
+            <!-- Link Ativo -->
+            <a href="waterfall.html" class="nav-link active">
+                <i class="ph ph-steps"></i> <span>Modelo Cascata</span>
+            </a>
+            <a href="vmodel.html" class="nav-link">
+                <i class="ph ph-letter-circle-v"></i> <span>Modelo V</span>
+            </a>
+            <a href="scrum.html" class="nav-link">
+                <i class="ph ph-arrows-clockwise"></i> <span>Agile / Scrum</span>
+            </a>
+            <a href="xp.html" class="nav-link">
+                <i class="ph ph-lightning"></i> <span>XP (Extreme)</span>
+            </a>
+            
+            <div class="nav-category">Modelagem</div>
+            <a href="uml.html" class="nav-link">
+                <i class="ph ph-tree-structure"></i> <span>Diagrama Classes</span>
+            </a>
+            <a href="usecase.html" class="nav-link">
+                <i class="ph ph-users-three"></i> <span>Casos de Uso</span>
+            </a>
+            <a href="expanded-usecase.html" class="nav-link">
+                <i class="ph ph-file-text"></i> <span>Caso de Uso Exp.</span>
+            </a>
+            <a href="activity.html" class="nav-link">
+                <i class="ph ph-git-commit"></i> <span>Atividades</span>
+            </a>
+            <a href="sequence.html" class="nav-link">
+                <i class="ph ph-arrows-left-right"></i> <span>Sequência</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Feito por <a href="http://minoro.github.io/" target="_blank" rel="noopener noreferrer">André M. Fusioka</a>
+        </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="content">
+        <div class="container">
+            
+            <header class="section-header">
+                <h2 class="section-title">
+                    <span class="text-blue">Modelo Cascata</span>
+                    <i class="ph ph-drop text-blue"></i>
+                </h2>
+                <div class="card mt-header">
+                    <h3 class="mb-header font-weight-bold">Como Funciona?</h3>
+                    <p class="text-desc-light">
+                        O modelo Cascata (Waterfall) é o mais clássico dos processos dirigidos a planos. É um modelo sequencial linear onde o desenvolvimento flui constantemente para baixo, passando pelas fases de concepção, iniciação, análise, design, construção, testes, produção/implementação e manutenção. Uma fase <strong>deve ser completada e aprovada</strong> antes que a próxima comece.
+                    </p>
+                </div>
+            </header>
+
+            <div class="mb-section">
+                <h4 class="section-subtitle">Simulação Interativa</h4>
+                
+                <div class="waterfall-warning-banner">
+                    <i class="ph ph-warning warning-icon"></i>
+                    <span><strong>Desafio:</strong> Tente avançar o projeto. Observe o que acontece se você perceber um erro e tentar voltar para a fase anterior.</span>
+                </div>
+
+                <div class="waterfall-container" id="waterfall-container">
+                    <!-- Linha Vertical de Fundo -->
+                    <div class="waterfall-line"></div>
+                    
+                    <!-- Área de Aviso (Injetada via JS) -->
+                    <div id="waterfall-explanation-area" class="error-explanation-box hidden">
+                        <h4 class="error-title">Bloqueio do Processo (Cascata)</h4>
+                        <p class="error-desc">
+                            "A água não sobe a cachoeira". No modelo Cascata puro, voltar para uma fase anterior (ex: de Implementação para Design) é extremamente custoso e burocrático, pois a fase anterior já foi "congelada" e aprovada. Na prática, erros graves exigem reiniciar grandes partes do ciclo.
+                        </p>
+                        <button onclick="resetWaterfall()" class="btn btn-danger phase-btn-text">
+                            <i class="ph ph-arrow-counter-clockwise"></i> Reiniciar Processo
+                        </button>
+                    </div>
+
+                    <!-- As Fases serão geradas aqui via JS -->
+                    
+                    <!-- Feedback Final -->
+                    <div id="waterfall-feedback" class="feedback-container hidden">
+                        <div class="feedback-badge">
+                            🎉 Projeto Concluído!
+                        </div>
+                        <p class="text-desc-light mb-small">
+                            O ciclo foi finalizado. Mudanças agora seriam tratadas como um novo projeto ou um processo de manutenção caro.
+                        </p>
+                        <button onclick="resetWaterfall()" class="btn btn-primary">
+                            <i class="ph ph-arrow-counter-clockwise"></i> Reiniciar Simulação
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="text-center text-small-muted">Complete as fases para ver o fluxo.</div>
+            </div>
+
+            <!-- Prós e Contras -->
+            <div class="grid-2">
+                <div class="card card-pros">
+                    <h4 class="pros-title">
+                        <i class="ph ph-thumbs-up"></i> Vantagens
+                    </h4>
+                    <ul class="list-pros">
+                        <li class="list-item"><i class="ph ph-check list-icon"></i> Simples e fácil de entender e usar.</li>
+                        <li class="list-item"><i class="ph ph-check list-icon"></i> Funciona bem para projetos onde os requisitos são muito bem compreendidos e fixos.</li>
+                        <li class="list-item"><i class="ph ph-check list-icon"></i> A disciplina forçada ajuda equipes inexperientes (marcos claros).</li>
+                    </ul>
+                </div>
+                <div class="card card-cons">
+                    <h4 class="cons-title">
+                        <i class="ph ph-thumbs-down"></i> Desvantagens
+                    </h4>
+                    <ul class="list-cons">
+                        <li class="list-item"><i class="ph ph-x list-icon"></i> Difícil acomodar mudanças naturais nos requisitos após o início.</li>
+                        <li class="list-item"><i class="ph ph-x list-icon"></i> O software funcional só é entregue no final do ciclo (alto risco).</li>
+                        <li class="list-item"><i class="ph ph-x list-icon"></i> "Bloqueio": Desenvolvedores muitas vezes precisam esperar fases anteriores terminarem completamente.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Navegação Próximo -->
+            <div class="next-section-container">
+                <a href="vmodel.html" class="btn-next">
+                    Próximo: Modelo V <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // --- LÓGICA DO MODELO CASCATA ---
+        
+        const waterfallPhases = [
+            { name: "1. Requisitos", desc: "Definição completa do escopo e necessidades." },
+            { name: "2. Design", desc: "Arquitetura do sistema e modelagem de dados." },
+            { name: "3. Implementação", desc: "Codificação e testes unitários." },
+            { name: "4. Testes", desc: "Integração e verificação do sistema completo." },
+            { name: "5. Manutenção", desc: "Entrega e correção de erros pós-lançamento." }
+        ];
+
+        function initWaterfall() {
+            const container = document.getElementById('waterfall-container');
+            const explanationArea = document.getElementById('waterfall-explanation-area');
+            const feedbackArea = document.getElementById('waterfall-feedback');
+            
+            // Resetar estados (usando classes)
+            explanationArea.classList.add('hidden');
+            feedbackArea.classList.add('hidden');
+
+            // Remover fases antigas (mantendo elementos estáticos: linha, erro e feedback)
+            const staticIds = ['waterfall-explanation-area', 'waterfall-feedback'];
+            Array.from(container.children).forEach(child => {
+                if(!child.classList.contains('waterfall-line') && !staticIds.includes(child.id)) {
+                    child.remove();
+                }
+            });
+
+            // Gerar fases
+            waterfallPhases.forEach((phase, index) => {
+                const div = document.createElement('div');
+                div.id = `phase-${index}`;
+                // Primeira fase ativa, outras pendentes
+                div.className = index === 0 ? 'phase-item phase-active' : 'phase-item phase-pending';
+                
+                let buttonsHtml = '';
+                
+                // Se não for a última fase, adiciona controles
+                if (index < waterfallPhases.length - 1) {
+                    // Controles visíveis apenas para a fase 0 inicialmente
+                    const visibilityClass = index === 0 ? 'visible' : 'invisible';
+                    
+                    buttonsHtml = `
+                        <div class="phase-controls ${visibilityClass}" id="controls-phase-${index}">
+                            <button onclick="nextPhase(${index})" class="btn btn-primary phase-btn-text">
+                                Completar <i class="ph ph-arrow-down"></i>
+                            </button>
+                            ${index > 0 ? `<button onclick="tryGoBack()" class="btn btn-outline phase-btn-text">Corrigir Ant.</button>` : ''}
+                        </div>`;
+                } else {
+                    // Texto "Final" para a última fase (inicialmente oculto)
+                    buttonsHtml = `<span id="done-phase" class="phase-label-final hidden">Final</span>`;
+                }
+
+                div.innerHTML = `
+                    <div class="phase-dot" id="dot-${index}">${index + 1}</div>
+                    <div style="flex: 1;">
+                        <h4 class="phase-title">${phase.name}</h4>
+                        <p class="phase-desc">${phase.desc}</p>
+                    </div>
+                    ${buttonsHtml}
+                `;
+                
+                // Inserir antes do feedback final
+                container.insertBefore(div, feedbackArea);
+            });
+        }
+
+        function nextPhase(index) {
+            // 1. Esconder controles da fase atual
+            const controls = document.getElementById(`controls-phase-${index}`);
+            if(controls) {
+                controls.classList.remove('visible');
+                controls.classList.add('hidden'); // Remove do fluxo para limpar layout
+            }
+
+            // 2. Marcar fase atual como Concluída (Done)
+            const currentDiv = document.getElementById(`phase-${index}`);
+            currentDiv.className = 'phase-item phase-done';
+            
+            const currentDot = document.getElementById(`dot-${index}`);
+            currentDot.innerHTML = '<i class="ph ph-check"></i>';
+
+            // 3. Ativar próxima fase
+            const nextIndex = index + 1;
+            if (nextIndex < waterfallPhases.length) {
+                const nextDiv = document.getElementById(`phase-${nextIndex}`);
+                nextDiv.className = 'phase-item phase-active';
+                
+                // Mostrar controles da próxima fase
+                const nextControls = document.getElementById(`controls-phase-${nextIndex}`);
+                if(nextControls) {
+                    nextControls.classList.remove('invisible');
+                    nextControls.classList.add('visible');
+                }
+                
+                // Se a próxima for a última, mostrar label "Final"
+                const nextDone = document.getElementById('done-phase');
+                if(nextIndex === waterfallPhases.length - 1 && nextDone) {
+                    nextDone.classList.remove('hidden');
+                    
+                    // Exibir feedback final
+                    const feedback = document.getElementById('waterfall-feedback');
+                    feedback.classList.remove('hidden');
+                    
+                    // Marcar última como concluída visualmente também
+                    nextDiv.className = 'phase-item phase-done';
+                    document.getElementById(`dot-${nextIndex}`).innerHTML = '<i class="ph ph-check"></i>';
+                }
+
+            }
+        }
+
+        function tryGoBack() {
+            const explanationArea = document.getElementById('waterfall-explanation-area');
+            const container = document.getElementById('waterfall-container');
+            
+            // Mostrar caixa de aviso
+            explanationArea.classList.remove('hidden');
+            
+            // Desabilitar todos os botões de controle para focar na lição
+            const buttons = container.querySelectorAll('button');
+            buttons.forEach(btn => {
+                // Não desabilitar o botão dentro da caixa de erro
+                if(!explanationArea.contains(btn)) {
+                    btn.disabled = true;
+                    btn.style.opacity = '0.5';
+                    btn.style.cursor = 'not-allowed';
+                }
+            });
+        }
+
+        function resetWaterfall() {
+            initWaterfall();
+        }
+
+        // Inicializar ao carregar a página
+        window.onload = function() {
+            initWaterfall();
+        }
+    </script>
+</body>
+</html>

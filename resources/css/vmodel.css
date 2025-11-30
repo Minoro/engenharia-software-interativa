@@ -1,0 +1,167 @@
+/* --- Container e Layout do Diagrama --- */
+.v-container {
+    background-color: var(--bg-sidebar);
+    padding: 2rem;
+    border-radius: 1rem;
+    color: white;
+    position: relative;
+    min-height: 550px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.v-layout { 
+    display: flex; 
+    justify-content: space-between; 
+    position: relative; 
+    z-index: 10; 
+    width: 100%;  
+    margin: 0 auto; 
+}
+
+.v-col { width: 30%; display: flex; flex-direction: column; gap: 2rem; }
+.v-col.right { align-items: flex-end; }
+
+/* --- Blocos (Steps) --- */
+.v-step {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    text-align: center;
+    border: 1px solid #475569;
+    background: #334155;
+    color: #cbd5e1;
+    transition: all 0.3s;
+    cursor: pointer;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.v-step:hover { border-color: #94a3b8; }
+
+/* Conteúdo interno dos Steps */
+.v-step-title { font-weight: 700; }
+.v-step-desc { font-size: 0.75rem; opacity: 0.75; margin-top: 0.25rem; }
+
+/* --- Vértice (Codificação) --- */
+.v-coding {
+    position: absolute;
+    bottom: 2rem;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    z-index: 10;
+    width: 250px;
+    background: var(--color-indigo);
+    border: 4px solid #475569;
+    color: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    text-align: center;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.3);
+}
+.v-coding-icon { font-size: 2rem; display: block; margin-bottom: 0.5rem; margin-left: auto; margin-right: auto; }
+
+/* --- Estados Visuais (Classes de Animação) --- */
+.v-step.active {
+    background-color: var(--color-blue);
+    border-color: var(--color-blue-dark);
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+}
+
+.v-step.success {
+    background-color: var(--color-green);
+    border-color: var(--color-green-dark);
+    color: white;
+}
+
+.v-step.bug {
+    background-color: #7f1d1d;
+    border-color: var(--color-red);
+    animation: shake 0.5s;
+}
+
+.v-step.fixing {
+    animation: pulse-fix 1s infinite;
+    border-color: #fbbf24;
+    background-color: #b45309;
+    color: white;
+}
+
+.v-step.fail-trigger {
+    background-color: var(--color-red);
+    border-color: var(--color-red-dark);
+    color: white;
+}
+
+/* Ajusta a posição das caixas do modelo */
+@media (min-width: 768px) {
+    .v-layout #dev-1 { margin-left: 0; }
+    .v-layout #dev-2 { margin-left: 20%; }
+    .v-layout #dev-3 { margin-left: 40%; }
+
+    .v-layout #test-1 { margin-right: 0; }
+    .v-layout #test-2 { margin-right: 20%; }
+    .v-layout #test-3 { margin-right: 40%; }
+}
+
+
+
+/* --- Elementos Gráficos SVG --- */
+.svg-absolute { 
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; 
+}
+
+.svg-line-connect { 
+    stroke: #4ade80; stroke-width: 2; transition: opacity 0.3s;
+}
+
+.svg-line-error { 
+    fill: none; stroke: #ef4444; stroke-width: 3; stroke-dasharray: 8,4; transition: opacity 0.3s;
+}
+
+/* --- Badges e Ícones --- */
+.fail-badge {
+    position: absolute; top: -10px; right: -10px; width: 26px; height: 26px;
+    background: var(--color-red); border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; color: white; opacity: 0; transition: opacity 0.3s; border: 2px solid #334155;
+}
+.v-step.fail-trigger .fail-badge { opacity: 1; }
+
+/* --- Painéis de Informação --- */
+.info-box-blue {
+    background: var(--color-blue-light); padding: 0.75rem; border-radius: 0.5rem;
+    border: 1px solid #dbeafe; font-size: 0.9rem; color: #1e40af; display: flex; gap: 0.5rem; align-items: start;
+}
+.info-icon { font-size: 1.25rem; }
+
+.card-concept { background: var(--color-indigo-light); border-color: var(--color-indigo-border); }
+.text-concept-title { color: var(--color-indigo-text); font-weight: 700; margin-bottom: 0.5rem; }
+.text-concept-body { font-size: 0.9rem; color: #4338ca; line-height: 1.6; }
+
+.card-cons { background: var(--color-red-light); border-color: #fee2e2; }
+.text-cons-title { color: var(--color-red-dark); font-weight: 700; margin-bottom: 0.5rem; }
+.text-cons-body { font-size: 0.9rem; color: #7f1d1d; line-height: 1.6; }
+
+/* Controles e Status */
+.run-status { margin-top: 0.75rem; font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); height: 1.5rem; }
+.sim-controls-wrapper { text-align: center; margin-bottom: 1.5rem; }
+
+/* Animações Keyframes */
+@keyframes pulse-fix {
+    0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+}
+@keyframes shake { 
+    0%, 100% {transform: translateX(0);} 25% {transform: translateX(-5px);} 75% {transform: translateX(5px);} 
+}
+
+/* Responsividade Específica */
+@media (max-width: 768px) {
+    .v-col { width: 45%; } 
+    .v-layout { gap: 1rem; }
+}

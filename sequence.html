@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engenharia de Software - Diagrama de Sequência</title>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* --- VARIAVEIS GLOBAIS --- */
+            --bg-body: #f8fafc;
+            --bg-white: #ffffff;
+            --bg-sidebar: #0f172a;
+            
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --text-white: #ffffff;
+            
+            --border-color: #e2e8f0;
+
+            /* Cores */
+            --color-blue: #3b82f6;
+            --color-blue-dark: #2563eb;
+            --color-blue-light: #eff6ff;
+            
+            --color-green: #22c55e;
+            --color-green-dark: #15803d;
+            --color-green-light: #f0fdf4;
+            
+            --color-red: #ef4444;
+            --color-red-light: #fef2f2;
+            
+            --color-orange: #f97316;
+            --color-orange-light: #fff7ed;
+            
+            --color-purple: #a855f7;
+            --color-purple-light: #f3e8ff;
+            --color-purple-dark: #7e22ce;
+            
+            --color-indigo: #6366f1;
+            
+            --radius-md: 0.5rem;
+            --radius-lg: 1rem;
+            
+            /* Sombra */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- LAYOUT PRINCIPAL --- */
+        aside.sidebar {
+            width: 260px;
+            background-color: var(--bg-sidebar);
+            color: var(--text-white);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-lg);
+            z-index: 20;
+            transition: width 0.3s;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .sidebar-header i { color: var(--color-blue); font-size: 1.875rem; }
+        .sidebar-header h1 { font-size: 1rem; font-weight: 700; line-height: 1.2; }
+
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-category {
+            padding: 0 1rem;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .nav-link {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            color: #cbd5e1;
+            gap: 0.75rem;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav-link:hover { background-color: #1e293b; color: white; }
+        
+        .nav-link.active {
+            background-color: #1e293b;
+            color: var(--color-blue);
+            font-weight: 600;
+            border-left: 3px solid var(--color-blue);
+        }
+
+        .sidebar-footer {
+            padding: 1rem;
+            border-top: 1px solid #334155;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        main.content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            scroll-behavior: smooth;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* --- COMPONENTES --- */
+        .section-header { margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; }
+        .section-title { font-size: 2rem; font-weight: 700; display: flex; align-items: center; gap: 0.75rem; color: var(--text-primary); }
+        .section-desc { color: var(--text-secondary); margin-top: 0.5rem; line-height: 1.6; max-width: 800px; }
+
+        .card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        .grid-4 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        @media (min-width: 768px) { 
+            .grid-2 { grid-template-columns: 1fr 1fr; } 
+            .grid-4 { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: background-color 0.2s;
+            font-size: 0.9rem;
+        }
+        .btn-purple { background-color: var(--color-purple); color: white; box-shadow: var(--shadow-md); }
+        .btn-purple:hover { background-color: var(--color-purple-dark); transform: translateY(-1px); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        .btn-next {
+            background-color: var(--color-blue); color: white; padding: 0.75rem 1.5rem;
+            border-radius: 2rem; font-weight: 600; display: inline-flex; align-items: center;
+            gap: 0.5rem; transition: background-color 0.2s; margin-top: 3rem; float: right;
+        }
+        .btn-next:hover { background-color: var(--color-blue-dark); }
+
+        /* --- SEQUENCE DIAGRAM STYLES --- */
+        .text-purple { color: var(--color-purple); }
+        .text-blue { color: var(--color-blue); }
+        .text-green { color: var(--color-green); }
+        
+        /* Anatomy Section */
+        .seq-anatomy-container {
+            display: flex; flex-direction: column; gap: 2rem; align-items: center; margin-bottom: 3rem;
+        }
+        @media(min-width: 900px) {
+            .seq-anatomy-container { flex-direction: row; align-items: flex-start; justify-content: center; }
+        }
+
+        .seq-visual-box {
+            width: 400px; height: 300px; background: white; border: 2px dashed #94a3b8;
+            border-radius: 0.5rem; position: relative; box-shadow: var(--shadow-lg);
+            flex-shrink: 0;
+        }
+
+        .seq-info-panel {
+            flex: 1; min-width: 300px; background: var(--bg-sidebar); color: white;
+            padding: 2rem; border-radius: 1rem; text-align: center;
+            display: flex; flex-direction: column; justify-content: center; min-height: 300px;
+            box-shadow: var(--shadow-lg);
+        }
+        .seq-icon-main { font-size: 4rem; margin-bottom: 1rem; color: var(--color-purple); transition: transform 0.3s; }
+        .seq-info-title { font-weight: 700; font-size: 1.5rem; margin-bottom: 1rem; }
+        .seq-info-desc { font-size: 1rem; color: #cbd5e1; line-height: 1.6; }
+
+        /* SVG Styles */
+        .obj-box { fill: white; stroke: var(--text-primary); stroke-width: 2; rx: 4; cursor: pointer; transition: fill 0.3s; }
+        .obj-box:hover { fill: var(--color-purple-light); stroke: var(--color-purple); }
+        
+        .obj-text { font-size: 12px; font-weight: 700; text-anchor: middle; pointer-events: none; fill: var(--text-primary); }
+        
+        .lifeline { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 5,5; }
+        
+        .activation-bar { fill: white; stroke: var(--text-primary); stroke-width: 1; cursor: pointer; transition: all 0.3s; }
+        .activation-bar:hover { fill: var(--color-blue-light); stroke: var(--color-blue); }
+
+        .msg-line { stroke: var(--text-primary); stroke-width: 1.5; cursor: pointer; }
+        .msg-line:hover { stroke: var(--color-orange); stroke-width: 2; }
+        
+        .self-call-path { fill: none; stroke: var(--text-primary); stroke-width: 1.5; cursor: pointer; }
+        .self-call-path:hover { stroke: var(--color-purple); stroke-width: 2; }
+        
+        .msg-text { font-size: 11px; fill: var(--text-primary); text-anchor: middle; background: white; }
+
+        /* Glossary Grid */
+        .anat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 3rem; }
+        .anat-item { 
+            text-align: center; padding: 1rem; border: 1px solid var(--border-color); 
+            border-radius: 0.5rem; transition: transform 0.2s; cursor: default; background: white;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .anat-item:hover { transform: translateY(-3px); border-color: var(--color-purple); }
+        .anat-icon { height: 50px; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; width: 100%; }
+        .anat-label { font-weight: bold; font-size: 0.85rem; color: var(--text-primary); }
+        .anat-desc { font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem; }
+
+
+        /* TABS */
+        .tabs-header {
+            display: flex; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+        .tab-btn {
+            background: none; border: none; color: #94a3b8; padding: 0.75rem 1.5rem;
+            font-weight: 600; cursor: pointer; transition: all 0.2s; border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+        .tab-btn:hover { color: white; }
+        .tab-btn.active { color: var(--color-blue); border-bottom-color: var(--color-blue); }
+
+        .tab-content { display: none; animation: fadeIn 0.3s; width: 100%; }
+        .tab-content.active { display: block; }
+
+        /* Simulation Container */
+        .sim-container {
+            background: #1e293b; border-radius: 1rem; padding: 2rem;
+            position: relative; overflow: hidden; min-height: 450px;
+            box-shadow: var(--shadow-lg); display: flex; flex-direction: column; align-items: center;
+        }
+        
+        /* SIMULATION GRID: Visual & Code Side-by-Side */
+        .sim-grid {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .sim-visual-col {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+        
+        @media (max-width: 1024px) {
+            .sim-visual-col { padding-bottom: 2rem; }
+        }
+
+        .sim-svg { width: 100%; max-width: 700px; height: 350px; }
+        
+        /* Sim Elements */
+        .sim-obj { fill: #334155; stroke: #94a3b8; stroke-width: 2; }
+        .sim-text { fill: white; font-weight: 600; font-size: 13px; text-anchor: middle; }
+        .sim-lifeline { stroke: #475569; stroke-width: 1; stroke-dasharray: 4,4; }
+        
+        .sim-activation { 
+            fill: #3b82f6; stroke: #60a5fa; stroke-width: 1; opacity: 0; transition: opacity 0.5s; 
+        }
+        .sim-activation.active { opacity: 1; }
+
+        .sim-message { 
+            stroke: #34d399; stroke-width: 2; opacity: 0; transition: opacity 0.5s; 
+        }
+        .sim-message.active { opacity: 1; }
+        
+        .sim-msg-text { 
+            fill: #34d399; font-size: 11px; opacity: 0; transition: opacity 0.5s; text-anchor: middle; 
+        }
+        .sim-msg-text.active { opacity: 1; }
+
+        /* Fragment Styles (Loop/Alt) */
+        .sim-frag-box {
+            fill: none; stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 0; opacity: 0.3;
+        }
+        .sim-frag-label {
+            fill: #e2e8f0; font-size: 10px; font-weight: bold; opacity: 0.5;
+        }
+        .sim-alt-divider {
+            stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 4,2; opacity: 0.3;
+        }
+        
+        /* Stereotype Symbols */
+        .stereo-boundary { fill: none; stroke: #94a3b8; stroke-width: 2; }
+        .stereo-control { fill: none; stroke: #94a3b8; stroke-width: 2; }
+        .stereo-entity { fill: none; stroke: #94a3b8; stroke-width: 2; }
+        .stereo-actor-head { fill: none; stroke: #94a3b8; stroke-width: 2; }
+        .stereo-actor-body { stroke: #94a3b8; stroke-width: 2; }
+
+        .sim-controls { margin-top: 1rem; display: flex; gap: 1rem; }
+        .sim-status { color: #cbd5e1; margin-bottom: 1.5rem; font-family: monospace; min-height: 1.2rem; text-align: center; }
+
+        /* Cards de Mensagens */
+        .msg-card {
+            border-left: 4px solid; padding: 1rem; background: white; border-radius: 0.5rem; box-shadow: var(--shadow-sm);
+        }
+        .msg-card h4 { font-weight: 700; margin-bottom: 0.5rem; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .msg-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            aside.sidebar { width: 60px; }
+            .sidebar-header h1, .nav-link span, .nav-category, .sidebar-footer { display: none; }
+            .sidebar-header { justify-content: center; padding: 1rem; }
+            .nav-link { justify-content: center; padding: 1rem; }
+            main.content { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="ph ph-code"></i>
+            <h1>Engenharia de Software Interativa</h1>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-link">
+                <i class="ph ph-house"></i> <span>Início</span>
+            </a>
+            
+            <div class="nav-category">Teoria Geral</div>
+            <a href="fundamentals.html" class="nav-link">
+                <i class="ph ph-book-open"></i> <span>Fundamentos</span>
+            </a>
+
+            <div class="nav-category">Processos</div>
+            <a href="waterfall.html" class="nav-link">
+                <i class="ph ph-steps"></i> <span>Modelo Cascata</span>
+            </a>
+            <a href="vmodel.html" class="nav-link">
+                <i class="ph ph-letter-circle-v"></i> <span>Modelo V</span>
+            </a>
+            <a href="scrum.html" class="nav-link">
+                <i class="ph ph-arrows-clockwise"></i> <span>Agile / Scrum</span>
+            </a>
+            <a href="xp.html" class="nav-link">
+                <i class="ph ph-lightning"></i> <span>XP (Extreme)</span>
+            </a>
+            
+            <div class="nav-category">Modelagem</div>
+            <a href="uml.html" class="nav-link">
+                <i class="ph ph-tree-structure"></i> <span>Diagrama Classes</span>
+            </a>
+            <a href="usecase.html" class="nav-link">
+                <i class="ph ph-users-three"></i> <span>Casos de Uso</span>
+            </a>
+            <a href="activity.html" class="nav-link">
+                <i class="ph ph-git-commit"></i> <span>Atividades</span>
+            </a>
+            <a href="sequence.html" class="nav-link active">
+                <i class="ph ph-arrows-left-right"></i> <span>Sequência</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Feito por <a href="http://minoro.github.io/" target="_blank" rel="noopener noreferrer">André M. Fusioka</a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <div class="container">
+            
+            <header class="section-header">
+                <h2 class="section-title">
+                    <span class="text-purple">Diagrama de Sequência</span>
+                    <i class="ph ph-arrows-left-right text-purple"></i>
+                </h2>
+                <div class="card" style="margin-top: 1.5rem;">
+                    <h3 style="font-weight: 700; margin-bottom: 0.5rem;">O que é?</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        O Diagrama de Sequência é um diagrama de interação que foca na <strong>troca de mensagens</strong> entre objetos ao longo do tempo. Ele mostra a ordem cronológica das interações necessárias para realizar uma funcionalidade (como um Caso de Uso).
+                    </p>
+                </div>
+            </header>
+
+            <h4 style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem;">Anatomia (Clique nos Elementos)</h4>
+            
+            <div class="seq-anatomy-container">
+                <div class="seq-visual-box">
+                    <svg width="100%" height="100%" viewBox="0 0 400 300">
+                        <defs>
+                            <!-- Seta Cheia (Síncrona) -->
+                            <marker id="arrow-filled" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L9,3 L0,6 z" fill="#1e293b" />
+                            </marker>
+                            <!-- Seta Aberta (Assíncrona/Retorno) -->
+                            <marker id="arrow-open" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L9,3 L0,6" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Linhas de Vida -->
+                        <line x1="100" y1="50" x2="100" y2="280" class="lifeline" />
+                        <line x1="300" y1="50" x2="300" y2="280" class="lifeline" />
+
+                        <!-- Objetos -->
+                        <g onclick="explainSeq('object')">
+                            <rect x="50" y="20" width="100" height="30" class="obj-box" />
+                            <text x="100" y="40" class="obj-text">:Cliente</text>
+                        </g>
+                        <g onclick="explainSeq('object')">
+                            <rect x="250" y="20" width="100" height="30" class="obj-box" />
+                            <text x="300" y="40" class="obj-text">:Sistema</text>
+                        </g>
+
+                        <!-- Barras de Ativação -->
+                        <rect x="95" y="80" width="10" height="150" class="activation-bar" onclick="explainSeq('activation')" />
+                        <rect x="295" y="100" width="10" height="100" class="activation-bar" onclick="explainSeq('activation')" />
+
+                        <!-- Mensagens -->
+                        <g onclick="explainSeq('msg-sync')">
+                            <line x1="105" y1="100" x2="295" y2="100" class="msg-line" marker-end="url(#arrow-filled)" />
+                            <text x="200" y="95" class="msg-text">1. Solicitar Login()</text>
+                        </g>
+
+                        <!-- Auto-Chamada (Self-Call) -->
+                        <g onclick="explainSeq('self-call')">
+                            <path d="M 305 130 L 335 130 L 335 150 L 305 150" class="self-call-path" marker-end="url(#arrow-filled)" />
+                            <!-- Caixa de Ativação Aninhada -->
+                            <rect x="300" y="130" width="10" height="20" class="activation-bar" style="stroke-dasharray: 2,0;" />
+                            <text x="340" y="145" class="msg-text" style="text-anchor: start;">2. Validar()</text>
+                        </g>
+
+                        <g onclick="explainSeq('msg-return')">
+                            <line x1="295" y1="200" x2="105" y2="200" class="msg-line" stroke-dasharray="5,5" marker-end="url(#arrow-open)" />
+                            <text x="200" y="195" class="msg-text">3. Token de Acesso</text>
+                        </g>
+
+                    </svg>
+                </div>
+
+                <div class="seq-info-panel">
+                    <i id="seq-icon" class="ph ph-hand-tap seq-icon-main"></i>
+                    <h4 id="seq-title" class="seq-info-title">Interaja</h4>
+                    <p id="seq-desc" class="seq-info-desc">
+                        Clique nos elementos do diagrama ao lado (Objetos, Linhas de Vida, Barras ou Setas) para entender seus significados.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Glossário de Símbolos -->
+            <h4 style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem;">Glossário de Símbolos</h4>
+            <div class="anat-grid">
+                <div class="anat-item">
+                    <div class="anat-icon">
+                        <svg width="40" height="50">
+                            <circle cx="20" cy="10" r="6" fill="none" stroke="#1e293b" stroke-width="2" />
+                            <line x1="20" y1="16" x2="20" y2="35" stroke="#1e293b" stroke-width="2" />
+                            <line x1="10" y1="22" x2="30" y2="22" stroke="#1e293b" stroke-width="2" />
+                            <line x1="20" y1="35" x2="10" y2="50" stroke="#1e293b" stroke-width="2" />
+                            <line x1="20" y1="35" x2="30" y2="50" stroke="#1e293b" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <div class="anat-label">Ator</div>
+                    <div class="anat-desc">Usuário humano ou sistema externo.</div>
+                </div>
+                <div class="anat-item">
+                    <div class="anat-icon">
+                        <svg width="50" height="40">
+                          <circle cx="30" cy="20" r="12" fill="none" stroke="#1e293b" stroke-width="2" />
+                          <line x1="18" y1="20" x2="6" y2="20" stroke="#1e293b" stroke-width="2" />
+                          <line x1="6" y1="10" x2="6" y2="30" stroke="#1e293b" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <div class="anat-label">Fronteira</div>
+                    <div class="anat-desc">Interface com usuário/sistema.</div>
+                </div>
+                <div class="anat-item">
+                    <div class="anat-icon">
+                        <svg width="40" height="40">
+                          <circle cx="20" cy="20" r="12" fill="none" stroke="#1e293b" stroke-width="2" />
+                          <path d="M20 8 L24 2 L16 2 Z" fill="#1e293b" />
+                        </svg>
+                    </div>
+                    <div class="anat-label">Controle</div>
+                    <div class="anat-desc">Lógica de negócio/orquestração.</div>
+                </div>
+                <div class="anat-item">
+                    <div class="anat-icon">
+                        <svg width="40" height="40">
+                          <circle cx="20" cy="18" r="12" fill="none" stroke="#1e293b" stroke-width="2" />
+                          <line x1="8" y1="30" x2="32" y2="30" stroke="#1e293b" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <div class="anat-label">Entidade</div>
+                    <div class="anat-desc">Dados persistentes.</div>
+                </div>
+                <div class="anat-item">
+                    <div class="anat-icon"><svg width="80" height="40"><rect x="10" y="5" width="60" height="30" stroke="#1e293b" fill="white" stroke-width="2" rx="2" /></svg></div>
+                    <div class="anat-label">Objeto</div>
+                    <div class="anat-desc">Instância genérica.</div>
+                </div>
+                <div class="anat-item">
+                    <div class="anat-icon"><svg width="40" height="50"><line x1="20" y1="0" x2="20" y2="50" stroke="#1e293b" stroke-width="1" stroke-dasharray="4,4" /></svg></div>
+                    <div class="anat-label">Linha de Vida</div>
+                    <div class="anat-desc">Existência temporal.</div>
+                </div>
+                <div class="anat-item">
+                    <div class="anat-icon"><svg width="30" height="50"><rect x="10" y="5" width="10" height="40" stroke="#1e293b" fill="white" stroke-width="1" /></svg></div>
+                    <div class="anat-label">Ativação</div>
+                    <div class="anat-desc">Período de processamento.</div>
+                </div>
+                <div class="anat-item">
+                    <div class="anat-icon">
+                        <svg width="80" height="30">
+                             <defs>
+                                <marker id="s-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#1e293b" /></marker>
+                             </defs>
+                             <line x1="10" y1="15" x2="70" y2="15" stroke="#1e293b" stroke-width="1.5" marker-end="url(#s-arrow)" />
+                        </svg>
+                    </div>
+                    <div class="anat-label">Msg. Síncrona</div>
+                    <div class="anat-desc">Bloqueante (Chamada).</div>
+                </div>
+                <div class="anat-item">
+                    <div class="anat-icon">
+                        <svg width="80" height="30">
+                             <defs>
+                                <marker id="a-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="none" stroke="#1e293b" stroke-width="1.5" /></marker>
+                             </defs>
+                             <line x1="10" y1="15" x2="70" y2="15" stroke="#1e293b" stroke-width="1.5" marker-end="url(#a-arrow)" />
+                        </svg>
+                    </div>
+                    <div class="anat-label">Msg. Assíncrona</div>
+                    <div class="anat-desc">Não bloqueante.</div>
+                </div>
+                <div class="anat-item">
+                    <div class="anat-icon">
+                        <svg width="80" height="30">
+                             <line x1="10" y1="15" x2="70" y2="15" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#a-arrow)" />
+                        </svg>
+                    </div>
+                    <div class="anat-label">Retorno</div>
+                    <div class="anat-desc">Resposta (Opcional).</div>
+                </div>
+                <div class="anat-item">
+                    <div class="anat-icon">
+                        <svg width="80" height="40">
+                            <rect x="10" y="5" width="60" height="30" fill="none" stroke="#1e293b" stroke-width="1" />
+                            <path d="M10 5 L35 5 L35 15 L10 15" fill="none" stroke="#1e293b" stroke-width="1" />
+                            <text x="14" y="13" font-size="8" font-family="sans-serif">alt</text>
+                        </svg>
+                    </div>
+                    <div class="anat-label">Fragmento</div>
+                    <div class="anat-desc">Lógica (Alt, Loop, Opt).</div>
+                </div>
+                <div class="anat-item">
+                    <div class="anat-icon">
+                         <svg width="40" height="40"><path d="M5 20 L20 20 L20 35 L5 35" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#s-arrow)" /></svg>
+                    </div>
+                    <div class="anat-label">Auto-chamada</div>
+                    <div class="anat-desc">Método interno.</div>
+                </div>
+            </div>
+
+            <!-- Simulação -->
+            <h4 style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem;">Simulação de Diagramas</h4>
+            
+            <div class="sim-container">
+                
+                <div class="tabs-header">
+                    <button class="tab-btn active" onclick="switchTab('visual')">Login (Básico)</button>
+                    <button class="tab-btn" onclick="switchTab('fragment')">Fragmentos (Loop/Alt)</button>
+                    <button class="tab-btn" onclick="switchTab('stereo')">Estereótipos (MVC)</button>
+                </div>
+
+                <div class="sim-status" id="sim-status">Clique em 'Avançar' para iniciar.</div>
+                
+                <div class="sim-visual-area">
+                    
+                    <!-- ABA 1: LOGIN -->
+                    <svg id="svg-login" class="sim-svg" viewBox="0 0 600 350" style="display: block;">
+                        <defs>
+                            <marker id="sim-arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L9,3 L0,6 z" fill="#34d399" />
+                            </marker>
+                            <marker id="sim-arrow-return" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L9,3 L0,6" fill="none" stroke="#34d399" stroke-width="1.5"/>
+                            </marker>
+                        </defs>
+                        <!-- Login Content -->
+                        <line x1="50" y1="50" x2="50" y2="330" class="sim-lifeline" />
+                        <line x1="200" y1="50" x2="200" y2="330" class="sim-lifeline" />
+                        <line x1="350" y1="50" x2="350" y2="330" class="sim-lifeline" />
+                        <line x1="500" y1="50" x2="500" y2="330" class="sim-lifeline" />
+
+                        <g><rect x="10" y="10" width="80" height="40" class="sim-obj" rx="4" /><text x="50" y="35" class="sim-text">:Usuário</text></g>
+                        <g><rect x="160" y="10" width="80" height="40" class="sim-obj" rx="4" /><text x="200" y="35" class="sim-text">:Frontend</text></g>
+                        <g><rect x="310" y="10" width="80" height="40" class="sim-obj" rx="4" /><text x="350" y="35" class="sim-text">:Backend</text></g>
+                        <g><rect x="460" y="10" width="80" height="40" class="sim-obj" rx="4" /><text x="500" y="35" class="sim-text">:BD</text></g>
+
+                        <rect id="bar-user" x="45" y="60" width="10" height="250" class="sim-activation" />
+                        <rect id="bar-front" x="195" y="80" width="10" height="220" class="sim-activation" />
+                        <rect id="bar-back" x="345" y="100" width="10" height="180" class="sim-activation" />
+                        <rect id="bar-db" x="495" y="120" width="10" height="80" class="sim-activation" />
+
+                        <line id="msg-1" x1="55" y1="80" x2="195" y2="80" class="sim-message" marker-end="url(#sim-arrow)" />
+                        <text id="txt-1" x="125" y="75" class="sim-msg-text">1. Digitar Dados</text>
+                        <line id="msg-2" x1="205" y1="100" x2="345" y2="100" class="sim-message" marker-end="url(#sim-arrow)" />
+                        <text id="txt-2" x="275" y="95" class="sim-msg-text">2. POST /login</text>
+                        <line id="msg-3" x1="355" y1="120" x2="495" y2="120" class="sim-message" marker-end="url(#sim-arrow)" />
+                        <text id="txt-3" x="425" y="115" class="sim-msg-text">3. SELECT * Users</text>
+                        <line id="msg-4" x1="495" y1="200" x2="355" y2="200" class="sim-message" stroke-dasharray="5,5" marker-end="url(#sim-arrow-return)" />
+                        <text id="txt-4" x="425" y="195" class="sim-msg-text">4. Dados Usuário</text>
+                        <line id="msg-5" x1="345" y1="280" x2="205" y2="280" class="sim-message" stroke-dasharray="5,5" marker-end="url(#sim-arrow-return)" />
+                        <text id="txt-5" x="275" y="275" class="sim-msg-text">5. Token JWT (200 OK)</text>
+                        <line id="msg-6" x1="195" y1="300" x2="55" y2="300" class="sim-message" stroke-dasharray="5,5" marker-end="url(#sim-arrow-return)" />
+                        <text id="txt-6" x="125" y="295" class="sim-msg-text">6. Redirecionar Home</text>
+                    </svg>
+
+                    <!-- ABA 2: FRAGMENTOS -->
+                    <svg id="svg-fragment" class="sim-svg" viewBox="0 0 600 350" style="display: none;">
+
+                        <defs>
+                            <marker id="sim-arrow2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L9,3 L0,6 z" fill="#34d399" />
+                            </marker>
+                            <marker id="sim-arrow-return2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L9,3 L0,6" fill="none" stroke="#34d399" stroke-width="1.5"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Lines -->
+                        <line x1="150" y1="50" x2="150" y2="330" class="sim-lifeline" />
+                        <line x1="450" y1="50" x2="450" y2="330" class="sim-lifeline" />
+                        
+                        <!-- Objects -->
+                        <g><rect x="100" y="10" width="100" height="40" class="sim-obj" rx="4" /><text x="150" y="35" class="sim-text">:PedidoHnd</text></g>
+                        <g><rect x="400" y="10" width="100" height="40" class="sim-obj" rx="4" /><text x="450" y="35" class="sim-text">:EstoqueSvc</text></g>
+
+                        <!-- Fragments -->
+                        <!-- LOOP BOX -->
+                        <rect x="50" y="60" width="500" height="260" class="sim-frag-box" />
+                        <path d="M50 60 L110 60 L110 80 L60 85 L50 80 Z" fill="#334155" />
+                        <text x="80" y="75" fill="white" font-size="10" font-weight="bold" text-anchor="middle">loop</text>
+                        <text x="130" y="75" class="sim-frag-label">[para cada item]</text>
+
+                        <!-- ALT BOX -->
+                        <rect x="70" y="120" width="460" height="180" class="sim-frag-box" />
+                        <path d="M70 120 L110 120 L110 140 L80 145 L70 140 Z" fill="#334155" />
+                        <text x="90" y="135" fill="white" font-size="10" font-weight="bold" text-anchor="middle">alt</text>
+                        <text x="140" y="135" class="sim-frag-label">[estoque > 0]</text>
+                        <!-- Divider -->
+                        <line x1="70" y1="210" x2="530" y2="210" class="sim-alt-divider" />
+                        <text x="100" y="225" class="sim-frag-label">[else]</text>
+
+                        <!-- Steps -->
+                        <rect id="f-bar1" x="145" y="80" width="10" height="220" class="sim-activation" />
+                        <rect id="f-bar2" x="445" y="90" width="10" height="200" class="sim-activation" />
+
+                        <!-- 1. Check Item -->
+                        <line id="f-msg1" x1="155" y1="100" x2="445" y2="100" class="sim-message" marker-end="url(#sim-arrow2)" />
+                        <text id="f-txt1" x="300" y="95" class="sim-msg-text">1. verificarItem(id)</text>
+                        <line id="f-ret1" x1="445" y1="120" x2="155" y2="120" class="sim-message" stroke-dasharray="5,5" marker-end="url(#sim-arrow-return2)" />
+                        <text id="f-rtxt1" x="300" y="115" class="sim-msg-text">ret: OK</text>
+
+                        <!-- 2. Reserve (If) -->
+                        <line id="f-msg2" x1="155" y1="150" x2="445" y2="150" class="sim-message" marker-end="url(#sim-arrow2)" />
+                        <text id="f-txt2" x="300" y="145" class="sim-msg-text">2. reservar(qtd)</text>
+                        <line id="f-ret2" x1="445" y1="170" x2="155" y2="170" class="sim-message" stroke-dasharray="5,5" marker-end="url(#sim-arrow-return2)" />
+                        <text id="f-rtxt2" x="300" y="165" class="sim-msg-text">ret: Confirmado</text>
+
+                        <!-- 3. Log Error (Else) -->
+                        <line id="f-msg3" x1="155" y1="230" x2="445" y2="230" class="sim-message" marker-end="url(#sim-arrow2)" />
+                        <text id="f-txt3" x="300" y="225" class="sim-msg-text">3. registrarFalta(id)</text>
+                        <line id="f-ret3" x1="445" y1="250" x2="155" y2="250" class="sim-message" stroke-dasharray="5,5" marker-end="url(#sim-arrow-return2)" />
+                        <text id="f-rtxt3" x="300" y="245" class="sim-msg-text">ret: Logged</text>
+
+                    </svg>
+                    
+                    <!-- ABA 3: ESTEREÓTIPOS (MVC) -->
+                    <svg id="svg-stereo" class="sim-svg" viewBox="0 0 600 350" style="display: none;">
+                        <defs>
+                            <marker id="sim-arrow3" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L9,3 L0,6 z" fill="#34d399" />
+                            </marker>
+                            <marker id="sim-arrow-return3" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L9,3 L0,6" fill="none" stroke="#34d399" stroke-width="1.5"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Lifelines -->
+                        <line x1="50" y1="70" x2="50" y2="330" class="sim-lifeline" />
+                        <line x1="200" y1="70" x2="200" y2="330" class="sim-lifeline" />
+                        <line x1="350" y1="70" x2="350" y2="330" class="sim-lifeline" />
+                        <line x1="500" y1="70" x2="500" y2="330" class="sim-lifeline" />
+
+                        <!-- Symbols -->
+                        <!-- Actor -->
+                        <g transform="translate(35, 10)">
+                            <circle cx="15" cy="8" r="6" fill="none" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="15" y1="14" x2="15" y2="30" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="5" y1="18" x2="25" y2="18" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="15" y1="30" x2="5" y2="45" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="15" y1="30" x2="25" y2="45" stroke="#94a3b8" stroke-width="2" />
+                            <text x="15" y="60" class="sim-text" fill="#94a3b8">:Usuário</text>
+                        </g>
+                        
+                        <!-- Boundary (View) -->
+                        <g transform="translate(180, 20)">
+                            <circle cx="20" cy="20" r="15" fill="none" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="5" y1="20" x2="-5" y2="20" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="-5" y1="10" x2="-5" y2="30" stroke="#94a3b8" stroke-width="2" />
+                            <text x="20" y="55" class="sim-text" fill="#94a3b8">:CadastroView</text>
+                        </g>
+
+                        <!-- Control -->
+                        <g transform="translate(330, 20)">
+                             <circle cx="20" cy="20" r="15" fill="none" stroke="#94a3b8" stroke-width="2" />
+                             <path d="M20 8 L25 2 L15 2 Z" fill="#94a3b8" />
+                             <text x="20" y="55" class="sim-text" fill="#94a3b8">:UserController</text>
+                        </g>
+
+                        <!-- Entity -->
+                        <g transform="translate(480, 20)">
+                             <circle cx="20" cy="18" r="15" fill="none" stroke="#94a3b8" stroke-width="2" />
+                             <line x1="5" y1="33" x2="35" y2="33" stroke="#94a3b8" stroke-width="2" />
+                             <text x="20" y="55" class="sim-text" fill="#94a3b8">:Usuario</text>
+                        </g>
+
+                        <!-- Activations -->
+                        <rect id="s-bar-u" x="45" y="80" width="10" height="220" class="sim-activation" />
+                        <rect id="s-bar-v" x="195" y="90" width="10" height="180" class="sim-activation" />
+                        <rect id="s-bar-c" x="345" y="110" width="10" height="140" class="sim-activation" />
+                        <rect id="s-bar-e" x="495" y="130" width="10" height="60" class="sim-activation" />
+
+                        <!-- Messages -->
+                        <line id="s-msg1" x1="55" y1="90" x2="195" y2="90" class="sim-message" marker-end="url(#sim-arrow3)" />
+                        <text id="s-txt1" x="125" y="85" class="sim-msg-text">1. Preencher Form</text>
+
+                        <line id="s-msg2" x1="205" y1="110" x2="345" y2="110" class="sim-message" marker-end="url(#sim-arrow3)" />
+                        <text id="s-txt2" x="275" y="105" class="sim-msg-text">2. salvar()</text>
+
+                        <line id="s-msg3" x1="355" y1="130" x2="495" y2="130" class="sim-message" marker-end="url(#sim-arrow3)" />
+                        <text id="s-txt3" x="425" y="125" class="sim-msg-text">3. create()</text>
+                        
+                        <line id="s-ret3" x1="495" y1="190" x2="355" y2="190" class="sim-message" stroke-dasharray="5,5" marker-end="url(#sim-arrow-return3)" />
+                        
+                        <line id="s-ret2" x1="345" y1="250" x2="205" y2="250" class="sim-message" stroke-dasharray="5,5" marker-end="url(#sim-arrow-return3)" />
+                        <text id="s-rtxt2" x="275" y="245" class="sim-msg-text">OK</text>
+
+                        <line id="s-ret1" x1="195" y1="270" x2="55" y2="270" class="sim-message" stroke-dasharray="5,5" marker-end="url(#sim-arrow-return3)" />
+                        <text id="s-rtxt1" x="125" y="265" class="sim-msg-text">Exibir Sucesso</text>
+
+                    </svg>
+                </div>
+
+                <div class="sim-controls">
+                    <button class="btn btn-purple" id="btn-sim-next" onclick="nextStepController()">
+                        <i class="ph ph-play"></i> Avançar
+                    </button>
+                    <button class="btn btn-purple" onclick="resetSim()" style="background: #334155; box-shadow: none;">
+                        <i class="ph ph-arrow-counter-clockwise"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navegação Fim -->
+            <div class="next-section">
+                <a href="uml.html" class="btn-next">
+                    <i class="ph ph-house"></i> Voltar ao Menu
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // --- INTERAÇÃO ANATOMIA ---
+        function explainSeq(part) {
+            const title = document.getElementById('seq-title');
+            const desc = document.getElementById('seq-desc');
+            const icon = document.getElementById('seq-icon');
+
+            // Anim
+            icon.style.transform = "scale(0.8)";
+            setTimeout(() => icon.style.transform = "scale(1)", 200);
+
+            if (part === 'object') { title.innerText = "Objeto / Linha de Vida"; desc.innerText = "Participante da interação."; }
+            else if (part === 'activation') { title.innerText = "Ativação"; desc.innerText = "Tempo de processamento ativo."; }
+            else if (part === 'msg-sync') { title.innerText = "Mensagem Síncrona"; desc.innerText = "Chamada bloqueante."; }
+            else if (part === 'msg-return') { title.innerText = "Retorno"; desc.innerText = "Resposta da chamada."; }
+            else if (part === 'self-call') { title.innerText = "Auto-Chamada"; desc.innerText = "Método interno."; }
+        }
+
+        // --- CONTROLE DE SIMULAÇÃO ---
+        let currentSimMode = 'visual'; // 'visual', 'fragment', 'stereo'
+        let simStep = 0;
+
+        function switchTab(mode) {
+            currentSimMode = mode;
+            resetSim();
+            
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            const btns = document.querySelectorAll('.tab-btn');
+            
+            // Hide all SVGs
+            document.getElementById('svg-login').style.display = 'none';
+            document.getElementById('svg-fragment').style.display = 'none';
+            document.getElementById('svg-stereo').style.display = 'none';
+
+            if(mode === 'visual') { 
+                btns[0].classList.add('active'); 
+                document.getElementById('svg-login').style.display = 'block';
+            } else if(mode === 'fragment') { 
+                btns[1].classList.add('active');
+                document.getElementById('svg-fragment').style.display = 'block';
+            } else {
+                btns[2].classList.add('active');
+                document.getElementById('svg-stereo').style.display = 'block';
+            }
+        }
+
+        function nextStepController() {
+            if(currentSimMode === 'visual') nextLoginStep();
+            else if(currentSimMode === 'fragment') nextFragmentStep();
+            else nextStereoStep();
+        }
+
+        // --- SIMULAÇÃO LOGIN ---
+        function nextLoginStep() {
+            if (simStep >= 6) return;
+            simStep++;
+            const statusEl = document.getElementById('sim-status');
+
+            if (simStep === 1) {
+                statusEl.innerText = "1. Usuário digita credenciais...";
+                document.getElementById('bar-user').classList.add('active');
+                showMsg('msg-1', 'txt-1');
+                setTimeout(() => document.getElementById('bar-front').classList.add('active'), 500);
+            } else if (simStep === 2) {
+                statusEl.innerText = "2. Frontend envia requisição ao Backend...";
+                showMsg('msg-2', 'txt-2');
+                setTimeout(() => document.getElementById('bar-back').classList.add('active'), 500);
+            } else if (simStep === 3) {
+                statusEl.innerText = "3. Backend consulta o Banco de Dados...";
+                showMsg('msg-3', 'txt-3');
+                setTimeout(() => document.getElementById('bar-db').classList.add('active'), 500);
+            } else if (simStep === 4) {
+                statusEl.innerText = "4. Banco retorna dados...";
+                document.getElementById('bar-db').classList.remove('active');
+                showMsg('msg-4', 'txt-4');
+            } else if (simStep === 5) {
+                statusEl.innerText = "5. Backend valida e gera token...";
+                document.getElementById('bar-back').classList.remove('active');
+                showMsg('msg-5', 'txt-5');
+            } else if (simStep === 6) {
+                statusEl.innerText = "6. Frontend redireciona usuário. Sucesso!";
+                document.getElementById('bar-front').classList.remove('active');
+                showMsg('msg-6', 'txt-6');
+                setTimeout(() => document.getElementById('bar-user').classList.remove('active'), 500);
+                endSim();
+            }
+        }
+
+        // --- SIMULAÇÃO FRAGMENTO ---
+        function nextFragmentStep() {
+            if (simStep >= 8) return;
+            simStep++;
+            const statusEl = document.getElementById('sim-status');
+
+            document.getElementById('f-bar1').classList.add('active');
+            document.getElementById('f-bar2').classList.add('active');
+
+            if (simStep === 1) {
+                statusEl.innerText = "Iteração 1: Verificando estoque...";
+                showMsg('f-msg1', 'f-txt1');
+            } else if (simStep === 2) {
+                statusEl.innerText = "Estoque OK. Retornando...";
+                showMsg('f-ret1', 'f-rtxt1');
+            } else if (simStep === 3) {
+                statusEl.innerText = "[ALT: Sim] Reservando item...";
+                hideMsg('f-msg1', 'f-txt1'); hideMsg('f-ret1', 'f-rtxt1');
+                showMsg('f-msg2', 'f-txt2');
+            } else if (simStep === 4) {
+                statusEl.innerText = "Reserva confirmada.";
+                showMsg('f-ret2', 'f-rtxt2');
+            } else if (simStep === 5) {
+                statusEl.innerText = "Iteração 2: Verificando estoque...";
+                hideMsg('f-msg2', 'f-txt2'); hideMsg('f-ret2', 'f-rtxt2');
+                showMsg('f-msg1', 'f-txt1'); 
+            } else if (simStep === 6) {
+                statusEl.innerText = "Estoque Insuficiente.";
+                showMsg('f-ret1', 'f-rtxt1');
+            } else if (simStep === 7) {
+                statusEl.innerText = "[ALT: Else] Registrando falta...";
+                hideMsg('f-msg1', 'f-txt1'); hideMsg('f-ret1', 'f-rtxt1');
+                showMsg('f-msg3', 'f-txt3');
+            } else if (simStep === 8) {
+                statusEl.innerText = "Falta registrada.";
+                showMsg('f-ret3', 'f-rtxt3');
+                endSim();
+            }
+        }
+
+        // --- SIMULAÇÃO ESTEREÓTIPOS (MVC) ---
+        function nextStereoStep() {
+            if (simStep >= 5) return;
+            simStep++;
+            const statusEl = document.getElementById('sim-status');
+
+            if (simStep === 1) {
+                statusEl.innerText = "Ator preenche formulário (Boundary)...";
+                document.getElementById('s-bar-u').classList.add('active');
+                showMsg('s-msg1', 's-txt1');
+                setTimeout(() => document.getElementById('s-bar-v').classList.add('active'), 500);
+            } else if (simStep === 2) {
+                statusEl.innerText = "View chama Controller para salvar...";
+                showMsg('s-msg2', 's-txt2');
+                setTimeout(() => document.getElementById('s-bar-c').classList.add('active'), 500);
+            } else if (simStep === 3) {
+                statusEl.innerText = "Controller cria Entidade...";
+                showMsg('s-msg3', 's-txt3');
+                setTimeout(() => document.getElementById('s-bar-e').classList.add('active'), 500);
+            } else if (simStep === 4) {
+                statusEl.innerText = "Entidade criada com sucesso.";
+                document.getElementById('s-bar-e').classList.remove('active');
+                document.getElementById('s-ret3').classList.add('active');
+            } else if (simStep === 5) {
+                statusEl.innerText = "Retorno ao usuário.";
+                document.getElementById('s-bar-c').classList.remove('active');
+                showMsg('s-ret2', 's-rtxt2');
+                setTimeout(() => {
+                    document.getElementById('s-bar-v').classList.remove('active');
+                    showMsg('s-ret1', 's-rtxt1');
+                    document.getElementById('s-bar-u').classList.remove('active');
+                }, 600);
+                endSim();
+            }
+        }
+
+        function showMsg(lineId, txtId) {
+            document.getElementById(lineId).classList.add('active');
+            document.getElementById(txtId).classList.add('active');
+        }
+        function hideMsg(lineId, txtId) {
+            document.getElementById(lineId).classList.remove('active');
+            document.getElementById(txtId).classList.remove('active');
+        }
+
+        function endSim() {
+            const btn = document.getElementById('btn-sim-next');
+            btn.disabled = true;
+            btn.innerText = "Fim";
+        }
+
+        function resetSim() {
+            simStep = 0;
+            document.getElementById('sim-status').innerText = "Clique em 'Avançar' para iniciar.";
+            
+            const btn = document.getElementById('btn-sim-next');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="ph ph-play"></i> Avançar';
+
+            document.querySelectorAll('.sim-activation').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.sim-message').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.sim-msg-text').forEach(el => el.classList.remove('active'));
+        }
+    </script>
+</body>
+</html>

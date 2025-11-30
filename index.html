@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engenharia de Software Interativa - Home</title>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos Globais -->
+    <link rel="stylesheet" href="resources/css/style.css">
+    <link rel="stylesheet" href="resources/css/index.css">
+</head>
+<body>
+<!-- (O conteúdo HTML permanece o mesmo, apenas o CSS foi movido) -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="ph ph-code"></i>
+            <h1>Engenharia de Software Interativa</h1>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-link active">
+                <i class="ph ph-house"></i> <span>Início</span>
+            </a>
+            
+            <div class="nav-category">Teoria Geral</div>
+            <a href="fundamentals.html" class="nav-link">
+                <i class="ph ph-book-open"></i> <span>Fundamentos</span>
+            </a>
+            <a href="requirements.html" class="nav-link">
+                <i class="ph ph-list-checks"></i> <span>Requisitos</span>
+            </a>
+
+            <div class="nav-category">Processos</div>
+            <a href="waterfall.html" class="nav-link">
+                <i class="ph ph-steps"></i> <span>Modelo Cascata</span>
+            </a>
+            <a href="vmodel.html" class="nav-link">
+                <i class="ph ph-letter-circle-v"></i> <span>Modelo V</span>
+            </a>
+            <a href="scrum.html" class="nav-link">
+                <i class="ph ph-arrows-clockwise"></i> <span>Agile / Scrum</span>
+            </a>
+            <a href="xp.html" class="nav-link">
+                <i class="ph ph-lightning"></i> <span>XP (Extreme)</span>
+            </a>
+            
+            <div class="nav-category">Modelagem</div>
+            <a href="uml.html" class="nav-link">
+                <i class="ph ph-tree-structure"></i> <span>Diagrama Classes</span>
+            </a>
+            <a href="usecase.html" class="nav-link">
+                <i class="ph ph-users-three"></i> <span>Casos de Uso</span>
+            </a>
+            <a href="expanded-usecase.html" class="nav-link">
+                <i class="ph ph-file-text"></i> <span>Caso de Uso Exp.</span>
+            </a>
+            <a href="activity.html" class="nav-link">
+                <i class="ph ph-git-commit"></i> <span>Atividades</span>
+            </a>
+            <a href="sequence.html" class="nav-link">
+                <i class="ph ph-arrows-left-right"></i> <span>Sequência</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Feito por <a href="http://minoro.github.io/" target="_blank" rel="noopener noreferrer">André M. Fusioka</a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <div class="container">
+            <section class="hero-section">
+                <div class="hero-icon">
+                    <i class="ph ph-code"></i>
+                </div>
+                <h2 class="hero-title">Engenharia de Software Interativa</h2>
+                <p class="hero-desc">
+                    Uma plataforma completa para aprender os conceitos fundamentais, processos de desenvolvimento e técnicas de modelagem através de simulações visuais e exemplos práticos.
+                </p>
+            </section>
+
+            <!-- FUNDAMENTOS -->
+            <h3 class="section-title text-indigo" style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;"><i class="ph ph-book-bookmark"></i> Teoria Geral</h3>
+            <div class="grid-2">
+                <a href="fundamentals.html" class="card border-indigo">
+                    <div class="card-header">
+                        <div class="card-icon bg-indigo"><i class="ph ph-book-open"></i></div>
+                        <div class="card-title">Fundamentos</div>
+                    </div>
+                    <p class="card-desc">Entenda o que é Engenharia de Software, as 4 atividades fundamentais e os tipos de processos.</p>
+                </a>
+                <a href="requirements.html" class="card border-red">
+                    <div class="card-header">
+                        <div class="card-icon bg-red"><i class="ph ph-list-checks"></i></div>
+                        <div class="card-title">Engenharia de Requisitos</div>
+                    </div>
+                    <p class="card-desc">Diferencie requisitos funcionais de não-funcionais e aprenda a escrever User Stories e especificações estruturadas.</p>
+                </a>
+            </div>
+
+            <!-- PROCESSOS -->
+            <h3 class="section-title text-blue" style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-top: 3rem;"><i class="ph ph-arrows-clockwise"></i> Processos de Software</h3>
+            <div class="grid-2">
+                <a href="waterfall.html" class="card border-blue">
+                    <div class="card-header">
+                        <div class="card-icon bg-blue"><i class="ph ph-steps"></i></div>
+                        <div class="card-title">Modelo Cascata</div>
+                    </div>
+                    <p class="card-desc">O modelo clássico sequencial. Simule as fases e entenda o alto custo de mudança e rigidez.</p>
+                </a>
+                <a href="vmodel.html" class="card border-purple">
+                    <div class="card-header">
+                        <div class="card-icon bg-purple"><i class="ph ph-letter-circle-v"></i></div>
+                        <div class="card-title">Modelo V</div>
+                    </div>
+                    <p class="card-desc">Foco em Verificação e Validação. Veja como cada fase de desenvolvimento se conecta aos testes.</p>
+                </a>
+                <a href="scrum.html" class="card border-green">
+                    <div class="card-header">
+                        <div class="card-icon bg-green"><i class="ph ph-arrows-clockwise"></i></div>
+                        <div class="card-title">Agile & Scrum</div>
+                    </div>
+                    <p class="card-desc">Gerencie um quadro Kanban interativo, entenda Sprints, papéis e cerimônias ágeis.</p>
+                </a>
+                <a href="xp.html" class="card border-orange">
+                    <div class="card-header">
+                        <div class="card-icon bg-orange"><i class="ph ph-lightning"></i></div>
+                        <div class="card-title">Extreme Programming (XP)</div>
+                    </div>
+                    <p class="card-desc">Práticas extremas de engenharia: Simule o ciclo TDD (Red-Green-Refactor) e conheça o Pair Programming.</p>
+                </a>
+            </div>
+
+            <!-- MODELAGEM -->
+            <h3 class="section-title text-purple" style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-top: 3rem;"><i class="ph ph-tree-structure"></i> Modelagem UML</h3>
+            <div class="grid-3">
+                <a href="uml.html" class="card border-purple">
+                    <div class="card-header">
+                        <div class="card-icon bg-purple"><i class="ph ph-tree-structure"></i></div>
+                        <div class="card-title">Diagrama de Classes</div>
+                    </div>
+                    <p class="card-desc">Estrutura estática. Classes, atributos, métodos e relacionamentos (Herança, Composição).</p>
+                </a>
+                <a href="usecase.html" class="card border-purple">
+                    <div class="card-header">
+                        <div class="card-icon bg-purple"><i class="ph ph-users-three"></i></div>
+                        <div class="card-title">Casos de Uso</div>
+                    </div>
+                    <p class="card-desc">Visão funcional. Atores, sistema, includes e extends.</p>
+                </a>
+                <a href="expanded-usecase.html" class="card border-purple">
+                    <div class="card-header">
+                        <div class="card-icon bg-purple"><i class="ph ph-file-text"></i></div>
+                        <div class="card-title">Caso de Uso Expandido</div>
+                    </div>
+                    <p class="card-desc">Especificação textual detalhada. Simule fluxos principais e alternativos de um cenário real.</p>
+                </a>
+                <a href="activity.html" class="card border-purple">
+                    <div class="card-header">
+                        <div class="card-icon bg-purple"><i class="ph ph-git-commit"></i></div>
+                        <div class="card-title">Diagrama de Atividades</div>
+                    </div>
+                    <p class="card-desc">Fluxo de controle. Decisões, loops e raias (swimlanes). Simule a execução de um algoritmo.</p>
+                </a>
+                <a href="sequence.html" class="card border-purple">
+                    <div class="card-header">
+                        <div class="card-icon bg-purple"><i class="ph ph-arrows-left-right"></i></div>
+                        <div class="card-title">Diagrama de Sequência</div>
+                    </div>
+                    <p class="card-desc">Interação temporal. Troca de mensagens entre objetos, fragmentos (loop/alt) e estereótipos MVC.</p>
+                </a>
+            </div>
+
+            <footer style="margin-top: 4rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; padding-bottom: 2rem; border-top: 1px solid var(--border-color); padding-top: 2rem;">
+                <p>&copy; 2025 Engenharia de Software Interativa. Desenvolvido para fins educacionais.</p>
+            </footer>
+        </div>
+    </main>
+</body>
+</html>

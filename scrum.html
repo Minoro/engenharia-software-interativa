@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engenharia de Software - Scrum</title>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos Globais -->
+    <link rel="stylesheet" href="resources/css/style.css">
+
+    <style>
+        /* ==========================================================================
+           1. ESTILOS COMUNS / UTILITÁRIOS (Específicos desta página)
+           ========================================================================== */
+        
+        /* Espaçamento */
+        .mt-header { margin-top: 1.5rem; }
+        .mb-section { margin-bottom: 3rem; }
+        .mb-label { margin-bottom: 1rem; }
+        .mb-sm { margin-bottom: 0.5rem; }
+        .mt-sm { margin-top: 0.5rem; }
+        
+        /* Tipografia */
+        .text-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        
+        .font-bold { font-weight: 700; }
+        .text-secondary { color: var(--text-secondary); }
+        
+        /* ==========================================================================
+           2. ESTILOS ESPECÍFICOS (SCRUM)
+           ========================================================================== */
+
+        /* --- Cards de Conceitos (Papéis e Artefatos) --- */
+        .scrum-concept-card { 
+            text-align: center;
+            border-top: 4px solid;
+            padding: 1.5rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+        .scrum-concept-card:hover { transform: translateY(-3px); }
+
+        .concept-icon { 
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Variações de Cores dos Conceitos */
+        .card-role-po { border-color: var(--color-blue); }
+        .icon-bg-po { background: var(--color-blue); }
+
+        .card-role-sm { border-color: var(--color-orange); }
+        .icon-bg-sm { background: var(--color-orange); }
+
+        .card-role-dev { border-color: var(--color-purple); }
+        .icon-bg-dev { background: var(--color-purple); }
+
+        .card-role-sprint { border-color: var(--color-green); }
+        .icon-bg-sprint { background: var(--color-green); }
+
+        /* --- Quadro Kanban --- */
+        .board-container {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+        
+        .board-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: center;
+            background: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .task-input { 
+            flex: 1;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95rem;
+        }
+        
+        .priority-select {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid #cbd5e1;
+            background: white;
+            cursor: pointer;
+        }
+
+        .kanban-board {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            min-height: 500px;
+        }
+        
+        @media(min-width: 768px) { 
+            .kanban-board { grid-template-columns: 1fr 1fr 1fr; } 
+        }
+
+        .kanban-col {
+            background: #e2e8f0;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border-top: 4px solid;
+        }
+
+        /* Estilos das Colunas */
+        .col-todo { background: #f8fafc; border-color: var(--color-blue); }
+        .col-doing { background: #eff6ff; border-color: var(--color-orange); }
+        .col-done { background: #f0fdf4; border-color: var(--color-green); }
+
+        .col-header {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Badges das Colunas */
+        .col-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .badge-todo { background: #e2e8f0; color: #475569; }
+        .badge-doing { background: #dbeafe; color: #1e40af; }
+        .badge-done { background: #dcfce7; color: #166534; }
+
+        .col-body {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding-right: 0.25rem;
+            min-height: 200px;
+        }
+
+        /* --- Cartões de Tarefa --- */
+        .task-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            cursor: grab;
+            border-left: 4px solid #cbd5e1;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .task-card:hover {
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        .task-card:active { cursor: grabbing; }
+
+        /* Cores de Prioridade */
+        .priority-high { border-left-color: var(--color-red); }
+        .priority-med { border-left-color: var(--color-orange); }
+        .priority-low { border-left-color: var(--color-blue); }
+        
+        .task-tags { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+        .task-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+        }
+        
+        .tag-high { background: var(--color-red-light); color: var(--color-red); }
+        .tag-med { background: var(--color-orange-light); color: var(--color-orange); }
+        .tag-low { background: var(--color-blue-light); color: var(--color-blue); }
+
+        .task-content {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+        .task-id {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+        }
+
+        /* --- Info da Sprint --- */
+        .sprint-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .sprint-timer-wrapper { text-align: right; }
+        .sprint-timer-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 0.25rem;
+            color: var(--text-muted);
+        }
+        
+        .timer-box {
+            font-family: monospace;
+            font-size: 1.25rem;
+            font-weight: 700; 
+            background: #1e293b;
+            color: var(--color-green);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+        }
+
+        /* Animação de Conclusão */
+        .task-done-check {
+            position: absolute;
+            bottom: 0.5rem;
+            right: 0.5rem;
+            color: var(--color-green);
+            font-size: 1.25rem;
+            display: none;
+        }
+        .col-done .task-card { background: #f0fdf4; opacity: 0.8; }
+        .col-done .task-done-check { display: block; }
+
+        /* --- Cerimônias --- */
+        .card-ceremony { border-left: 4px solid; }
+        .ceremony-planning { border-color: var(--color-blue); }
+        .ceremony-daily { border-color: var(--color-orange); }
+        .ceremony-review { border-color: var(--color-green); }
+        .ceremony-retro { border-color: var(--color-purple); }
+        
+        .ceremony-badge {
+            font-size: 0.8rem;
+            padding: 0.5rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+        .badge-info-blue { background: #eff6ff; color: var(--color-blue-dark); }
+        .badge-info-orange { background: #fff7ed; color: #c2410c; }
+        .badge-info-green { background: #f0fdf4; color: var(--color-green-dark); }
+        .badge-info-purple { background: #f3e8ff; color: #7e22ce; }
+
+        /* --- Prós e Contras --- */
+        .card-pros { background: var(--color-green-light); border: 1px solid #dcfce7; }
+        .card-cons { background: var(--color-red-light); border: 1px solid #fee2e2; }
+        
+        .pros-title { color: var(--color-green-dark); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .cons-title { color: #b91c1c; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        
+        .pros-list { list-style: none; color: #14532d; font-size: 0.9rem; line-height: 1.6; }
+        .cons-list { list-style: none; color: #7f1d1d; font-size: 0.9rem; line-height: 1.6; }
+        
+        .list-item { display: flex; gap: 0.5rem; align-items: start; margin-bottom: 0.5rem; }
+        .list-icon { margin-top: 3px; }
+
+        /* Botão Próximo */
+        .next-section { margin-top: 3rem; display: flex; justify-content: flex-end; }
+        
+        /* Ícones Coloridos */
+        .icon-check { margin-top: 3px; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar de Navegação -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="ph ph-code"></i>
+            <h1>Engenharia de Software Interativa</h1>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-link">
+                <i class="ph ph-house"></i> <span>Início</span>
+            </a>
+            
+            <div class="nav-category">Teoria Geral</div>
+            <a href="fundamentals.html" class="nav-link">
+                <i class="ph ph-book-open"></i> <span>Fundamentos</span>
+            </a>
+            <a href="requirements.html" class="nav-link">
+                <i class="ph ph-list-checks"></i> <span>Requisitos</span>
+            </a>
+
+            <div class="nav-category">Processos</div>
+            <a href="waterfall.html" class="nav-link">
+                <i class="ph ph-steps"></i> <span>Modelo Cascata</span>
+            </a>
+            <a href="vmodel.html" class="nav-link">
+                <i class="ph ph-letter-circle-v"></i> <span>Modelo V</span>
+            </a>
+            <!-- Link Ativo -->
+            <a href="scrum.html" class="nav-link active">
+                <i class="ph ph-arrows-clockwise"></i> <span>Agile / Scrum</span>
+            </a>
+            <a href="xp.html" class="nav-link">
+                <i class="ph ph-lightning"></i> <span>XP (Extreme)</span>
+            </a>
+            
+            <div class="nav-category">Modelagem</div>
+            <a href="uml.html" class="nav-link">
+                <i class="ph ph-tree-structure"></i> <span>Diagrama Classes</span>
+            </a>
+            <a href="usecase.html" class="nav-link">
+                <i class="ph ph-users-three"></i> <span>Casos de Uso</span>
+            </a>
+            <a href="expanded-usecase.html" class="nav-link">
+                <i class="ph ph-file-text"></i> <span>Caso de Uso Exp.</span>
+            </a>
+            <a href="activity.html" class="nav-link">
+                <i class="ph ph-git-commit"></i> <span>Atividades</span>
+            </a>
+            <a href="sequence.html" class="nav-link">
+                <i class="ph ph-arrows-left-right"></i> <span>Sequência</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Feito por <a href="http://minoro.github.io/" target="_blank" rel="noopener noreferrer">André M. Fusioka</a>
+        </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="content">
+        <div class="container">
+            
+            <header class="section-header">
+                <h2 class="section-title">
+                    <span class="text-green">Scrum (Agile)</span>
+                    <i class="ph ph-arrows-clockwise text-green"></i>
+                </h2>
+                <div class="card mt-header">
+                    <h3 class="font-bold mb-sm">O que é?</h3>
+                    <p class="text-desc-light">
+                        O Scrum é um framework ágil para gerenciar trabalhos complexos. Ele substitui o planejamento longo e detalhado (Cascata) por ciclos curtos e fixos chamados <strong>Sprints</strong> (geralmente 2-4 semanas), permitindo adaptação rápida e entregas frequentes de valor.
+                    </p>
+                </div>
+            </header>
+
+            <!-- Conceitos do Scrum -->
+            <h4 class="text-label mb-label">Estrutura do Scrum</h4>
+            <div class="grid-4 mb-section">
+                <!-- PO -->
+                <div class="card scrum-concept-card card-role-po">
+                    <div class="concept-icon icon-bg-po"><i class="ph ph-user-gear"></i></div>
+                    <h4 class="font-bold">Product Owner</h4>
+                    <p class="text-secondary mt-sm">Define "O Que" deve ser feito. Gerencia o Backlog e maximiza o valor.</p>
+                </div>
+                <!-- SM -->
+                <div class="card scrum-concept-card card-role-sm">
+                    <div class="concept-icon icon-bg-sm"><i class="ph ph-shield-check"></i></div>
+                    <h4 class="font-bold">Scrum Master</h4>
+                    <p class="text-secondary mt-sm">Guardião do processo. Remove impedimentos e facilita as cerimônias.</p>
+                </div>
+                <!-- Dev -->
+                <div class="card scrum-concept-card card-role-dev">
+                    <div class="concept-icon icon-bg-dev"><i class="ph ph-users-three"></i></div>
+                    <h4 class="font-bold">Time de Dev</h4>
+                    <p class="text-secondary mt-sm">Define "Como" fazer. Auto-organizável e multifuncional.</p>
+                </div>
+                <!-- Sprint -->
+                <div class="card scrum-concept-card card-role-sprint">
+                    <div class="concept-icon icon-bg-sprint"><i class="ph ph-package"></i></div>
+                    <h4 class="font-bold">Sprint</h4>
+                    <p class="text-secondary mt-sm">O coração do Scrum. Um ciclo fixo (Time-box) onde o trabalho é realizado.</p>
+                </div>
+            </div>
+
+            <!-- CERIMÔNIAS -->
+            <h4 class="text-label mb-label">Cerimônias (Eventos)</h4>
+            <div class="grid-2 mb-section">
+                <!-- Planning -->
+                <div class="card card-ceremony ceremony-planning">
+                    <h4 class="font-bold mb-sm">Sprint Planning</h4>
+                    <p class="text-secondary mb-sm">Onde o trabalho da Sprint é definido. O PO apresenta o que é prioridade e o time define quanto consegue entregar.</p>
+                    <div class="ceremony-badge badge-info-blue">
+                        <strong>Envolvidos:</strong> PO, Scrum Master, Dev Team
+                    </div>
+                </div>
+                <!-- Daily -->
+                <div class="card card-ceremony ceremony-daily">
+                    <h4 class="font-bold mb-sm">Daily Scrum</h4>
+                    <p class="text-secondary mb-sm">Reunião diária de 15 minutos para sincronizar atividades e identificar impedimentos.</p>
+                    <div class="ceremony-badge badge-info-orange">
+                        <strong>Envolvidos:</strong> Dev Team (SM facilita)
+                    </div>
+                </div>
+                <!-- Review -->
+                <div class="card card-ceremony ceremony-review">
+                    <h4 class="font-bold mb-sm">Sprint Review</h4>
+                    <p class="text-secondary mb-sm">Inspeção do incremento gerado. O time apresenta o que foi feito aos stakeholders e recebe feedback.</p>
+                    <div class="ceremony-badge badge-info-green">
+                        <strong>Envolvidos:</strong> Time Scrum + Stakeholders
+                    </div>
+                </div>
+                <!-- Retrospective -->
+                <div class="card card-ceremony ceremony-retro">
+                    <h4 class="font-bold mb-sm">Sprint Retrospective</h4>
+                    <p class="text-secondary mb-sm">Focada na melhoria do processo. O que funcionou? O que pode melhorar na próxima Sprint?</p>
+                    <div class="ceremony-badge badge-info-purple">
+                        <strong>Envolvidos:</strong> Apenas o Time Scrum
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quadro Kanban Interativo -->
+            <div class="board-container">
+                <div class="sprint-info">
+                    <div>
+                        <h3 class="font-bold" style="font-size: 1.25rem;">Quadro da Sprint 4</h3>
+                        <p class="text-desc-light" style="font-size: 0.9rem;">Arraste as tarefas para atualizar o status.</p>
+                    </div>
+                    <div class="sprint-timer-wrapper">
+                        <span class="sprint-timer-label">Tempo Restante</span>
+                        <div class="timer-box">08 Dias</div>
+                    </div>
+                </div>
+
+                <!-- Input de Tarefa -->
+                <div class="board-controls">
+                    <input type="text" id="new-task-input" placeholder="Nova tarefa (ex: Corrigir bug no login)..." class="task-input" onkeypress="handleEnter(event)">
+                    <select id="task-priority" class="priority-select">
+                        <option value="low">Baixa</option>
+                        <option value="med" selected>Média</option>
+                        <option value="high">Alta</option>
+                    </select>
+                    <button onclick="addTask()" class="btn btn-green">
+                        <i class="ph ph-plus-circle"></i> Adicionar ao Backlog
+                    </button>
+                </div>
+
+                <!-- Colunas Kanban -->
+                <div class="kanban-board">
+                    
+                    <!-- Coluna: A Fazer -->
+                    <div class="kanban-col col-todo">
+                        <div class="col-header">
+                            <span>Product Backlog</span>
+                            <span class="col-badge badge-todo">Todo</span>
+                        </div>
+                        <div id="col-todo" class="col-body" ondrop="drop(event)" ondragover="allowDrop(event)">
+                            <!-- Tarefas Iniciais -->
+                            <div id="task-1" draggable="true" ondragstart="drag(event)" class="task-card priority-high">
+                                <span class="task-id">#101</span>
+                                <div class="task-tags"><span class="task-tag tag-high">Alta</span></div>
+                                <div class="task-content">Login de Usuário</div>
+                            </div>
+                            <div id="task-2" draggable="true" ondragstart="drag(event)" class="task-card priority-med">
+                                <span class="task-id">#104</span>
+                                <div class="task-tags"><span class="task-tag tag-med">Média</span></div>
+                                <div class="task-content">Tela de Perfil</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna: Fazendo -->
+                    <div class="kanban-col col-doing">
+                        <div class="col-header">
+                            <span>Sprint Backlog</span>
+                            <span class="col-badge badge-doing">Doing</span>
+                        </div>
+                        <div id="col-doing" class="col-body" ondrop="drop(event)" ondragover="allowDrop(event)">
+                            <div id="task-3" draggable="true" ondragstart="drag(event)" class="task-card priority-high">
+                                <span class="task-id">#102</span>
+                                <div class="task-tags"><span class="task-tag tag-high">Alta</span></div>
+                                <div class="task-content">Integração API Pagamento</div>
+                            </div>
+                            <div id="task-4" draggable="true" ondragstart="drag(event)" class="task-card priority-low">
+                                <span class="task-id">#105</span>
+                                <div class="task-tags"><span class="task-tag tag-low">Baixa</span></div>
+                                <div class="task-content">Rodapé do Site</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna: Feito -->
+                    <div class="kanban-col col-done">
+                        <div class="col-header">
+                            <span>Incremento</span>
+                            <span class="col-badge badge-done">Done</span>
+                        </div>
+                        <div id="col-done" class="col-body" ondrop="drop(event)" ondragover="allowDrop(event)">
+                            <div id="task-5" draggable="true" ondragstart="drag(event)" class="task-card priority-med">
+                                <span class="task-id">#103</span>
+                                <div class="task-tags"><span class="task-tag tag-med">Média</span></div>
+                                <div class="task-content">Configuração do Servidor</div>
+                                <i class="ph ph-check-circle task-done-check"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SEÇÃO: PRÓS E CONTRAS -->
+            <div class="grid-2 mt-header">
+                <div class="card card-pros">
+                    <h4 class="pros-title">
+                        <i class="ph ph-thumbs-up"></i> Vantagens
+                    </h4>
+                    <ul class="pros-list">
+                        <li class="list-item"><i class="ph ph-check icon-check"></i> Adaptação rápida a mudanças de requisitos.</li>
+                        <li class="list-item"><i class="ph ph-check icon-check"></i> Entrega frequente de valor (software funcional).</li>
+                        <li class="list-item"><i class="ph ph-check icon-check"></i> Alta transparência e visibilidade do progresso.</li>
+                    </ul>
+                </div>
+                <div class="card card-cons">
+                    <h4 class="cons-title">
+                        <i class="ph ph-thumbs-down"></i> Desvantagens
+                    </h4>
+                    <ul class="cons-list">
+                        <li class="list-item"><i class="ph ph-x icon-check"></i> Risco de aumento de escopo indefinido (Scope Creep).</li>
+                        <li class="list-item"><i class="ph ph-x icon-check"></i> Exige disciplina e maturidade da equipe.</li>
+                        <li class="list-item"><i class="ph ph-x icon-check"></i> Excesso de reuniões se não gerenciado corretamente.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Navegação Próximo -->
+            <div class="next-section">
+                <a href="xp.html" class="btn-next">
+                    Próximo: Extreme Programming <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // --- KANBAN LOGIC ---
+
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+            ev.target.style.opacity = '0.5';
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            var data = ev.dataTransfer.getData("text");
+            var draggedElement = document.getElementById(data);
+            
+            if (!draggedElement) return;
+            
+            draggedElement.style.opacity = '1';
+            
+            // Encontrar o elemento pai correto (col-body)
+            let target = ev.target;
+            
+            // Subir na hierarquia até achar uma coluna ou o board
+            while (!target.classList.contains('col-body') && !target.classList.contains('kanban-col') && target.id !== 'scrum') {
+                target = target.parentElement;
+                if (!target) return; // Segurança contra null
+            }
+
+            // Se achou a coluna inteira, pegar o corpo dela
+            if (target.classList.contains('kanban-col')) {
+                target = target.querySelector('.col-body');
+            }
+
+            if (target && target.classList.contains('col-body')) {
+                target.appendChild(draggedElement);
+                
+                // Lógica Visual de Conclusão (Checkmark e Cor)
+                const isDoneCol = target.id === 'col-done';
+                const checkIcon = draggedElement.querySelector('.task-done-check');
+                
+                if (isDoneCol) {
+                    if (!checkIcon) {
+                        const icon = document.createElement('i');
+                        icon.className = 'ph ph-check-circle task-done-check';
+                        draggedElement.appendChild(icon);
+                    }
+                } else {
+                    if (checkIcon) checkIcon.remove();
+                }
+            }
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') addTask();
+        }
+
+        function addTask() {
+            const input = document.getElementById('new-task-input');
+            const text = input.value.trim();
+            const prioritySelect = document.getElementById('task-priority');
+            const priority = prioritySelect.value;
+            
+            if (!text) return;
+
+            const todoCol = document.getElementById('col-todo');
+            const newId = 'task-' + new Date().getTime(); // ID Único
+            const taskNum = Math.floor(Math.random() * 899) + 100; // Número fictício
+
+            // Criar Elemento
+            const div = document.createElement('div');
+            div.id = newId;
+            div.draggable = true;
+            div.ondragstart = function(event) { drag(event) };
+            
+            // Definir classes baseadas na prioridade
+            let borderClass = 'priority-low';
+            let tagClass = 'tag-low';
+            let tagText = 'Baixa';
+
+            if (priority === 'high') { borderClass = 'priority-high'; tagClass = 'tag-high'; tagText = 'Alta'; }
+            if (priority === 'med') { borderClass = 'priority-med'; tagClass = 'tag-med'; tagText = 'Média'; }
+
+            div.className = `task-card ${borderClass}`;
+            
+            div.innerHTML = `
+                <span class="task-id">#${taskNum}</span>
+                <div class="task-tags"><span class="task-tag ${tagClass}">${tagText}</span></div>
+                <div class="task-content">${text}</div>
+            `;
+
+            // Inserir no topo da lista Todo
+            if (todoCol.firstChild) {
+                todoCol.insertBefore(div, todoCol.firstChild);
+            } else {
+                todoCol.appendChild(div);
+            }
+            
+            // Limpar input
+            input.value = '';
+        }
+    </script>
+</body>
+</html>

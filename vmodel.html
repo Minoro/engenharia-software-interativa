@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engenharia de Software - Modelo V</title>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos Globais -->
+    <link rel="stylesheet" href="resources/css/style.css">
+    <link rel="stylesheet" href="resources/css/vmodel.css">
+
+    <style>
+        /* ==========================================================================
+           1. ESTILOS COMUNS / UTILITÁRIOS (Aplicáveis a layouts gerais)
+           ========================================================================== */
+        
+        /* Espaçamento e Layout */
+        .mt-header { margin-top: 1.5rem; }
+        .mb-header { margin-bottom: 0.5rem; }
+        .mb-desc { margin-bottom: 1rem; }
+        .mb-large { margin-bottom: 1.5rem; }
+        
+        .text-center { text-align: center; }
+        
+        /* Tipografia Auxiliar */
+        .text-desc-light { color: var(--text-secondary); line-height: 1.6; }
+        .text-sm-bold { font-weight: 700; font-size: 1.1rem; }
+        .font-bold { font-weight: 700; }
+        
+        /* Estados de Exibição e Interação */
+        .hidden { display: none; }
+        .opacity-0 { opacity: 0; }
+        .opacity-100 { opacity: 1; }
+        .cursor-pointer { cursor: pointer; }
+        .cursor-not-allowed { cursor: not-allowed; }
+        
+        /* Utilitários de Transição */
+        .transition-opacity { transition: opacity 0.3s; }
+
+        /* Botões e Controles */
+        .btn-disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+        
+        /* Cores de Texto Adicionais */
+        .text-color-green { color: var(--color-green-dark); }
+        .text-color-red { color: var(--color-red); }
+        .text-color-secondary { color: var(--text-secondary); }
+        .text-color-orange { color: var(--color-orange); }
+        
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar de Navegação -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="ph ph-code"></i>
+            <h1>Engenharia de Software Interativa</h1>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-link">
+                <i class="ph ph-house"></i> <span>Início</span>
+            </a>
+            
+            <div class="nav-category">Teoria Geral</div>
+            <a href="fundamentals.html" class="nav-link">
+                <i class="ph ph-book-open"></i> <span>Fundamentos</span>
+            </a>
+            <a href="requirements.html" class="nav-link">
+                <i class="ph ph-list-checks"></i> <span>Requisitos</span>
+            </a>
+
+            <div class="nav-category">Processos</div>
+            <a href="waterfall.html" class="nav-link">
+                <i class="ph ph-steps"></i> <span>Modelo Cascata</span>
+            </a>
+            <!-- Link Ativo -->
+            <a href="vmodel.html" class="nav-link active">
+                <i class="ph ph-letter-circle-v"></i> <span>Modelo V</span>
+            </a>
+            <a href="scrum.html" class="nav-link">
+                <i class="ph ph-arrows-clockwise"></i> <span>Agile / Scrum</span>
+            </a>
+            <a href="xp.html" class="nav-link">
+                <i class="ph ph-lightning"></i> <span>XP (Extreme)</span>
+            </a>
+            
+            <div class="nav-category">Modelagem</div>
+            <a href="uml.html" class="nav-link">
+                <i class="ph ph-tree-structure"></i> <span>Diagrama Classes</span>
+            </a>
+            <a href="usecase.html" class="nav-link">
+                <i class="ph ph-users-three"></i> <span>Casos de Uso</span>
+            </a>
+            <a href="expanded-usecase.html" class="nav-link">
+                <i class="ph ph-file-text"></i> <span>Caso de Uso Exp.</span>
+            </a>
+            <a href="activity.html" class="nav-link">
+                <i class="ph ph-git-commit"></i> <span>Atividades</span>
+            </a>
+            <a href="sequence.html" class="nav-link">
+                <i class="ph ph-arrows-left-right"></i> <span>Sequência</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Feito por <a href="http://minoro.github.io/" target="_blank" rel="noopener noreferrer">André M. Fusioka</a>
+        </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="content">
+        <div class="container">
+            
+            <header class="section-header">
+                <h2 class="section-title">
+                    <span class="text-indigo">Modelo V</span>
+                    <i class="ph ph-letter-circle-v text-indigo"></i>
+                </h2>
+                <div class="card mt-header">
+                    <h3 class="mb-header font-bold">Simulação de Verificação e Validação</h3>
+                    <p class="text-desc-light mb-desc">
+                        O Modelo V é uma variação do modelo cascata que demonstra a relação entre cada fase do ciclo de vida de desenvolvimento e sua fase de teste associada. Ele enfatiza que o planejamento dos testes deve ocorrer em paralelo ao desenvolvimento.
+                    </p>
+                    <div class="info-box-blue">
+                        <i class="ph ph-info info-icon"></i>
+                        <div>
+                            <strong>Instrução Interativa:</strong> Clique nos blocos de teste (lado direito) para simular uma <strong>falha</strong> (eles ficarão vermelhos). Depois, clique em "Executar Ciclo". Se ocorrer um erro, você poderá corrigi-lo e continuar.
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Controles da Simulação -->
+            <div class="sim-controls-wrapper">
+                <button onclick="runVModelSimulation()" id="v-run-btn" class="btn btn-indigo btn-lg">
+                    <i class="ph ph-play-circle" style="font-size: 1.25rem;"></i> Executar Ciclo
+                </button>
+                <div id="v-status" class="run-status">Aguardando início...</div>
+            </div>
+
+            <!-- Área Visual do Modelo V -->
+            <div class="v-container">
+                <!-- SVG Background (Linhas de conexão e erro) -->
+                <svg class="svg-absolute">
+                    <!-- Linhas do V (Decorativas) -->
+                    <line x1="15%" y1="10%" x2="50%" y2="85%" stroke="white" stroke-width="2" stroke-dasharray="5,5" stroke-opacity="0.2" />
+                    <line x1="85%" y1="10%" x2="50%" y2="85%" stroke="white" stroke-width="2" stroke-dasharray="5,5" stroke-opacity="0.2" />
+                    
+                    <!-- Linhas de Sucesso (Verdes) -->
+                    <line id="line-1" x1="33%" y1="12%" x2="66%" y2="12%" class="svg-line-connect opacity-0" />
+                    <line id="line-2" x1="38%" y1="32%" x2="62%" y2="32%" class="svg-line-connect opacity-0" />
+                    <line id="line-3" x1="43%" y1="50%" x2="57%" y2="50%" class="svg-line-connect opacity-0" />
+
+                    <!-- Linhas de Erro (Vermelhas Tracejadas) -->
+                    <path id="error-path-1" d="M 66% 12% Q 50% 25% 33% 12%" class="svg-line-error opacity-0" marker-end="url(#arrowhead)" />
+                    <path id="error-path-2" d="M 62% 35% Q 50% 45% 38% 35%" class="svg-line-error opacity-0" marker-end="url(#arrowhead)" />
+                    <path id="error-path-3" d="M 57% 58% Q 50% 65% 43% 58%" class="svg-line-error opacity-0" marker-end="url(#arrowhead)" />
+
+                    <!-- Definição da seta -->
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                          <polygon points="0 0, 10 3.5, 0 7" fill="#ef4444" />
+                        </marker>
+                    </defs>
+                </svg>
+
+                <div class="v-layout">
+                    <!-- Coluna Esquerda (Desenvolvimento) -->
+                    <div class="v-col">
+                        <div id="dev-1" class="v-step">
+                            <div class="v-step-title">1. Requisitos</div>
+                            <div class="v-step-desc">Especificação</div>
+                        </div>
+                        <div id="dev-2" class="v-step">
+                            <div class="v-step-title">2. Design Sistema</div>
+                            <div class="v-step-desc">Arquitetura</div>
+                        </div>
+                        <div id="dev-3" class="v-step">
+                            <div class="v-step-title">3. Design Detalhado</div>
+                            <div class="v-step-desc">Módulos</div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Direita (Testes - Interativos) -->
+                    <div class="v-col right">
+                        <!-- UAT -->
+                        <div id="test-1" onclick="toggleVFailure(1)" class="v-step" title="Clique para simular falha">
+                            <div class="fail-badge"><i class="ph ph-bug"></i></div>
+                            <div class="v-step-title">Aceitação (UAT)</div>
+                            <div class="v-step-desc">Valida Requisitos</div>
+                        </div>
+                        <!-- Sistema -->
+                        <div id="test-2" onclick="toggleVFailure(2)" class="v-step" title="Clique para simular falha">
+                            <div class="fail-badge"><i class="ph ph-bug"></i></div>
+                            <div class="v-step-title">Teste Sistema</div>
+                            <div class="v-step-desc">Valida Design</div>
+                        </div>
+                        <!-- Unitário -->
+                        <div id="test-3" onclick="toggleVFailure(3)" class="v-step" title="Clique para simular falha">
+                            <div class="fail-badge"><i class="ph ph-bug"></i></div>
+                            <div class="v-step-title">Teste Unitário</div>
+                            <div class="v-step-desc">Valida Código</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vértice (Implementação) -->
+                <div class="v-coding" id="coding-step">
+                    <i class="ph ph-code v-coding-icon"></i>
+                    <div class="text-sm-bold">4. Codificação</div>
+                    <div class="v-step-desc">Implementação</div>
+                </div>
+            </div>
+
+            <!-- Conceitos Práticos -->
+            <div class="grid-2">
+                <div class="card card-concept">
+                    <h4 class="text-concept-title">Conceito de Validação</h4>
+                    <p class="text-concept-body">
+                        Se uma falha é encontrada durante um teste, o processo exige um retorno à fase de design correspondente para correção. Isso garante que o que foi planejado (esquerda) foi realmente entregue (direita).
+                    </p>
+                </div>
+                <div class="card card-cons">
+                    <h4 class="text-cons-title">Custo da Falha</h4>
+                    <p class="text-cons-body">
+                        Quanto mais tarde o erro for encontrado (subindo pelo lado direito do V), mais caro é o conserto, pois exige refazer etapas fundamentais de design e recodificar a solução.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navegação Próximo -->
+            <div class="next-section">
+                <a href="scrum.html" class="btn-next">
+                    Próximo: Agile & Scrum <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // --- LOGICA DA SIMULAÇÃO V-MODEL ---
+        
+        // Estado das falhas (1=UAT, 2=Sistema, 3=Unitário)
+        let vFailureState = { 1: false, 2: false, 3: false };
+
+        // Função para ativar/desativar falhas ao clicar
+        function toggleVFailure(level) {
+            // Não permitir mudar falhas enquanto executa correção (botão vermelho)
+            const btn = document.getElementById('v-run-btn');
+            if (btn.classList.contains('btn-danger')) return;
+
+            vFailureState[level] = !vFailureState[level];
+            const el = document.getElementById(`test-${level}`);
+            
+            // Adiciona ou remove classe visual de gatilho
+            if(vFailureState[level]) {
+                el.classList.add('fail-trigger');
+            } else {
+                el.classList.remove('fail-trigger');
+            }
+        }
+
+        // Mapeamento das etapas para o fluxo
+        const flowSteps = [
+            { id: 'dev-1', type: 'dev' },
+            { id: 'dev-2', type: 'dev' },
+            { id: 'dev-3', type: 'dev' },
+            { id: 'coding-step', type: 'code' },
+            { id: 'test-3', type: 'test', level: 3, returnTo: 'dev-3', name: 'Teste Unitário' },
+            { id: 'test-2', type: 'test', level: 2, returnTo: 'dev-2', name: 'Teste de Sistema' },
+            { id: 'test-1', type: 'test', level: 1, returnTo: 'dev-1', name: 'Aceitação (UAT)' }
+        ];
+
+        // Função Principal de Execução (com suporte a start customizado)
+        async function runVModelSimulation(startStepIndex = 0) {
+            const btn = document.getElementById('v-run-btn');
+            const status = document.getElementById('v-status');
+            
+            // Bloquear botão
+            btn.disabled = true;
+            btn.classList.add('btn-disabled');
+            btn.className = "btn btn-indigo btn-lg btn-disabled"; // Resetar e aplicar disabled
+            btn.innerHTML = '<i class="ph ph-play-circle" style="font-size: 1.25rem;"></i> Executando...';
+            
+            // Limpar classes
+            if (startStepIndex === 0) {
+                document.querySelectorAll('.v-step').forEach(el => {
+                    el.classList.remove('active', 'success', 'bug', 'fixing');
+                });
+                // Limpar linhas
+                ['line-1', 'line-2', 'line-3', 'error-path-1', 'error-path-2', 'error-path-3'].forEach(id => {
+                    document.getElementById(id).classList.remove('opacity-100');
+                    document.getElementById(id).classList.add('opacity-0');
+                });
+                document.getElementById('coding-step').classList.remove('active', 'success');
+            } else {
+                // Modo Retomada
+                document.querySelectorAll('.v-step').forEach(el => {
+                    el.classList.remove('bug', 'fixing');
+                });
+                ['error-path-1', 'error-path-2', 'error-path-3'].forEach(id => {
+                    document.getElementById(id).classList.remove('opacity-100');
+                    document.getElementById(id).classList.add('opacity-0');
+                });
+            }
+
+            const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+            
+            const setClass = (id, cls) => {
+                const el = document.getElementById(id);
+                el.classList.remove('active');
+                el.classList.add(cls);
+            };
+            const activate = (id) => document.getElementById(id).classList.add('active');
+
+            // --- EXECUÇÃO DO FLUXO ---
+            for (let i = startStepIndex; i < flowSteps.length; i++) {
+                const step = flowSteps[i];
+                
+                // Texto de Status
+                if (step.type === 'dev') status.innerText = `Executando: ${document.getElementById(step.id).querySelector('.v-step-title').innerText}...`;
+                if (step.type === 'code') status.innerText = "Codificando e Implementando...";
+                if (step.type === 'test') status.innerText = `Verificando: ${step.name}...`;
+                
+                status.classList.remove('text-color-green', 'text-color-red');
+                status.classList.add('text-color-secondary');
+
+                activate(step.id);
+                await wait(800);
+
+                // Checagem de Falha
+                if (step.type === 'test' && vFailureState[step.level]) {
+                    handleFailure(step.level, step.returnTo, `FALHA DETECTADA: ${step.name}!`);
+                    return;
+                }
+
+                // Sucesso na etapa
+                setClass(step.id, 'success');
+                
+                // Mostrar linha verde
+                if (step.type === 'test') {
+                    const line = document.getElementById(`line-${step.level}`);
+                    line.classList.remove('opacity-0');
+                    line.classList.add('opacity-100');
+                }
+            }
+
+            // Sucesso Total
+            status.innerText = "Ciclo concluído com sucesso! Software validado e entregue.";
+            status.classList.remove('text-color-secondary');
+            status.classList.add('text-color-green');
+            
+            btn.disabled = false;
+            btn.classList.remove('btn-disabled');
+            btn.classList.add('cursor-pointer');
+            btn.innerHTML = '<i class="ph ph-arrow-counter-clockwise" style="font-size: 1.25rem;"></i> Reiniciar';
+            btn.onclick = () => runVModelSimulation(0);
+        }
+
+        // Manipulador de Falhas
+        function handleFailure(level, returnId, msg) {
+            const status = document.getElementById('v-status');
+            const btn = document.getElementById('v-run-btn');
+            
+            document.getElementById(`test-${level}`).classList.remove('active');
+            document.getElementById(`test-${level}`).classList.add('bug');
+            
+            status.innerText = msg;
+            status.classList.remove('text-color-secondary');
+            status.classList.add('text-color-red');
+            
+            const errorLine = document.getElementById(`error-path-${level}`);
+            errorLine.classList.remove('opacity-0');
+            errorLine.classList.add('opacity-100');
+
+            setTimeout(() => {
+                document.getElementById(returnId).classList.add('bug');
+            }, 500);
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.classList.remove('btn-disabled', 'btn-indigo');
+                btn.classList.add('btn-danger', 'cursor-pointer');
+                btn.innerHTML = '<i class="ph ph-wrench" style="font-size: 1.25rem;"></i> Corrigir e Retestar';
+                
+                let resumeIndex = 0;
+                if (returnId === 'dev-2') resumeIndex = 1;
+                if (returnId === 'dev-3') resumeIndex = 2;
+
+                btn.onclick = () => fixAndResume(level, returnId, resumeIndex);
+                
+                status.innerText = msg + " Clique em Corrigir para ajustar a etapa de desenvolvimento.";
+            }, 1000);
+        }
+
+        // Lógica de Correção
+        async function fixAndResume(level, returnId, resumeIndex) {
+            const btn = document.getElementById('v-run-btn');
+            const status = document.getElementById('v-status');
+            
+            btn.disabled = true;
+            btn.classList.add('btn-disabled');
+            
+            const devBox = document.getElementById(returnId);
+            devBox.classList.remove('bug');
+            devBox.classList.add('fixing');
+            
+            status.innerText = "Aplicando correções no design/requisitos...";
+            status.classList.remove('text-color-red');
+            status.classList.add('text-color-orange');
+
+            await new Promise(r => setTimeout(r, 1500));
+            
+            devBox.classList.remove('fixing');
+            
+            vFailureState[level] = false;
+            document.getElementById(`test-${level}`).classList.remove('fail-trigger');
+            
+            // Restaurar botão para estilo normal antes de reiniciar
+            btn.classList.remove('btn-danger');
+            btn.classList.add('btn-indigo');
+
+            runVModelSimulation(resumeIndex);
+        }
+    </script>
+</body>
+</html>

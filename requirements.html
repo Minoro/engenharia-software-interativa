@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engenharia de Software - Requisitos</title>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos Globais do Site -->
+    <link rel="stylesheet" href="resources/css/style.css">
+    <!-- Estilos Específicos da Página -->
+    <link rel="stylesheet" href="resources/css/requirements.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="ph ph-code"></i>
+            <h1>Engenharia de Software Interativa</h1>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-link">
+                <i class="ph ph-house"></i> <span>Início</span>
+            </a>
+            
+            <div class="nav-category">Teoria Geral</div>
+            <a href="fundamentals.html" class="nav-link">
+                <i class="ph ph-book-open"></i> <span>Fundamentos</span>
+            </a>
+
+            <a href="requirements.html" class="nav-link active">
+                <i class="ph ph-list-checks"></i> <span>Requisitos</span>
+            </a>
+
+            <div class="nav-category">Processos</div>
+            <a href="waterfall.html" class="nav-link">
+                <i class="ph ph-steps"></i> <span>Modelo Cascata</span>
+            </a>
+            <a href="vmodel.html" class="nav-link">
+                <i class="ph ph-letter-circle-v"></i> <span>Modelo V</span>
+            </a>
+            <a href="scrum.html" class="nav-link">
+                <i class="ph ph-arrows-clockwise"></i> <span>Agile / Scrum</span>
+            </a>
+            <a href="xp.html" class="nav-link">
+                <i class="ph ph-lightning"></i> <span>XP (Extreme)</span>
+            </a>
+            
+            <div class="nav-category">Modelagem</div>
+            <a href="uml.html" class="nav-link">
+                <i class="ph ph-tree-structure"></i> <span>Diagrama Classes</span>
+            </a>
+            <a href="usecase.html" class="nav-link">
+                <i class="ph ph-users-three"></i> <span>Casos de Uso</span>
+            </a>
+            <a href="expanded-usecase.html" class="nav-link">
+                <i class="ph ph-file-text"></i> <span>Caso de Uso Exp.</span>
+            </a>
+            <a href="activity.html" class="nav-link">
+                <i class="ph ph-git-commit"></i> <span>Atividades</span>
+            </a>
+            <a href="sequence.html" class="nav-link">
+                <i class="ph ph-arrows-left-right"></i> <span>Sequência</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Feito por <a href="http://minoro.github.io/" target="_blank" rel="noopener noreferrer">André M. Fusioka</a>
+        </div>
+    </aside>
+
+    <!-- Conteúdo -->
+    <main class="content">
+        <div class="container">
+            
+            <header class="section-header">
+                <h2 class="section-title">
+                    <span class="text-red">Engenharia de Requisitos</span>
+                    <i class="ph ph-list-checks text-red"></i>
+                </h2>
+                <div class="card mt-header">
+                    <h3 class="text-block-title">O que são Requisitos?</h3>
+                    <p class="text-desc">
+                        Requisitos são as descrições do que o sistema deve fazer (funcionalidades), as restrições sob as quais deve operar e como deve se comportar. Eles variam desde declarações abstratas de alto nível até especificações matemáticas detalhadas.
+                    </p>
+                </div>
+            </header>
+
+            <!-- User vs System -->
+            <h4 class="req-section-title">Níveis de Abstração</h4>
+            
+            <div class="vs-container">
+                <div class="vs-side vs-user">
+                    <div class="vs-title vs-title-user"><i class="ph ph-user"></i> Requisitos de Usuário</div>
+                    <p class="text-desc">Declarações em linguagem natural e diagramas simples sobre o que o sistema deve fornecer. Focados no cliente/gerente.</p>
+                    <div class="req-example user-ex">
+                        "O sistema deve permitir que os gerentes gerem relatórios mensais de vendas."
+                    </div>
+                </div>
+                <div class="vs-side vs-system">
+                    <div class="vs-title vs-title-system"><i class="ph ph-cpu"></i> Requisitos de Sistema</div>
+                    <p class="text-desc">Descrições detalhadas das funções, serviços e restrições operacionais. Define exatamente o que será implementado.</p>
+                    <div class="req-example sys-ex">
+                        "Ao selecionar 'Relatório', o sistema deve consultar a tabela SALES filtrando por DATE > 01/MM/AAAA e renderizar um PDF..."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tipos de Requisitos -->
+            <h4 class="req-section-title">Tipos de Requisitos (Clique para ver)</h4>
+            
+            <div class="type-tabs">
+                <div class="type-tab tab-func active" onclick="switchType('func')">
+                    <i class="ph ph-gear"></i> Funcionais
+                </div>
+                <div class="type-tab tab-nonfunc" onclick="switchType('nonfunc')">
+                    <i class="ph ph-shield-check"></i> Não-Funcionais
+                </div>
+                <div class="type-tab tab-domain" onclick="switchType('domain')">
+                    <i class="ph ph-globe"></i> De Domínio
+                </div>
+            </div>
+
+            <!-- Conteúdo: Funcional -->
+            <div id="content-func" class="type-content active border-l-green">
+                <div class="flex-start-gap">
+                    <div>
+                        <i class="ph ph-gear type-icon text-green"></i>
+                        <h3 class="text-block-title text-green">Requisitos Funcionais</h3>
+                        <p class="text-desc mb-medium">
+                            Descrevem o que o sistema deve fazer. São os serviços que o sistema fornece, como ele reage a entradas específicas e como se comporta em situações particulares.
+                        </p>
+                        <ul class="req-list">
+                            <li>O usuário deve poder buscar livros por título.</li>
+                            <li>O sistema deve enviar um e-mail de confirmação após a compra.</li>
+                            <li>O sistema deve bloquear usuários após 3 tentativas de senha incorretas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conteúdo: Não-Funcional -->
+            <div id="content-nonfunc" class="type-content border-l-red">
+                <div class="flex-start-gap">
+                    <div>
+                        <i class="ph ph-shield-check type-icon text-red"></i>
+                        <h3 class="text-block-title text-red">Requisitos Não-Funcionais</h3>
+                        <p class="text-desc mb-medium">
+                            Restrições aos serviços ou funções oferecidos pelo sistema. Incluem restrições de tempo, processo de desenvolvimento, padrões, segurança, etc.
+                        </p>
+                        <div class="grid-3">
+                            <div class="req-card-mini">
+                                <strong>Desempenho</strong>
+                                <span>O sistema deve responder em até 2s.</span>
+                            </div>
+                            <div class="req-card-mini">
+                                <strong>Segurança</strong>
+                                <span>Todos os dados devem ser criptografados.</span>
+                            </div>
+                            <div class="req-card-mini">
+                                <strong>Disponibilidade</strong>
+                                <span>O sistema deve estar online 99.9% do tempo.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conteúdo: Domínio -->
+            <div id="content-domain" class="type-content border-l-purple">
+                <div class="flex-start-gap">
+                    <div>
+                        <i class="ph ph-globe type-icon text-purple"></i>
+                        <h3 class="text-block-title text-purple">Requisitos de Domínio</h3>
+                        <p class="text-desc mb-medium">
+                            Requisitos que vêm do domínio de aplicação do sistema e que refletem características e restrições desse domínio (leis, física, regras de negócio externas).
+                        </p>
+                        <div class="domain-box">
+                            <strong>Exemplo (Sistema Hospitalar):</strong><br>
+                            "Devido à regulamentação de privacidade (LGPD/HIPAA), o sistema não deve permitir que o histórico do paciente seja deletado antes de 5 anos."
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOVA SEÇÃO: FORMATOS DE ESPECIFICAÇÃO (ABAS) -->
+            <div class="mt-section">
+                <h4 class="req-section-title">Formatos de Especificação</h4>
+                
+                <div class="format-tabs">
+                    <div class="format-tab active" onclick="switchFormat('struct')">Tradicional (Estruturado)</div>
+                    <div class="format-tab" onclick="switchFormat('agile')">Ágil (User Stories)</div>
+                </div>
+
+                <!-- ABA 1: TRADICIONAL (Requisitos Estruturados) -->
+                <div id="fmt-struct" class="fmt-content active">
+                    <p class="text-desc mb-medium">
+                        Para evitar ambiguidade, requisitos de sistema devem ser escritos de forma estruturada. Uma abordagem comum é definir claramente a <strong>Função</strong>, a <strong>Entidade</strong> e a <strong>Ação</strong>.
+                    </p>
+                    
+                    <div class="struct-box">
+                        <span class="struct-label">Padrão de Escrita</span>
+                        O sistema deve <span class="struct-highlight">permitir</span> que o <span class="struct-highlight">[Usuário]</span> realize <span class="struct-highlight">[Ação]</span> sobre <span class="struct-highlight">[Objeto]</span> quando <span class="struct-highlight">[Condição]</span>.
+                        <br><br>
+                        > O sistema deve permitir que o <strong>Gerente</strong> aprove <strong>Solicitações de Compra</strong> quando o valor for <strong>menor que R$ 5.000</strong>.
+                    </div>
+                    
+                    <!-- Novos Exemplos Práticos -->
+                    <div class="grid-3" style="margin-top: 2rem;">
+                        <!-- Exemplo 1 -->
+                        <div class="card border-l-blue">
+                            <h5 class="text-block-title flex-align-center">
+                                <i class="ph ph-lock-key"></i> Autenticação
+                            </h5>
+                            <p class="text-desc mb-small text-sm">
+                                <strong>Usuário:</strong> Cliente<br>
+                                <strong>Ação:</strong> Redefinir Senha
+                            </p>
+                            <div class="req-card-example-box">
+                                "O sistema deve permitir que o <strong>Cliente</strong> solicite a redefinição de senha fornecendo seu <strong>e-mail cadastrado</strong>."
+                            </div>
+                        </div>
+                        <!-- Exemplo 2 -->
+                        <div class="card border-l-orange">
+                            <h5 class="text-block-title flex-align-center">
+                                <i class="ph ph-chart-bar"></i> Relatórios
+                            </h5>
+                            <p class="text-desc mb-small text-sm">
+                                <strong>Usuário:</strong> Administrador<br>
+                                <strong>Ação:</strong> Exportar Dados
+                            </p>
+                            <div class="req-card-example-box">
+                                "O sistema deve gerar um arquivo <strong>PDF</strong> contendo o relatório de vendas mensais quando solicitado pelo <strong>Administrador</strong>."
+                            </div>
+                        </div>
+                        <!-- Exemplo 3 -->
+                        <div class="card border-l-red">
+                            <h5 class="text-block-title flex-align-center">
+                                <i class="ph ph-shield-warning"></i> Validação
+                            </h5>
+                            <p class="text-desc mb-small text-sm">
+                                <strong>Usuário:</strong> Sistema<br>
+                                <strong>Ação:</strong> Bloquear Acesso
+                            </p>
+                            <div class="req-card-example-box">
+                                "O sistema deve bloquear a conta do usuário automaticamente após <strong>3 tentativas consecutivas</strong> de login falhas."
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabela de Exemplos Práticos -->
+                    <div class="req-table-container">
+                        <table class="req-table">
+                            <thead>
+                                <tr>
+                                    <th class="w-10p">ID</th>
+                                    <th class="w-20p">Funcionalidade</th>
+                                    <th class="w-15p">Usuário</th>
+                                    <th class="w-15p">Ação Principal</th>
+                                    <th>Requisito Estruturado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="ID"><span class="req-id id-rf">RF-01</span></td>
+                                    <td data-label="Funcionalidade">
+                                        <span class="req-badge badge-blue"><i class="ph ph-lock-key"></i> Autenticação</span>
+                                    </td>
+                                    <td data-label="Usuário" class="font-semibold">Cliente</td>
+                                    <td data-label="Ação">Redefinir Senha</td>
+                                    <td data-label="Requisito">
+                                        "O sistema deve permitir que o <strong>Cliente</strong> solicite a redefinição de senha..."
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td data-label="ID"><span class="req-id id-rf">RF-02</span></td>
+                                    <td data-label="Funcionalidade">
+                                        <span class="req-badge badge-orange"><i class="ph ph-chart-bar"></i> Relatórios</span>
+                                    </td>
+                                    <td data-label="Usuário" class="font-semibold">Administrador</td>
+                                    <td data-label="Ação">Exportar Dados</td>
+                                    <td data-label="Requisito">
+                                        "O sistema deve gerar um arquivo <strong>PDF</strong> contendo o relatório..."
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td data-label="ID"><span class="req-id id-rnf">RNF-01</span></td>
+                                    <td data-label="Funcionalidade">
+                                        <span class="req-badge badge-red"><i class="ph ph-shield-warning"></i> Segurança</span>
+                                    </td>
+                                    <td data-label="Usuário" class="font-semibold">Sistema (Auto)</td>
+                                    <td data-label="Ação">Bloquear Acesso</td>
+                                    <td data-label="Requisito">
+                                        "O sistema deve bloquear a conta do usuário automaticamente após..."
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ABA 2: ÁGIL (User Stories) -->
+                <div id="fmt-agile" class="fmt-content">
+                    <p class="text-desc mb-large">
+                        Em métodos ágeis (como Scrum e XP), os requisitos são escritos focando no <strong>valor para o usuário</strong>, não na função técnica. O formato mais comum é a <strong>História de Usuário (User Story)</strong>, complementada por Critérios de Aceite para validação.
+                    </p>
+
+                    <div class="grid-2">
+                        <!-- Exemplo 1 -->
+                        <div class="story-card">
+                            <div class="story-header">
+                                <span class="req-badge badge-blue"><i class="ph ph-ticket"></i> História #101</span>
+                                <span class="story-meta">Estimativa: 5 pts</span>
+                            </div>
+                            <div class="story-body">
+                                <div class="story-template">
+                                    "Como <strong>Cliente</strong>,<br>
+                                    Eu quero <strong>adicionar produtos ao carrinho</strong>,<br>
+                                    Para que <strong>eu possa revisar minha compra antes de pagar</strong>."
+                                </div>
+                                <div class="acceptance-criteria">
+                                    <div class="ac-title">Critérios de Aceite (Definição de Pronto)</div>
+                                    <ul class="ac-list">
+                                        <li><i class="ph ph-check-circle"></i> O botão "Adicionar" deve estar visível.</li>
+                                        <li><i class="ph ph-check-circle"></i> O ícone do carrinho deve atualizar instantaneamente.</li>
+                                        <li><i class="ph ph-check-circle"></i> O sistema deve exibir mensagem de sucesso.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Exemplo 2 -->
+                        <div class="story-card">
+                            <div class="story-header">
+                                <span class="req-badge badge-orange"><i class="ph ph-ticket"></i> História #102</span>
+                                <span class="story-meta">Estimativa: 3 pts</span>
+                            </div>
+                            <div class="story-body">
+                                <div class="story-template">
+                                    "Como <strong>Administrador</strong>,<br>
+                                    Eu quero <strong>filtrar usuários por status 'Inativo'</strong>,<br>
+                                    Para que <strong>eu possa realizar a limpeza da base de dados</strong>."
+                                </div>
+                                <div class="acceptance-criteria">
+                                    <div class="ac-title">Critérios de Aceite</div>
+                                    <ul class="ac-list">
+                                        <li><i class="ph ph-check-circle"></i> Filtro dropdown presente na tela.</li>
+                                        <li><i class="ph ph-check-circle"></i> Atualização da lista sem recarregar (AJAX).</li>
+                                        <li><i class="ph ph-check-circle"></i> Mensagem "Nenhum registro" se vazio.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="three-cs-box">
+                        <h5 class="three-cs-title">Os 3 Cs das User Stories</h5>
+                        <div class="flex-center-wrap">
+                            <div class="flex-align-center three-cs-item">
+                                <i class="ph ph-cardholder text-2xl text-blue"></i>
+                                <div>
+                                    <strong>Cartão (Card)</strong>
+                                    <span>O texto físico/digital.</span>
+                                </div>
+                            </div>
+                            <div class="flex-align-center three-cs-item">
+                                <i class="ph ph-chat-circle-text text-2xl text-orange"></i>
+                                <div>
+                                    <strong>Conversa (Conversation)</strong>
+                                    <span>Discussão para detalhes.</span>
+                                </div>
+                            </div>
+                            <div class="flex-align-center three-cs-item">
+                                <i class="ph ph-check-square-offset text-2xl text-green"></i>
+                                <div>
+                                    <strong>Confirmação (Confirmation)</strong>
+                                    <span>Os critérios de aceite.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Navegação Fim -->
+            <div class="next-section">
+                <a href="waterfall.html" class="btn-next">
+                    Próximo: Modelo Cascata <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        function switchType(type) {
+            document.querySelectorAll('.type-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.type-content').forEach(c => c.classList.remove('active'));
+            document.querySelector(`.tab-${type}`).classList.add('active');
+            document.getElementById(`content-${type}`).classList.add('active');
+        }
+
+        function switchFormat(fmt) {
+            document.querySelectorAll('.format-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.fmt-content').forEach(c => c.classList.remove('active'));
+            
+            const tabs = document.querySelectorAll('.format-tab');
+            if (fmt === 'struct') tabs[0].classList.add('active');
+            else tabs[1].classList.add('active');
+
+            document.getElementById(`fmt-${fmt}`).classList.add('active');
+        }
+    </script>
+</body>
+</html>

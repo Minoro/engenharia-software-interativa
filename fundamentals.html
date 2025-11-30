@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engenharia de Software - Fundamentos</title>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Estilos Globais -->
+    <link rel="stylesheet" href="resources/css/style.css">
+    <link rel="stylesheet" href="resources/css/fundamentals.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="ph ph-code"></i>
+            <h1>Engenharia de Software Interativa</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-link">
+                <i class="ph ph-house"></i> <span>Início</span>
+            </a>
+            <div class="nav-category">Teoria Geral</div>
+            <a href="fundamentals.html" class="nav-link active">
+                <i class="ph ph-book-open"></i> <span>Fundamentos</span>
+            </a>
+            <a href="requirements.html" class="nav-link">
+                <i class="ph ph-list-checks"></i> <span>Requisitos</span>
+            </a>
+            <div class="nav-category">Processos</div>
+            <a href="waterfall.html" class="nav-link">
+                <i class="ph ph-steps"></i> <span>Modelo Cascata</span>
+            </a>
+            <a href="vmodel.html" class="nav-link">
+                <i class="ph ph-letter-circle-v"></i> <span>Modelo V</span>
+            </a>
+            <a href="scrum.html" class="nav-link">
+                <i class="ph ph-arrows-clockwise"></i> <span>Agile / Scrum</span>
+            </a>
+            <a href="xp.html" class="nav-link">
+                <i class="ph ph-lightning"></i> <span>XP (Extreme)</span>
+            </a>
+            <div class="nav-category">Modelagem</div>
+            <a href="uml.html" class="nav-link">
+                <i class="ph ph-tree-structure"></i> <span>Diagrama Classes</span>
+            </a>
+            <a href="usecase.html" class="nav-link">
+                <i class="ph ph-users-three"></i> <span>Casos de Uso</span>
+            </a>
+            <a href="expanded-usecase.html" class="nav-link">
+                <i class="ph ph-file-text"></i> <span>Caso de Uso Exp.</span>
+            </a>
+            <a href="activity.html" class="nav-link">
+                <i class="ph ph-git-commit"></i> <span>Atividades</span>
+            </a>
+            <a href="sequence.html" class="nav-link">
+                <i class="ph ph-arrows-left-right"></i> <span>Sequência</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            Feito por <a href="http://minoro.github.io/" target="_blank" rel="noopener noreferrer">André M. Fusioka</a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <div class="container">
+            <header class="section-header">
+                <h2 class="section-title">
+                    <i class="ph ph-book-open text-indigo"></i>
+                    O Processo de Software
+                </h2>
+                <p class="section-desc">
+                    Segundo <strong>Ian Sommerville</strong>, um processo de software é um conjunto de atividades relacionadas que leva à produção de um sistema de software. Embora existam muitos processos diferentes, todos compartilham quatro atividades fundamentais.
+                </p>
+            </header>
+            
+            <div class="grid-4">
+                <div class="card fund-card spec">
+                    <i class="ph ph-list-magnifying-glass fund-icon"></i>
+                    <h3 class="fund-title">1. Especificação</h3>
+                    <p class="fund-desc">Definição do que o sistema deve fazer e quais são suas restrições de desenvolvimento.</p>
+                </div>
+                <div class="card fund-card dev">
+                    <i class="ph ph-code fund-icon"></i>
+                    <h3 class="fund-title">2. Desenvolvimento</h3>
+                    <p class="fund-desc">Design e Implementação. Onde o software é projetado e programado.</p>
+                </div>
+                <div class="card fund-card val">
+                    <i class="ph ph-check-square fund-icon"></i>
+                    <h3 class="fund-title">3. Validação</h3>
+                    <p class="fund-desc">Verificar se o software atende ao que o cliente pediu (Testes de Qualidade).</p>
+                </div>
+                <div class="card fund-card evo">
+                    <i class="ph ph-arrows-out-line-horizontal fund-icon"></i>
+                    <h3 class="fund-title">4. Evolução</h3>
+                    <p class="fund-desc">Mudança do software para atender às novas demandas do cliente e do mercado.</p>
+                </div>
+            </div>
+            
+            <div class="card card-types-process">
+                <h3 class="text-indigo-title"><i class="ph ph-kanban"></i> Tipos de Processo</h3>
+                <div class="grid-2">
+                    <div class="type-block">
+                        <h4>Dirigidos a Planos (Plan-driven)</h4>
+                        <p>Todas as atividades são planejadas antecipadamente e o progresso é medido em relação a esse plano. O foco está na previsibilidade e documentação.</p>
+                        <div style="margin-top: 0.5rem; font-size: 0.9rem; font-weight: 600; color: #312e81;">
+                            Exemplo: <a href="waterfall.html">Modelo Cascata</a>, <a href="vmodel.html">Modelo V</a>
+                        </div>
+                    </div>
+                    <div class="type-block">
+                        <h4>Ágeis (Agile)</h4>
+                        <p>O planejamento é incremental e é mais fácil mudar o processo para refletir as mudanças nas necessidades do cliente. O foco está na adaptabilidade e no código funcional.</p>
+                        <div style="margin-top: 0.5rem; font-size: 0.9rem; font-weight: 600; color: #312e81;">
+                            Exemplo: <a href="scrum.html">Scrum</a>, <a href="xp.html">XP</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="next-section">
+                <a href="requirements.html" class="btn-next">
+                    Próximo: Engenharia de Requisitos <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

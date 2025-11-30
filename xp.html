@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engenharia de Software - XP</title>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos Globais -->
+    <link rel="stylesheet" href="resources/css/style.css">
+
+    <style>
+        /* ==========================================================================
+           1. ESTILOS COMUNS / UTILITÁRIOS (Específicos desta página)
+           ========================================================================== */
+        
+        /* Espaçamento */
+        .mt-header { margin-top: 1.5rem; }
+        .mb-label { margin-bottom: 1rem; }
+        .mb-section { margin-bottom: 3rem; }
+        .mb-sm { margin-bottom: 0.5rem; }
+        .mt-sm { margin-top: 3px; } /* Ajuste fino para ícones de lista */
+        
+        /* Tipografia */
+        .section-subtitle {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        
+        .font-bold { font-weight: 700; }
+        .text-secondary { color: var(--text-secondary); }
+        
+        /* Grids Específicos */
+        .grid-values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        /* ==========================================================================
+           2. ESTILOS ESPECÍFICOS (XP & TDD)
+           ========================================================================== */
+
+        /* --- Values Cards --- */
+        .xp-value-card {
+            text-align: center;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            background: white;
+            border-radius: 1rem; /* radius-lg */
+            transition: all 0.3s;
+        }
+        .xp-value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-orange);
+        }
+        
+        .value-icon {
+            font-size: 2rem;
+            color: var(--color-orange);
+            margin-bottom: 0.75rem;
+            background: var(--color-orange-light);
+            width: 60px;
+            height: 60px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .value-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* --- TDD Cycle Simulation --- */
+        .tdd-container {
+            background: #1e293b;
+            color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tdd-stage-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            align-items: center;
+            margin: 2rem 0;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .tdd-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #334155;
+            background: #0f172a;
+            transition: all 0.5s;
+            opacity: 0.4;
+            transform: scale(0.9);
+        }
+        
+        .tdd-circle i { font-size: 2.5rem; margin-bottom: 0.25rem; }
+        .tdd-circle span { font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
+        
+        .tdd-arrow-icon {
+            font-size: 2rem;
+            color: #475569;
+        }
+
+        /* TDD Active States */
+        .tdd-circle.red.active {
+            border-color: var(--color-red); background: rgba(239, 68, 68, 0.1);
+            color: var(--color-red); opacity: 1; transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+        }
+        .tdd-circle.green.active {
+            border-color: var(--color-green); background: rgba(34, 197, 94, 0.1);
+            color: var(--color-green); opacity: 1; transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+        }
+        .tdd-circle.refactor.active {
+            border-color: var(--color-blue); background: rgba(59, 130, 246, 0.1);
+            color: var(--color-blue); opacity: 1; transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .tdd-status-text {
+            min-height: 3rem;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            color: #cbd5e1;
+        }
+        
+        .tdd-status-sub { font-size: 0.9rem; }
+
+        /* Botão TDD */
+        .btn-tdd {
+            background: white;
+            color: #0f172a;
+            font-weight: 700;
+            padding: 0.75rem 2rem;
+            border-radius: 2rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-tdd:hover {
+            transform: scale(1.05);
+            background: var(--color-orange-light);
+            color: var(--color-orange-dark);
+        }
+        .icon-btn-tdd { font-size: 1.25rem; }
+
+        /* --- Practice Cards --- */
+        .practice-card {
+            border-left: 4px solid var(--color-orange);
+            padding: 1.25rem;
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .practice-title {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .practice-icon { font-size: 1.5rem; color: var(--color-orange); }
+        .practice-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; }
+
+        /* --- Prós e Contras --- */
+        .card-pros { background: var(--color-green-light); border: 1px solid #dcfce7; }
+        .card-cons { background: var(--color-red-light); border: 1px solid #fee2e2; }
+        
+        .pros-title { color: var(--color-green-dark); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .cons-title { color: #b91c1c; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        
+        .list-pros { color: #14532d; list-style: none; line-height: 1.6; }
+        .list-cons { color: #7f1d1d; list-style: none; line-height: 1.6; }
+        
+        .list-item { display: flex; gap: 0.5rem; margin-top: 0.25rem; }
+
+        /* Navegação */
+        .next-section { margin-top: 3rem; display: flex; justify-content: flex-end; }
+
+        @media (max-width: 768px) {
+            .tdd-stage-wrapper { flex-direction: column; gap: 1rem; }
+            .tdd-arrow-icon { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar de Navegação -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="ph ph-code"></i>
+            <h1>Engenharia de Software Interativa</h1>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-link">
+                <i class="ph ph-house"></i> <span>Início</span>
+            </a>
+            
+            <div class="nav-category">Teoria Geral</div>
+            <a href="fundamentals.html" class="nav-link">
+                <i class="ph ph-book-open"></i> <span>Fundamentos</span>
+            </a>
+            <a href="requirements.html" class="nav-link">
+                <i class="ph ph-list-checks"></i> <span>Requisitos</span>
+            </a>
+
+            <div class="nav-category">Processos</div>
+            <a href="waterfall.html" class="nav-link">
+                <i class="ph ph-steps"></i> <span>Modelo Cascata</span>
+            </a>
+            <a href="vmodel.html" class="nav-link">
+                <i class="ph ph-letter-circle-v"></i> <span>Modelo V</span>
+            </a>
+            <a href="scrum.html" class="nav-link">
+                <i class="ph ph-arrows-clockwise"></i> <span>Agile / Scrum</span>
+            </a>
+            <!-- Link Ativo -->
+            <a href="xp.html" class="nav-link active">
+                <i class="ph ph-lightning"></i> <span>XP (Extreme)</span>
+            </a>
+            
+            <div class="nav-category">Modelagem</div>
+            <a href="uml.html" class="nav-link">
+                <i class="ph ph-tree-structure"></i> <span>Diagrama Classes</span>
+            </a>
+            <a href="usecase.html" class="nav-link">
+                <i class="ph ph-users-three"></i> <span>Casos de Uso</span>
+            </a>
+            <a href="expanded-usecase.html" class="nav-link">
+                <i class="ph ph-file-text"></i> <span>Caso de Uso Exp.</span>
+            </a>
+            <a href="activity.html" class="nav-link">
+                <i class="ph ph-git-commit"></i> <span>Atividades</span>
+            </a>
+            <a href="sequence.html" class="nav-link">
+                <i class="ph ph-arrows-left-right"></i> <span>Sequência</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Versão 1.0
+        </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="content">
+        <div class="container">
+            
+            <header class="section-header">
+                <h2 class="section-title">
+                    <span class="text-orange">Extreme Programming (XP)</span>
+                    <i class="ph ph-lightning text-orange"></i>
+                </h2>
+                <div class="card mt-header">
+                    <h3 class="font-bold mb-sm">O que é?</h3>
+                    <p class="text-desc-light">
+                        O Extreme Programming (XP) é uma metodologia ágil focada radicalmente na <strong>qualidade técnica</strong> do software e na <strong>capacidade de resposta</strong> às mudanças. A filosofia é: "Se uma prática é boa (como testar ou revisar código), vamos levá-la ao extremo e fazê-la o tempo todo."
+                    </p>
+                </div>
+            </header>
+
+            <!-- Valores do XP -->
+            <h4 class="section-subtitle mb-label">5 Valores Fundamentais</h4>
+            <div class="grid-values mb-section">
+                <div class="xp-value-card">
+                    <div class="value-icon"><i class="ph ph-chats-circle"></i></div>
+                    <h4 class="font-bold mb-sm">Comunicação</h4>
+                    <p class="value-desc">
+                        A equipe colabora abertamente. Conversas presenciais diárias substituem documentos extensos e burocracia.
+                    </p>
+                </div>
+                <div class="xp-value-card">
+                    <div class="value-icon"><i class="ph ph-magic-wand"></i></div>
+                    <h4 class="font-bold mb-sm">Simplicidade</h4>
+                    <p class="value-desc">
+                        Fazer apenas o necessário para os requisitos atuais. "Qual a coisa mais simples que poderia funcionar?"
+                    </p>
+                </div>
+                <div class="xp-value-card">
+                    <div class="value-icon"><i class="ph ph-arrows-left-right"></i></div>
+                    <h4 class="font-bold mb-sm">Feedback</h4>
+                    <p class="value-desc">
+                        Retorno constante: do sistema (testes), do cliente (entregas curtas) e da equipe (retrospectivas).
+                    </p>
+                </div>
+                <div class="xp-value-card">
+                    <div class="value-icon"><i class="ph ph-heart"></i></div>
+                    <h4 class="font-bold mb-sm">Coragem</h4>
+                    <p class="value-desc">
+                        Dizer a verdade sobre o progresso, jogar fora código ruim e refatorar sem medo para manter a qualidade.
+                    </p>
+                </div>
+                <div class="xp-value-card">
+                    <div class="value-icon"><i class="ph ph-handshake"></i></div>
+                    <h4 class="font-bold mb-sm">Respeito</h4>
+                    <p class="value-desc">
+                        Valorizar a contribuição de cada membro. Ninguém "quebra" o projeto intencionalmente.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SIMULAÇÃO TDD -->
+            <h4 class="section-subtitle mb-label">O Coração do XP: Test-Driven Development (TDD)</h4>
+            
+            <div class="tdd-container">
+                <h3 class="mb-label font-bold" style="font-size: 1.5rem;">Ciclo Red-Green-Refactor</h3>
+                
+                <div class="tdd-stage-wrapper">
+                    <!-- Red -->
+                    <div id="tdd-red" class="tdd-circle red">
+                        <i class="ph ph-x-circle"></i>
+                        <span>Red</span>
+                    </div>
+                    <i class="ph ph-arrow-right tdd-arrow-icon"></i>
+                    
+                    <!-- Green -->
+                    <div id="tdd-green" class="tdd-circle green">
+                        <i class="ph ph-check-circle"></i>
+                        <span>Green</span>
+                    </div>
+                    <i class="ph ph-arrow-right tdd-arrow-icon"></i>
+                    
+                    <!-- Refactor -->
+                    <div id="tdd-refactor" class="tdd-circle refactor">
+                        <i class="ph ph-wrench"></i>
+                        <span>Refactor</span>
+                    </div>
+                </div>
+
+                <div id="tdd-status" class="tdd-status-text">
+                    Clique abaixo para iniciar o ciclo de desenvolvimento.
+                </div>
+
+                <button onclick="nextTddStep()" class="btn-tdd">
+                    <i class="ph ph-play-circle icon-btn-tdd"></i> Próxima Etapa
+                </button>
+            </div>
+
+            <!-- Práticas Principais -->
+            <h4 class="section-subtitle mb-label">Práticas Essenciais</h4>
+            <div class="grid-2 mb-section">
+                <div class="practice-card">
+                    <div class="practice-title"><i class="ph ph-users-three practice-icon"></i> Pair Programming</div>
+                    <p class="practice-desc">Dois programadores em um único computador. Um (Driver) escreve o código, o outro (Navigator) revisa cada linha e pensa na estratégia. Resultado: Código de maior qualidade e conhecimento compartilhado.</p>
+                </div>
+                <div class="practice-card">
+                    <div class="practice-title"><i class="ph ph-arrows-merge practice-icon"></i> Integração Contínua</div>
+                    <p class="practice-desc">A equipe integra seu trabalho (código) frequentemente, geralmente várias vezes ao dia. Cada integração é verificada por um build automatizado para detectar erros de integração o mais rápido possível.</p>
+                </div>
+                <div class="practice-card">
+                    <div class="practice-title"><i class="ph ph-user-focus practice-icon"></i> Cliente Presente</div>
+                    <p class="practice-desc">Um representante real do cliente trabalha junto com a equipe em tempo integral. Ele está disponível para responder perguntas e definir prioridades instantaneamente, eliminando atrasos.</p>
+                </div>
+                <div class="practice-card">
+                    <div class="practice-title"><i class="ph ph-eraser practice-icon"></i> Refatoração</div>
+                    <p class="practice-desc">Melhorar a estrutura do código sem alterar seu comportamento externo. O XP encoraja refatorar a qualquer momento para manter o código limpo, simples e fácil de entender.</p>
+                </div>
+            </div>
+
+            <!-- Prós e Contras -->
+            <div class="grid-2">
+                <div class="card card-pros">
+                    <h4 class="pros-title font-bold">
+                        <i class="ph ph-thumbs-up"></i> Vantagens
+                    </h4>
+                    <ul class="list-pros">
+                        <li class="list-item"><i class="ph ph-check mt-sm"></i> Qualidade de código extremamente alta e baixa taxa de bugs (devido ao TDD).</li>
+                        <li class="list-item"><i class="ph ph-check mt-sm"></i> Rápida adaptação e feedback imediato.</li>
+                        <li class="list-item"><i class="ph ph-check mt-sm"></i> Conhecimento técnico não fica isolado em uma pessoa (Pair Programming).</li>
+                    </ul>
+                </div>
+                <div class="card card-cons">
+                    <h4 class="cons-title font-bold">
+                        <i class="ph ph-thumbs-down"></i> Desvantagens
+                    </h4>
+                    <ul class="list-cons">
+                        <li class="list-item"><i class="ph ph-x mt-sm"></i> Difícil ter um cliente disponível 100% do tempo no local.</li>
+                        <li class="list-item"><i class="ph ph-x mt-sm"></i> Curva de aprendizado alta e mudança cultural drástica.</li>
+                        <li class="list-item"><i class="ph ph-x mt-sm"></i> Pode ser cansativo (programar em par exige foco intenso).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Navegação Próximo -->
+            <div class="next-section">
+                <a href="uml.html" class="btn-next">
+                    Próximo: Modelagem UML <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // --- TDD SIMULATION LOGIC ---
+        
+        let tddStep = 0; // 0: None, 1: Red, 2: Green, 3: Refactor
+
+        function nextTddStep() {
+            tddStep++;
+            if (tddStep > 3) tddStep = 1;
+
+            // Resetar
+            document.getElementById('tdd-red').classList.remove('active');
+            document.getElementById('tdd-green').classList.remove('active');
+            document.getElementById('tdd-refactor').classList.remove('active');
+            
+            const statusText = document.getElementById('tdd-status');
+
+            if (tddStep === 1) {
+                document.getElementById('tdd-red').classList.add('active');
+                statusText.innerHTML = "<strong>1. RED:</strong> Escreva um teste que falha. <br><span class='tdd-status-sub'>Define o que o código deve fazer antes de existir.</span>";
+            } else if (tddStep === 2) {
+                document.getElementById('tdd-green').classList.add('active');
+                statusText.innerHTML = "<strong>2. GREEN:</strong> Escreva o código mínimo para passar no teste. <br><span class='tdd-status-sub'>Não se preocupe com beleza agora, apenas faça funcionar.</span>";
+            } else if (tddStep === 3) {
+                document.getElementById('tdd-refactor').classList.add('active');
+                statusText.innerHTML = "<strong>3. REFACTOR:</strong> Melhore o código. <br><span class='tdd-status-sub'>Remova duplicidade, melhore nomes, limpe a estrutura. O teste garante que nada quebrou.</span>";
+            }
+        }
+    </script>
+</body>
+</html>

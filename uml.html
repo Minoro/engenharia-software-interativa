@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engenharia de Software - UML</title>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* --- VARIAVEIS GLOBAIS (Design System) --- */
+            --bg-body: #f8fafc;
+            --bg-white: #ffffff;
+            --bg-sidebar: #0f172a;
+            
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --text-white: #ffffff;
+            
+            --border-color: #e2e8f0;
+
+            /* Cores */
+            --color-blue: #3b82f6;
+            --color-blue-dark: #2563eb;
+            --color-blue-light: #eff6ff;
+            
+            --color-green: #22c55e;
+            --color-green-dark: #15803d;
+            --color-green-light: #f0fdf4;
+            
+            --color-red: #ef4444;
+            --color-red-light: #fef2f2;
+            
+            --color-orange: #f97316;
+            --color-orange-light: #fff7ed;
+            
+            --color-purple: #a855f7;
+            --color-purple-light: #f3e8ff;
+            --color-purple-dark: #7e22ce;
+            
+            --color-indigo: #6366f1;
+            
+            --radius-md: 0.5rem;
+            --radius-lg: 1rem;
+            
+            /* Sombra */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        /* --- RESET E BASE --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- LAYOUT PRINCIPAL --- */
+        aside.sidebar {
+            width: 260px;
+            background-color: var(--bg-sidebar);
+            color: var(--text-white);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-lg);
+            z-index: 20;
+            transition: width 0.3s;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .sidebar-header i { color: var(--color-blue); font-size: 1.875rem; }
+        .sidebar-header h1 { font-size: 1.25rem; font-weight: 700; }
+
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-category {
+            padding: 0 1rem;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .nav-link {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            color: #cbd5e1;
+            gap: 0.75rem;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav-link:hover { background-color: #1e293b; color: white; }
+        
+        .nav-link.active {
+            background-color: #1e293b;
+            color: var(--color-blue);
+            font-weight: 600;
+            border-left: 3px solid var(--color-blue);
+        }
+
+        .sidebar-footer {
+            padding: 1rem;
+            border-top: 1px solid #334155;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        main.content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            scroll-behavior: smooth;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* --- COMPONENTES --- */
+        .section-header { margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; }
+        .section-title { font-size: 2rem; font-weight: 700; display: flex; align-items: center; gap: 0.75rem; color: var(--text-primary); }
+        .section-desc { color: var(--text-secondary); margin-top: 0.5rem; line-height: 1.6; max-width: 800px; }
+
+        .card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        .grid-4 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        @media (min-width: 768px) { 
+            .grid-2 { grid-template-columns: 1fr 1fr; } 
+            .grid-4 { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        .btn-purple { background-color: var(--color-purple); color: white; box-shadow: var(--shadow-md); }
+        .btn-purple:hover { background-color: var(--color-purple-dark); transform: translateY(-1px); }
+
+        /* --- Estilos Específicos UML --- */
+        .text-purple { color: var(--color-purple); }
+        .text-blue { color: var(--color-blue); }
+        .text-red { color: var(--color-red); }
+        .text-orange { color: var(--color-orange); }
+        .text-green { color: var(--color-green); }
+        
+        /* UML Interactive Box */
+        .uml-layout {
+            display: flex; flex-direction: column; gap: 2rem; align-items: center;
+        }
+        @media(min-width: 768px) {
+            .uml-layout { flex-direction: row; align-items: flex-start; justify-content: center; }
+        }
+
+        .uml-class-box {
+            width: 280px; background: white; border: 2px solid var(--text-primary);
+            border-radius: 0.5rem; overflow: hidden; box-shadow: var(--shadow-lg);
+            transition: transform 0.3s;
+        }
+        .uml-class-box:hover { transform: scale(1.02); }
+
+        .class-section {
+            padding: 1rem; cursor: pointer; transition: background-color 0.2s;
+            position: relative;
+        }
+        .class-section:hover::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+            background-color: var(--color-purple);
+        }
+
+        /* Class Name */
+        .class-name {
+            background: var(--color-purple-light); font-weight: 700; text-align: center;
+            border-bottom: 2px solid var(--text-primary); font-size: 1.1rem;
+        }
+        .class-name:hover { background: #e9d5ff; }
+
+        /* Attributes */
+        .class-attrs {
+            border-bottom: 2px solid var(--text-primary); font-family: monospace; font-size: 0.9rem;
+            color: var(--text-secondary); line-height: 1.6;
+        }
+        .class-attrs:hover { background: var(--color-orange-light); }
+
+        /* Methods */
+        .class-methods {
+            font-family: monospace; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;
+        }
+        .class-methods:hover { background: var(--color-green-light); }
+
+        /* Visibility Symbols */
+        .vis-private { color: var(--color-red); font-weight: bold; }
+        .vis-public { color: var(--color-green); font-weight: bold; }
+        .vis-protected { color: var(--color-orange); font-weight: bold; }
+
+        /* Info Panel */
+        .uml-info-panel {
+            flex: 1; max-width: 400px; background: var(--bg-sidebar); color: white;
+            padding: 2rem; border-radius: 1rem; text-align: center;
+            display: flex; flex-direction: column; justify-content: center; min-height: 300px;
+            box-shadow: var(--shadow-lg); transition: all 0.3s;
+        }
+        
+        .uml-icon-main { font-size: 4rem; margin-bottom: 1.5rem; color: var(--color-purple); transition: transform 0.3s; }
+        .uml-info-title { font-weight: 700; font-size: 1.5rem; margin-bottom: 1rem; }
+        .uml-info-desc { font-size: 1rem; color: #cbd5e1; line-height: 1.6; }
+
+        /* Relationships Cards */
+        .rel-card {
+            border-top: 4px solid; padding: 1.25rem; background: white;
+            border-radius: 0.5rem; box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.3s;
+        }
+        .rel-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+        .rel-card.active { border-color: var(--color-indigo); background: #f8fafc; ring: 2px solid var(--color-indigo); }
+        
+        .rel-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .rel-title { font-weight: 700; margin-bottom: 0.5rem; font-size: 1rem; }
+        .rel-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4; }
+
+        /* Example Panel & Mini Diagrams */
+        .rel-example-panel {
+            background: #1e293b; color: white; padding: 1.5rem; border-radius: 1rem;
+            margin-bottom: 3rem; animation: fadeIn 0.5s ease-out; display: none;
+        }
+        .rel-example-panel.visible { display: block; }
+        
+        .ex-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; border-bottom: 1px solid #334155; padding-bottom: 1rem; }
+        .ex-title { font-size: 1.25rem; font-weight: 700; color: white; }
+        
+        .ex-content { display: flex; flex-direction: column; gap: 1.5rem; }
+        @media(min-width: 768px) { .ex-content { flex-direction: row; } }
+        
+        .ex-visual { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #334155; padding: 1rem; border-radius: 0.5rem; border: 1px solid #475569; }
+        .ex-code-box { flex: 1; background: #0f172a; padding: 1rem; border-radius: 0.5rem; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.85rem; border: 1px solid #334155; color: #e2e8f0; line-height: 1.5; overflow-x: auto; }
+        
+        /* Mini UML Boxes */
+        .mini-uml-box {
+            background: white; color: #1e293b; border: 1px solid #1e293b; 
+            border-radius: 4px; font-family: monospace; font-size: 0.8rem;
+            width: 180px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); z-index: 2;
+        }
+        .mini-uml-name {
+            background: #e2e8f0; text-align: center; font-weight: bold; padding: 0.25rem; border-bottom: 1px solid #1e293b;
+        }
+        .mini-uml-attrs, .mini-uml-methods {
+            padding: 0.25rem 0.5rem; text-align: left;
+        }
+        .mini-uml-attrs { border-bottom: 1px solid #1e293b; }
+        
+        /* SVG Connector */
+        .diagram-connector {
+            width: 100%;
+            height: 60px;
+            margin: 0;
+            overflow: visible; /* CRÍTICO: Permite que marcadores grandes não sejam cortados */
+            display: block;
+        }
+        
+        /* Code Highlighting */
+        .code-kwd { color: #f472b6; font-weight: bold; } /* pink-400 */
+        .code-type { color: #60a5fa; } /* blue-400 */
+        .code-com { color: #9ca3af; font-style: italic; } /* gray-400 */
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Navegação Próximo */
+        .next-section { margin-top: 3rem; display: flex; justify-content: flex-end; }
+        .btn-next {
+            background-color: var(--color-blue); color: white; padding: 0.75rem 1.5rem;
+            border-radius: 2rem; font-weight: 600; display: inline-flex; align-items: center;
+            gap: 0.5rem; transition: background-color 0.2s;
+        }
+        .btn-next:hover { background-color: var(--color-blue-dark); }
+
+        @media (max-width: 768px) {
+            aside.sidebar { width: 60px; }
+            .sidebar-header h1, .nav-link span, .nav-category, .sidebar-footer { display: none; }
+            .sidebar-header { justify-content: center; padding: 1rem; }
+            .nav-link { justify-content: center; padding: 1rem; }
+            main.content { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar de Navegação -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="ph ph-code"></i>
+            <h1>Engenharia de Software Interativa</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-link">
+                <i class="ph ph-house"></i> <span>Início</span>
+            </a>
+            <div class="nav-category">Teoria Geral</div>
+            <a href="fundamentals.html" class="nav-link">
+                <i class="ph ph-book-open"></i> <span>Fundamentos</span>
+            </a>
+            <a href="requirements.html" class="nav-link">
+                <i class="ph ph-list-checks"></i> <span>Requisitos</span>
+            </a>
+            <div class="nav-category">Processos</div>
+            <a href="waterfall.html" class="nav-link">
+                <i class="ph ph-steps"></i> <span>Modelo Cascata</span>
+            </a>
+            <a href="vmodel.html" class="nav-link">
+                <i class="ph ph-letter-circle-v"></i> <span>Modelo V</span>
+            </a>
+            <a href="scrum.html" class="nav-link">
+                <i class="ph ph-arrows-clockwise"></i> <span>Agile / Scrum</span>
+            </a>
+            <a href="xp.html" class="nav-link">
+                <i class="ph ph-lightning"></i> <span>XP (Extreme)</span>
+            </a>
+            <div class="nav-category">Modelagem</div>
+            <a href="uml.html" class="nav-link active">
+                <i class="ph ph-tree-structure"></i> <span>Diagrama Classes</span>
+            </a>
+            <a href="usecase.html" class="nav-link">
+                <i class="ph ph-users-three"></i> <span>Casos de Uso</span>
+            </a>
+            <a href="expanded-usecase.html" class="nav-link">
+                <i class="ph ph-file-text"></i> <span>Caso de Uso Exp.</span>
+            </a>
+            <a href="activity.html" class="nav-link">
+                <i class="ph ph-git-commit"></i> <span>Atividades</span>
+            </a>
+            <a href="sequence.html" class="nav-link">
+                <i class="ph ph-arrows-left-right"></i> <span>Sequência</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            Feito por <a href="http://minoro.github.io/" target="_blank" rel="noopener noreferrer">André M. Fusioka</a>
+        </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="content">
+        <div class="container">
+            
+            <header class="section-header">
+                <h2 class="section-title">
+                    <span class="text-purple">UML: Diagrama de Classes</span>
+                    <i class="ph ph-projector-screen-chart text-purple"></i>
+                </h2>
+                <div class="card" style="margin-top: 1.5rem;">
+                    <h3 style="font-weight: 700; margin-bottom: 0.5rem;">O que é?</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        A <strong>Unified Modeling Language (UML)</strong> é a linguagem padrão para visualizar, especificar e documentar sistemas de software. O <strong>Diagrama de Classes</strong> é o mais importante, descrevendo a estrutura estática do sistema através de suas classes, atributos, operações e relacionamentos.
+                    </p>
+                </div>
+            </header>
+
+            <!-- Seção Interativa -->
+            <h4 style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem;">Anatomia de uma Classe (Interativo)</h4>
+            
+            <div class="uml-layout" style="margin-bottom: 3rem;">
+                
+                <!-- Diagrama Visual -->
+                <div class="uml-class-box">
+                    <!-- Nome -->
+                    <div class="class-section class-name" onclick="explainUML('class')">
+                        Usuario
+                    </div>
+                    
+                    <!-- Atributos -->
+                    <div class="class-section class-attrs" onclick="explainUML('attr')">
+                        <div><span class="vis-private">-</span> id: int</div>
+                        <div><span class="vis-private">-</span> nome: String</div>
+                        <div><span class="vis-private">-</span> email: String</div>
+                        <div><span class="vis-protected">#</span> status: boolean</div>
+                    </div>
+                    
+                    <!-- Métodos -->
+                    <div class="class-section class-methods" onclick="explainUML('method')">
+                        <div><span class="vis-public">+</span> login(): boolean</div>
+                        <div><span class="vis-public">+</span> cadastrar(): void</div>
+                        <div><span class="vis-public">+</span> getNome(): String</div>
+                    </div>
+                </div>
+
+                <!-- Painel de Explicação -->
+                <div class="uml-info-panel">
+                    <i id="uml-icon" class="ph ph-hand-tap uml-icon-main"></i>
+                    <h4 id="uml-title" class="uml-info-title">Interaja</h4>
+                    <p id="uml-desc" class="uml-info-desc">
+                        Clique nas partes do diagrama ao lado (Título, Atributos ou Métodos) para entender o que cada seção representa na modelagem.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Relacionamentos -->
+            <h4 style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem;">Principais Relacionamentos (Clique para Exemplo)</h4>
+            
+            <div class="grid-4" style="margin-bottom: 2rem;">
+                <!-- Associação -->
+                <div id="rel-assoc" class="card rel-card" onclick="showRelExample('assoc')" style="border-color: var(--color-blue);">
+                    <div class="rel-icon text-blue"><i class="ph ph-arrows-left-right"></i></div>
+                    <h4 class="rel-title">Associação</h4>
+                    <p class="rel-desc">Vínculo simples ("Usa um"). O ciclo de vida é independente.</p>
+                </div>
+                
+                <!-- Herança -->
+                <div id="rel-heranca" class="card rel-card" onclick="showRelExample('heranca')" style="border-color: var(--color-purple);">
+                    <div class="rel-icon text-purple"><i class="ph ph-tree-structure"></i></div>
+                    <h4 class="rel-title">Herança</h4>
+                    <p class="rel-desc">Relação "É um". Uma classe herda comportamento de outra.</p>
+                </div>
+
+                <!-- Composição -->
+                <div id="rel-comp" class="card rel-card" onclick="showRelExample('comp')" style="border-color: var(--color-red);">
+                    <div class="rel-icon text-red"><i class="ph ph-puzzle-piece"></i></div>
+                    <h4 class="rel-title">Composição</h4>
+                    <p class="rel-desc">"Parte de" (Forte). Se o Todo morre, a Parte também morre.</p>
+                </div>
+
+                <!-- Agregação -->
+                <div id="rel-agreg" class="card rel-card" onclick="showRelExample('agreg')" style="border-color: var(--color-orange);">
+                    <div class="rel-icon text-orange"><i class="ph ph-squares-four"></i></div>
+                    <h4 class="rel-title">Agregação</h4>
+                    <p class="rel-desc">"Parte de" (Fraco). A parte pode existir sem o todo.</p>
+                </div>
+            </div>
+
+            <!-- Painel de Exemplo (Oculto inicialmente) -->
+            <div id="ex-panel" class="rel-example-panel">
+                <div class="ex-header">
+                    <i id="ex-icon" class="ph ph-lightbulb" style="font-size: 2rem; color: #fbbf24;"></i>
+                    <h4 id="ex-title" class="ex-title">Exemplo</h4>
+                </div>
+                <div class="ex-content">
+                    <div class="ex-visual">
+                        <!-- Definições SVG globais para os marcadores com overflow visible -->
+                        <svg width="0" height="0" style="position: absolute;">
+                            <defs>
+                                <!-- Associação (Seta Aberta) -->
+                                <marker id="arrow-open" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth" overflow="visible">
+                                    <path d="M0,0 L9,3 L0,6" fill="none" stroke="#e2e8f0" stroke-width="1.5" />
+                                </marker>
+                                
+                                <!-- Herança (Triângulo Vazio) - CORRIGIDO: refX=0 (Base) e path apontando para -X -->
+                                <marker id="arrow-triangle" markerWidth="14" markerHeight="14" refX="0" refY="7" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+                                    <path d="M1,7 L11,1 L11,13 z" fill="white" stroke="#e2e8f0" stroke-width="1.5" />
+                                </marker>
+
+                                <!-- Composição (Diamante Preenchido) -->
+                                <marker id="diamond-filled" markerWidth="16" markerHeight="16" refX="0" refY="8" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+                                    <path d="M0,8 L8,0 L16,8 L8,16 z" fill="#1e293b" stroke="#e2e8f0" stroke-width="1" />
+                                </marker>
+
+                                <!-- Agregação (Diamante Vazio) -->
+                                <marker id="diamond-open" markerWidth="16" markerHeight="16" refX="0" refY="8" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">
+                                    <path d="M0,8 L8,0 L16,8 L8,16 z" fill="white" stroke="#e2e8f0" stroke-width="1.5" />
+                                </marker>
+                            </defs>
+                        </svg>
+
+                        <div style="text-align: center; width: 100%; display: flex; flex-direction: column; align-items: center;">
+                            <!-- Diagramas Miniatura (Preenchidos via JS) -->
+                            <div class="mini-uml-box" id="ex-obj1"></div>
+                            
+                            <!-- SVG Connector -->
+                            <svg class="diagram-connector" id="ex-connector">
+                                <line x1="50%" y1="0" x2="50%" y2="100%" stroke="#e2e8f0" stroke-width="2" id="ex-line" />
+                            </svg>
+                            
+                            <div class="mini-uml-box" id="ex-obj2"></div>
+                        </div>
+                        <p id="ex-desc-visual" style="margin-top: 1rem; color: #cbd5e1; font-size: 0.9rem; text-align: center;">Descrição visual...</p>
+                    </div>
+                    <div class="ex-code-box">
+                        <pre id="ex-code">// Código aqui...</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navegação Fim -->
+            <div class="next-section">
+                <a href="index.html" class="btn-next">
+                    <i class="ph ph-house"></i> Voltar ao Início
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // --- UML INTERACTION LOGIC ---
+        
+        function explainUML(part) {
+            const title = document.getElementById('uml-title');
+            const desc = document.getElementById('uml-desc');
+            const icon = document.getElementById('uml-icon');
+
+            // Resetar animação
+            icon.style.transform = "scale(0.8)";
+            setTimeout(() => icon.style.transform = "scale(1)", 200);
+
+            if (part === 'class') {
+                title.innerText = "Nome da Classe";
+                desc.innerText = "Representa uma entidade ou conceito do sistema. É a parte superior da caixa. Por convenção, começa com letra Maiúscula e está em negrito. Ex: Usuario, Pedido.";
+                icon.className = "ph ph-cube uml-icon-main";
+                icon.style.color = "var(--color-purple)";
+            } else if (part === 'attr') {
+                title.innerText = "Atributos (Propriedades)";
+                desc.innerText = "Dados que a classe armazena. Visibilidade: (-) Privado, (+) Público, (#) Protegido. Formato: [visibilidade] nome : tipo.";
+                icon.className = "ph ph-list-dashes uml-icon-main";
+                icon.style.color = "var(--color-orange)";
+            } else if (part === 'method') {
+                title.innerText = "Métodos (Operações)";
+                desc.innerText = "Ações que a classe pode realizar. Definem o comportamento do objeto. Formato: [visibilidade] nome(params) : retorno.";
+                icon.className = "ph ph-gear uml-icon-main";
+                icon.style.color = "var(--color-green)";
+            }
+        }
+
+        // --- RELACIONAMENTOS LOGIC ---
+        
+        // Helper para criar as caixinhas detalhadas
+        function createMiniClass(name, attrs, methods) {
+            return `
+                <div class="mini-uml-name">${name}</div>
+                <div class="mini-uml-attrs">${attrs.join('<br>')}</div>
+                <div class="mini-uml-methods">${methods.join('<br>')}</div>
+            `;
+        }
+
+        // Função de Highlight para Java
+        function highlightJava(code) {
+            let html = code
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+
+            // Palavras-chave
+            const keywords = ["class", "private", "public", "protected", "void", "new", "extends", "return", "this", "int", "boolean", "String", "List", "ArrayList"];
+            keywords.forEach(kwd => {
+                const regex = new RegExp(`\\b${kwd}\\b`, 'g');
+                html = html.replace(regex, `<span class="code-kwd">${kwd}</span>`);
+            });
+            
+            // Comentários (linha)
+            html = html.replace(/(\/\/.*)/g, '<span class="code-com">$1</span>');
+            
+            return html;
+        }
+
+        const examples = {
+            'assoc': {
+                title: 'Exemplo: Associação (Professor ↔ Aluno)',
+                descVisual: 'Conexão simples. O Professor tem uma lista de Alunos.',
+                markerStart: null,
+                markerEnd: 'url(#arrow-open)',
+                obj1: createMiniClass('Professor', ['- alunos: List&lt;Aluno&gt;'], ['+ darAula()']),
+                obj2: createMiniClass('Aluno', ['- nome: String'], ['+ estudar()']),
+                code: `class Professor {\n  private List<Aluno> alunos;\n\n  public void adicionarAluno(Aluno a) {\n    this.alunos.add(a);\n  }\n}\n\nclass Aluno {\n  private String nome;\n}`
+            },
+            'heranca': {
+                title: 'Exemplo: Herança (Carro é um Veículo)',
+                descVisual: 'Carro herda atributos (velocidade) e métodos de Veículo. A seta (Triângulo vazio) aponta para o Pai.',
+                markerStart: 'url(#arrow-triangle)',
+                markerEnd: null,
+                obj1: createMiniClass('Veiculo', ['# velocidade: int'], ['+ mover()']),
+                obj2: createMiniClass('Carro', ['- modelo: String'], ['+ ligarTurbo()']),
+                code: `class Veiculo {\n  protected int velocidade;\n  public void mover() { ... }\n}\n\n// Carro herda tudo de Veiculo\nclass Carro extends Veiculo {\n  public void ligarTurbo() {\n    this.velocidade += 50;\n  }\n}`
+            },
+            'comp': {
+                title: 'Exemplo: Composição (Casa e Cômodo)',
+                descVisual: 'Vínculo forte. O diamante preenchido fica no lado do "Todo" (Casa). Se Casa morre, Cômodo morre.',
+                markerStart: 'url(#diamond-filled)',
+                markerEnd: null,
+                obj1: createMiniClass('Casa', ['- comodos: List&lt;Comodo&gt;'], ['+ Casa()']),
+                obj2: createMiniClass('Comodo', ['- tipo: String'], []),
+                code: `class Casa {\n  private List<Comodo> comodos;\n\n  public Casa() {\n    // Comodos nascem e morrem com a Casa\n    this.comodos = new ArrayList<>();\n    this.comodos.add(new Comodo("Sala"));\n  }\n}`
+            },
+            'agreg': {
+                title: 'Exemplo: Agregação (Time e Jogador)',
+                descVisual: 'Vínculo fraco. O diamante vazio fica no lado do "Todo" (Time). Jogador existe fora do Time.',
+                markerStart: 'url(#diamond-open)',
+                markerEnd: null,
+                obj1: createMiniClass('Time', ['- elenco: List&lt;Jogador&gt;'], ['+ contratar(Jogador)']),
+                obj2: createMiniClass('Jogador', ['- nome: String'], []),
+                code: `class Time {\n  private List<Jogador> elenco;\n\n  // Jogador vem de fora (existe independente)\n  public void contratar(Jogador j) {\n    this.elenco.add(j);\n  }\n}`
+            }
+        };
+
+        function showRelExample(type) {
+            // Resetar estilos dos cards
+            document.querySelectorAll('.rel-card').forEach(c => {
+                c.style.backgroundColor = 'white';
+                c.style.borderColor = '#e2e8f0';
+            });
+            
+            // Ativar card selecionado
+            const card = document.getElementById(`rel-${type}`);
+            card.style.backgroundColor = '#f1f5f9';
+            card.style.borderColor = 'var(--color-indigo)';
+
+            // Preencher dados
+            const data = examples[type];
+            document.getElementById('ex-title').innerText = data.title;
+            document.getElementById('ex-obj1').innerHTML = data.obj1;
+            document.getElementById('ex-obj2').innerHTML = data.obj2;
+            document.getElementById('ex-desc-visual').innerText = data.descVisual;
+            
+            // Configurar linha SVG
+            const line = document.getElementById('ex-line');
+            if(data.markerStart) line.setAttribute('marker-start', data.markerStart);
+            else line.removeAttribute('marker-start');
+            
+            if(data.markerEnd) line.setAttribute('marker-end', data.markerEnd);
+            else line.removeAttribute('marker-end');
+            
+            // Aplicar highlight no código
+            document.getElementById('ex-code').innerHTML = highlightJava(data.code);
+
+            // Mostrar painel
+            const panel = document.getElementById('ex-panel');
+            panel.classList.remove('visible');
+            void panel.offsetWidth; // Trigger reflow
+            panel.classList.add('visible');
+        }
+    </script>
+</body>
+</html>

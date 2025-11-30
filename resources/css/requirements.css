@@ -1,0 +1,231 @@
+ .vs-container {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    overflow: hidden;
+    margin-bottom: 3rem;
+}
+.vs-side { flex: 1; padding: 2rem; }
+
+.vs-user { 
+    background: #fff7ed; 
+    border-right: 1px dashed var(--border-color); 
+}
+.vs-system { 
+    background: #eff6ff; 
+}
+
+.vs-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.vs-title-user { color: var(--color-orange-dark); }
+.vs-title-system { color: #1e40af; } /* blue-800 */
+
+.req-example {
+    background: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border-left: 4px solid;
+    font-family: monospace;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    box-shadow: var(--shadow-sm);
+}
+.user-ex { border-color: var(--color-orange); color: #9a3412; }
+.sys-ex { border-color: var(--color-blue); color: #1e3a8a; }
+
+/* --- Tabs de Tipos --- */
+.type-tabs { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+.type-tab {
+    padding: 1rem 2rem; border-radius: 0.5rem; cursor: pointer; border: 2px solid transparent;
+    font-weight: 600; flex: 1; text-align: center; transition: all 0.2s; background: white;
+    box-shadow: var(--shadow-sm);
+}
+.type-tab:hover { transform: translateY(-2px); }
+
+.tab-func { border-color: var(--color-green); color: #15803d; }
+.tab-func.active { background: var(--color-green); color: white; }
+
+.tab-nonfunc { border-color: var(--color-red); color: #b91c1c; }
+.tab-nonfunc.active { background: var(--color-red); color: white; }
+
+.tab-domain { border-color: var(--color-purple); color: #7e22ce; }
+.tab-domain.active { background: var(--color-purple); color: white; }
+
+.type-content {
+    background: white; padding: 2rem; border-radius: 1rem; border: 1px solid var(--border-color);
+    display: none; animation: fadeIn 0.3s;
+}
+.type-content.active { display: block; }
+
+.type-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+/* Bordas coloridas para conteudos */
+.border-l-green { border-left: 4px solid var(--color-green); }
+.border-l-red { border-left: 4px solid var(--color-red); }
+.border-l-purple { border-left: 4px solid var(--color-purple); }
+.border-l-blue { border-left: 4px solid var(--color-blue); }
+.border-l-orange { border-left: 4px solid var(--color-orange); }
+
+/* Listas de Requisitos */
+.req-list {
+    list-style: disc; margin-left: 1.5rem; color: #15803d; line-height: 1.6;
+}
+
+/* Cards Pequenos (Grid Interno) */
+.req-card-mini {
+    border: 1px solid #fee2e2; padding: 1rem; background: white; border-radius: 0.5rem;
+}
+.req-card-mini strong { color: var(--color-red-dark); display: block; margin-bottom: 0.25rem; }
+.req-card-mini span { font-size: 0.85rem; color: var(--text-secondary); }
+
+/* Exemplo de Domínio */
+.domain-box {
+    background: #f3e8ff; padding: 1rem; border-radius: 0.5rem; border: 1px solid #d8b4fe; color: var(--text-primary);
+}
+
+/* --- Requisitos Estruturados --- */
+.struct-box {
+    background: #1e293b; color: white; padding: 1.5rem; border-radius: 0.5rem;
+    font-family: monospace; position: relative; margin-top: 1rem; margin-bottom: 2rem;
+    box-shadow: var(--shadow-md);
+}
+.struct-highlight { color: #facc15; font-weight: bold; }
+.struct-label {
+    position: absolute; top: -10px; right: 20px; background: #facc15; color: #1e293b;
+    padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: bold; font-family: sans-serif;
+}
+
+/* --- Abas de Formato (Tradicional vs Agil) --- */
+.format-tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border-color); margin-bottom: 1.5rem; }
+.format-tab {
+    padding: 0.75rem 1.5rem; cursor: pointer; font-weight: 600; color: var(--text-muted);
+    border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s;
+}
+.format-tab:hover { color: var(--text-primary); }
+.format-tab.active { color: var(--color-blue); border-bottom-color: var(--color-blue); }
+
+.fmt-content { display: none; animation: fadeIn 0.3s; }
+.fmt-content.active { display: block; }
+
+/* --- User Stories --- */
+.story-card {
+    background: white; border: 1px solid var(--border-color); border-radius: 0.5rem;
+    overflow: hidden; box-shadow: var(--shadow-sm);
+}
+.story-header {
+    background: #f8fafc; padding: 1rem; border-bottom: 1px solid var(--border-color);
+    display: flex; justify-content: space-between; align-items: center;
+}
+.story-meta { font-size: 0.85rem; color: var(--text-muted); }
+
+.story-body { padding: 1.5rem; }
+.story-template {
+    font-size: 1.1rem; color: var(--text-primary); margin-bottom: 1.5rem;
+    font-family: serif; font-style: italic;
+}
+.story-template strong { font-family: 'Inter', sans-serif; font-style: normal; color: var(--color-blue-dark); }
+
+.acceptance-criteria {
+    background: #f0fdf4; padding: 1rem; border-radius: 0.5rem; border: 1px solid #bbf7d0;
+}
+.ac-title {
+    font-weight: bold; color: #166534; margin-bottom: 0.5rem; font-size: 0.9rem; text-transform: uppercase;
+}
+.ac-list {
+    list-style: none; padding: 0; margin: 0; font-size: 0.9rem; color: #14532d;
+}
+.ac-list li { margin-bottom: 0.5rem; display: flex; align-items: start; gap: 0.5rem; }
+
+/* 3 Cs Box */
+.three-cs-box {
+    margin-top: 2rem; background: #f8fafc; padding: 1.5rem; 
+    border-radius: 0.5rem; text-align: center; border: 1px solid #e2e8f0;
+}
+.three-cs-title { font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary); }
+.three-cs-item { text-align: left; }
+.three-cs-item strong { display: block; font-size: 0.9rem; }
+.three-cs-item span { font-size: 0.8rem; color: var(--text-secondary); }
+
+/* --- Tabela de Requisitos --- */
+.req-table-container { margin-top: 2rem; overflow-x: auto; }
+
+.req-table {
+    width: 100%; border-collapse: collapse; background: white; border-radius: 0.5rem;
+    overflow: hidden; box-shadow: var(--shadow-sm); font-size: 0.9rem; border: 1px solid var(--border-color);
+}
+.req-table thead { background: #f8fafc; }
+.req-table th {
+    text-align: left; padding: 1rem; font-weight: 700; color: var(--text-primary);
+    border-bottom: 2px solid var(--border-color); text-transform: uppercase;
+    font-size: 0.75rem; letter-spacing: 0.05em;
+}
+.req-table td {
+    padding: 1rem; border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary); vertical-align: top;
+}
+.req-table tr:last-child td { border-bottom: none; }
+.req-table tr:hover td { background-color: #f8fafc; }
+
+.req-id {
+    font-family: monospace; font-weight: bold; font-size: 0.85rem;
+    padding: 0.2rem 0.5rem; border-radius: 4px;
+}
+.id-rf { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+.id-rnf { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+.req-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-weight: 600; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.85rem;
+}
+.badge-blue { background: var(--color-blue-light); color: var(--color-blue-dark); border: 1px solid #dbeafe; }
+.badge-orange { background: var(--color-orange-light); color: var(--color-orange-dark); border: 1px solid #ffedd5; }
+.badge-red { background: var(--color-red-light); color: var(--color-red-dark); border: 1px solid #fee2e2; }
+
+/* Box Exemplo em Cartão */
+.req-card-example-box {
+    background: #f1f5f9; padding: 0.75rem; border-radius: 4px; font-size: 0.85rem; color: #334155; border: 1px dashed #cbd5e1;
+}
+
+.mt-header, .mt-section {
+    margin-top: 20px;
+}
+
+.mb-large {
+    margin-bottom: 2rem;
+}
+
+.type-tabs {
+    margin-top: 1rem;
+}
+
+.flex-center-wrap {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+}
+
+/* Mobile overrides */
+@media (max-width: 768px) {
+    .vs-container { flex-direction: column; }
+    .vs-user { border-right: none; border-bottom: 1px dashed var(--border-color); }
+    .type-tabs { flex-direction: column; }
+    
+    /* Tabela responsiva */
+    .req-table, .req-table thead, .req-table tbody, .req-table th, .req-table td, .req-table tr { display: block; }
+    .req-table thead tr { position: absolute; top: -9999px; left: -9999px; }
+    .req-table tr { border: 1px solid #ccc; margin-bottom: 1rem; border-radius: 0.5rem; }
+    .req-table td { 
+        border: none; position: relative; padding-left: 50%; border-bottom: 1px solid #eee; 
+    }
+    .req-table td:before { 
+        position: absolute; top: 1rem; left: 1rem; width: 45%; padding-right: 10px; 
+        white-space: nowrap; font-weight: bold; content: attr(data-label); color: var(--text-primary);
+    }
+}

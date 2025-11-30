@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engenharia de Software - Diagrama de Atividades</title>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* --- VARIAVEIS GLOBAIS --- */
+            --bg-body: #f8fafc;
+            --bg-white: #ffffff;
+            --bg-sidebar: #0f172a;
+            
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --text-white: #ffffff;
+            
+            --border-color: #e2e8f0;
+
+            /* Cores */
+            --color-blue: #3b82f6;
+            --color-blue-dark: #2563eb;
+            --color-blue-light: #eff6ff;
+            
+            --color-green: #22c55e;
+            --color-green-dark: #15803d;
+            --color-green-light: #f0fdf4;
+            
+            --color-red: #ef4444;
+            --color-red-light: #fef2f2;
+            
+            --color-orange: #f97316;
+            --color-orange-light: #fff7ed;
+            
+            --color-purple: #a855f7;
+            --color-purple-light: #f3e8ff;
+            --color-purple-dark: #7e22ce;
+            
+            --color-indigo: #6366f1;
+            
+            --radius-md: 0.5rem;
+            --radius-lg: 1rem;
+            
+            /* Sombra */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- LAYOUT PRINCIPAL --- */
+        aside.sidebar {
+            width: 260px;
+            background-color: var(--bg-sidebar);
+            color: var(--text-white);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-lg);
+            z-index: 20;
+            transition: width 0.3s;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .sidebar-header i { color: var(--color-blue); font-size: 1.875rem; }
+        .sidebar-header h1 { font-size: 1.25rem; font-weight: 700; }
+
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-category {
+            padding: 0 1rem;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .nav-link {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            color: #cbd5e1;
+            gap: 0.75rem;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav-link:hover { background-color: #1e293b; color: white; }
+        
+        .nav-link.active {
+            background-color: #1e293b;
+            color: var(--color-blue);
+            font-weight: 600;
+            border-left: 3px solid var(--color-blue);
+        }
+
+        .sidebar-footer {
+            padding: 1rem;
+            border-top: 1px solid #334155;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        main.content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            scroll-behavior: smooth;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* --- COMPONENTES --- */
+        .section-header { margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; }
+        .section-title { font-size: 2rem; font-weight: 700; display: flex; align-items: center; gap: 0.75rem; color: var(--text-primary); }
+        .section-desc { color: var(--text-secondary); margin-top: 0.5rem; line-height: 1.6; max-width: 800px; }
+
+        .card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        .grid-4 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        @media (min-width: 768px) { 
+            .grid-2 { grid-template-columns: 1fr 1fr; } 
+            .grid-4 { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: background-color 0.2s;
+            font-size: 0.9rem;
+        }
+        .btn-indigo { background-color: var(--color-indigo); color: white; }
+        .btn-indigo:hover { background-color: #4338ca; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .btn-next {
+            background-color: var(--color-blue); color: white; padding: 0.75rem 1.5rem;
+            border-radius: 2rem; font-weight: 600; display: inline-flex; align-items: center;
+            gap: 0.5rem; transition: background-color 0.2s; margin-top: 3rem; float: right;
+        }
+        .btn-next:hover { background-color: var(--color-blue-dark); }
+
+        /* --- Estilos Activity Diagram --- */
+        .text-purple { color: var(--color-purple); }
+        
+        /* TABS */
+        .tabs-header {
+            display: flex; gap: 1rem; margin-bottom: 1rem; border-bottom: 2px solid #334155;
+        }
+        .tab-btn {
+            background: none; border: none; color: #94a3b8; padding: 0.75rem 1.5rem;
+            font-weight: 600; cursor: pointer; transition: all 0.2s; border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+        .tab-btn:hover { color: white; }
+        .tab-btn.active { color: var(--color-blue); border-bottom-color: var(--color-blue); }
+
+        /* Conteúdo das Abas */
+        .tab-content { display: none; animation: fadeIn 0.3s; }
+        .tab-content.active { display: block; }
+
+        /* Box de Simulação */
+        .sim-container {
+            background: #1e293b; border-radius: 1rem; padding: 2rem;
+            position: relative; overflow: hidden; min-height: 650px;
+            box-shadow: var(--shadow-lg); display: flex; flex-direction: column; align-items: center;
+        }
+
+        /* SVG Diagrama */
+        .activity-svg { width: 100%; height: 500px; max-width: 700px; }
+        
+        /* Estilos dos Nós SVG */
+        .node-start { fill: white; }
+        .node-end-outer { fill: none; stroke: white; stroke-width: 2; }
+        .node-end-inner { fill: white; }
+        
+        .node-action { 
+            fill: #334155; stroke: #475569; stroke-width: 2; rx: 10; ry: 10; 
+            transition: all 0.3s;
+        }
+        .node-decision { 
+            fill: #334155; stroke: #475569; stroke-width: 2; 
+            transition: all 0.3s;
+        }
+        .node-signal-send { fill: #334155; stroke: #475569; stroke-width: 2; transition: all 0.3s; }
+        .node-signal-recv { fill: #334155; stroke: #475569; stroke-width: 2; transition: all 0.3s; }
+        
+        /* Raias (Swimlanes) */
+        .swimlane-rect { fill: none; stroke: #475569; stroke-width: 2; stroke-dasharray: 5,5; }
+        .swimlane-label { fill: #94a3b8; font-weight: bold; font-size: 14px; text-anchor: middle; text-transform: uppercase; }
+        .swimlane-bg { fill: rgba(255,255,255,0.02); }
+
+        .node-text { 
+            fill: #cbd5e1; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; 
+            text-anchor: middle; dominant-baseline: middle; pointer-events: none;
+        }
+
+        .conn-line { 
+            stroke: #94a3b8; stroke-width: 2; fill: none; transition: stroke 0.3s;
+        }
+
+        /* Estados Ativos (Animação) */
+        .active-node { 
+            fill: var(--color-blue); stroke: var(--color-blue-light); 
+            filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.6));
+        }
+        .active-node + .node-text { fill: white; }
+        
+        .active-line { stroke: var(--color-green); stroke-width: 3; }
+
+        /* Controles de Decisão (Sobrepostos) */
+        .decision-controls {
+            position: absolute; top: 290px; left: 50%; transform: translateX(-50%);
+            background: rgba(255,255,255,0.1); backdrop-filter: blur(4px);
+            padding: 1rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.1);
+            display: none; flex-direction: column; gap: 0.5rem; animation: fadeIn 0.3s; z-index: 10;
+        }
+        .decision-controls.visible { display: flex; }
+        .decision-title { color: white; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.5rem; text-align: center; }
+
+        /* Info Panel */
+        .info-panel {
+            margin-top: 1rem; color: #cbd5e1; font-size: 0.95rem; text-align: center; height: 1.5rem;
+        }
+
+        /* Marcadores SVG */
+        marker path { fill: #94a3b8; }
+        .active-line-marker path { fill: var(--color-green); }
+
+        /* ALGORITMO LAYOUT */
+        .algo-layout {
+            display: flex; width: 100%; gap: 2rem; align-items: flex-start; justify-content: center;
+        }
+        .algo-diagram { flex: 1; display: flex; justify-content: center; }
+        
+        .algo-sidebar { 
+            width: 250px; display: flex; flex-direction: column; gap: 1rem; 
+            background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 0.5rem; border: 1px solid #334155;
+        }
+        
+        /* Tabela de Memória */
+        .mem-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; color: white; }
+        .mem-table th, .mem-table td { border: 1px solid #475569; padding: 0.5rem; text-align: center; }
+        .mem-table th { background: #334155; color: #94a3b8; }
+        .mem-changed { background: rgba(34, 197, 94, 0.2); transition: background 0.5s; }
+
+        /* Console Simulador */
+        .algo-console {
+            background: black; color: #22c55e; font-family: monospace; padding: 0.75rem;
+            border-radius: 0.5rem; border: 1px solid #334155; min-height: 60px; font-size: 0.85rem;
+        }
+
+        /* Elementos da Anatomia */
+        .anat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 3rem; }
+        .anat-item { 
+            text-align: center; padding: 1rem; border: 1px solid var(--border-color); 
+            border-radius: 0.5rem; transition: transform 0.2s; cursor: default; background: white;
+        }
+        .anat-item:hover { transform: translateY(-3px); border-color: var(--color-purple); }
+        .anat-icon { height: 40px; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; }
+        .anat-label { font-weight: bold; font-size: 0.85rem; color: var(--text-primary); }
+        .anat-desc { font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 800px) {
+            .algo-layout { flex-direction: column; align-items: center; }
+            .algo-sidebar { width: 100%; max-width: 400px; }
+        }
+        
+        /* Mobile Sidebar */
+        @media (max-width: 768px) {
+            aside.sidebar { width: 60px; }
+            .sidebar-header h1, .nav-link span, .nav-category, .sidebar-footer { display: none; }
+            .sidebar-header { justify-content: center; padding: 1rem; }
+            .nav-link { justify-content: center; padding: 1rem; }
+            main.content { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="ph ph-code"></i>
+            <h1>Engenharia Soft.</h1>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-link">
+                <i class="ph ph-house"></i> <span>Início</span>
+            </a>
+            
+            <div class="nav-category">Teoria Geral</div>
+            <a href="fundamentals.html" class="nav-link">
+                <i class="ph ph-book-open"></i> <span>Fundamentos</span>
+            </a>
+
+            <div class="nav-category">Processos</div>
+            <a href="waterfall.html" class="nav-link">
+                <i class="ph ph-steps"></i> <span>Modelo Cascata</span>
+            </a>
+            <a href="vmodel.html" class="nav-link">
+                <i class="ph ph-letter-circle-v"></i> <span>Modelo V</span>
+            </a>
+            <a href="scrum.html" class="nav-link">
+                <i class="ph ph-arrows-clockwise"></i> <span>Agile / Scrum</span>
+            </a>
+            <a href="xp.html" class="nav-link">
+                <i class="ph ph-lightning"></i> <span>XP (Extreme)</span>
+            </a>
+            
+            <div class="nav-category">Modelagem</div>
+            <a href="uml.html" class="nav-link">
+                <i class="ph ph-tree-structure"></i> <span>Diagrama Classes</span>
+            </a>
+            <a href="usecase.html" class="nav-link">
+                <i class="ph ph-users-three"></i> <span>Casos de Uso</span>
+            </a>
+            <!-- Link Ativo -->
+            <a href="activity.html" class="nav-link active">
+                <i class="ph ph-git-commit"></i> <span>Atividades</span>
+            </a>
+            <a href="sequence.html" class="nav-link">
+                <i class="ph ph-arrows-left-right"></i> <span>Sequência</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Feito por <a href="http://minoro.github.io/" target="_blank" rel="noopener noreferrer">André M. Fusioka</a>
+        </div>
+    </aside>
+
+    <!-- Conteúdo -->
+    <main class="content">
+        <div class="container">
+            
+            <header class="section-header">
+                <h2 class="section-title">
+                    <span class="text-purple">Diagrama de Atividades</span>
+                    <i class="ph ph-git-commit text-purple"></i>
+                </h2>
+                <div class="card" style="margin-top: 1.5rem;">
+                    <h3 style="font-weight: 700; margin-bottom: 0.5rem;">O que é?</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        O Diagrama de Atividades modela o <strong>fluxo de controle</strong> de um processo ou algoritmo. Ele é fundamental para visualizar a sequência de passos, decisões condicionais e atividades paralelas.
+                    </p>
+                </div>
+            </header>
+
+            <!-- Anatomia -->
+            <h4 style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem;">Anatomia (Elementos Básicos)</h4>
+            
+            <div class="anat-grid">
+                <div class="anat-item">
+                    <div class="anat-icon"><svg width="30" height="30"><circle cx="15" cy="15" r="10" fill="#1e293b" /></svg></div>
+                    <div class="anat-label">Nó Inicial</div>
+                </div>
+                <div class="anat-item">
+                    <div class="anat-icon"><svg width="80" height="30"><rect x="2" y="2" width="76" height="26" rx="10" fill="white" stroke="#1e293b" stroke-width="2" /></svg></div>
+                    <div class="anat-label">Ação</div>
+                </div>
+                <div class="anat-item">
+                    <div class="anat-icon"><svg width="40" height="40"><path d="M20 2 L38 20 L20 38 L2 20 Z" fill="white" stroke="#1e293b" stroke-width="2" /></svg></div>
+                    <div class="anat-label">Decisão</div>
+                </div>
+                <div class="anat-item">
+                    <div class="anat-icon"><svg width="60" height="30"><path d="M2,2 L45,2 L58,15 L45,28 L2,28 Z" fill="white" stroke="#1e293b" stroke-width="2" /></svg></div>
+                    <div class="anat-label">Envio Sinal</div>
+                </div>
+                <div class="anat-item">
+                    <div class="anat-icon"><svg width="60" height="30"><path d="M2,2 L58,2 L58,28 L2,28 L15,15 Z" fill="white" stroke="#1e293b" stroke-width="2" /></svg></div>
+                    <div class="anat-label">Recepção Sinal</div>
+                </div>
+                <div class="anat-item">
+                    <div class="anat-icon"><svg width="30" height="30"><circle cx="15" cy="15" r="12" fill="none" stroke="#1e293b" stroke-width="2" /><circle cx="15" cy="15" r="8" fill="#1e293b" /></svg></div>
+                    <div class="anat-label">Nó Final</div>
+                </div>
+            </div>
+
+            <!-- Simulação Interativa -->
+            <h4 style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem;">Simulação Interativa</h4>
+            
+            <div class="sim-container">
+                <!-- Abas de Navegação -->
+                <div class="tabs-header">
+                    <button class="tab-btn active" onclick="switchTab('trad')">Tradicional</button>
+                    <button class="tab-btn" onclick="switchTab('swim')">Com Raias</button>
+                    <button class="tab-btn" onclick="switchTab('algo')">Algoritmo & Memória</button>
+                </div>
+
+                <div class="info-panel" id="flow-status">Clique em "Iniciar" para começar.</div>
+                
+                <!-- DIAGRAMA TRADICIONAL -->
+                <div id="tab-trad" class="tab-content active" style="width: 100%; display: flex; justify-content: center;">
+                    <!-- SVG Tradicional Mantido do Código Anterior -->
+                    <svg class="activity-svg" viewBox="0 0 600 500">
+                        <defs>
+                            <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                                <path d="M0,0 L9,3 L0,6" fill="#94a3b8" />
+                            </marker>
+                            <marker id="arrow-active" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                                <path d="M0,0 L9,3 L0,6" fill="#22c55e" />
+                            </marker>
+                        </defs>
+                        <!-- ... (Lines and Nodes for Traditional - Same as before) ... -->
+                         <line id="t-l1" x1="300" y1="40" x2="300" y2="70" class="conn-line" marker-end="url(#arrow)" />
+                        <line id="t-l2" x1="300" y1="110" x2="300" y2="150" class="conn-line" marker-end="url(#arrow)" />
+                        <line id="t-lYes" x1="300" y1="190" x2="300" y2="230" class="conn-line" marker-end="url(#arrow)" />
+                        <text x="310" y="210" fill="#94a3b8" font-size="11" class="t-text">[Sim]</text>
+                        
+                        <line id="t-lYes2" x1="300" y1="270" x2="300" y2="310" class="conn-line" marker-end="url(#arrow)" />
+                        <line id="t-lYesEnd" x1="300" y1="350" x2="300" y2="390" class="conn-line" marker-end="url(#arrow)" />
+
+                        <path id="t-lNo" d="M320 170 L480 170 L480 200" class="conn-line" marker-end="url(#arrow)" fill="none" />
+                        <text x="380" y="165" fill="#94a3b8" font-size="11" class="t-text">[Não]</text>
+                        
+                        <line id="t-lLoop1" x1="480" y1="240" x2="480" y2="280" class="conn-line" marker-end="url(#arrow)" />
+                        <path id="t-lLoopBack" d="M480 320 L480 350 L580 350 L580 90 L360 90" class="conn-line" marker-end="url(#arrow)" fill="none" />
+
+                        <circle id="t-start" cx="300" cy="30" r="10" class="node-start" />
+                        
+                        <rect id="t-act1" x="240" y="70" width="120" height="40" class="node-action" />
+                        <text x="300" y="90" class="node-text">Receber Pedido</text>
+
+                        <path id="t-dec" d="M300 150 L320 170 L300 190 L280 170 Z" class="node-decision" />
+                        <text x="250" y="170" fill="#94a3b8" font-size="11">Tem Estoque?</text>
+
+                        <rect id="t-act2" x="240" y="230" width="120" height="40" class="node-action" />
+                        <text x="300" y="250" class="node-text">Enviar Produto</text>
+
+                        <path id="t-sig1" d="M240,310 L345,310 L360,330 L345,350 L240,350 Z" class="node-signal-send" />
+                        <text x="300" y="330" class="node-text">Notificar Envio</text>
+
+                        <circle id="t-end-o" cx="300" cy="405" r="12" class="node-end-outer" />
+                        <circle id="t-end-i" cx="300" cy="405" r="8" class="node-end-inner" />
+
+                        <path id="t-sig2" d="M420,200 L525,200 L540,220 L525,240 L420,240 Z" class="node-signal-send" />
+                        <text x="480" y="220" class="node-text">Avisar Falta</text>
+
+                        <path id="t-sig3" d="M420,280 L540,280 L540,320 L420,320 L435,300 Z" class="node-signal-recv" />
+                        <text x="490" y="300" class="node-text">Aguardar Reposição</text>
+                    </svg>
+                </div>
+
+                <!-- DIAGRAMA SWIMLANES -->
+                <div id="tab-swim" class="tab-content" style="width: 100%; display: none; justify-content: center;">
+                    <svg class="activity-svg" viewBox="0 0 700 550" style="height: 550px;">
+                        <!-- Raias -->
+                        <rect x="50" y="20" width="300" height="510" class="swimlane-bg" />
+                        <rect x="350" y="20" width="300" height="510" class="swimlane-bg" />
+                        <line x1="350" y1="20" x2="350" y2="530" stroke="#475569" stroke-width="2" stroke-dasharray="5,5" />
+                        <text x="200" y="40" class="swimlane-label">VENDAS</text>
+                        <text x="500" y="40" class="swimlane-label">ESTOQUE</text>
+                        
+                        <!-- Lines -->
+                        <line id="s-l1" x1="200" y1="90" x2="200" y2="130" class="conn-line" marker-end="url(#arrow)" />
+                        <path id="s-l2" d="M200 170 L200 190 L500 190 L500 220" class="conn-line" marker-end="url(#arrow)" fill="none" />
+                        <line id="s-lYes" x1="500" y1="260" x2="500" y2="290" class="conn-line" marker-end="url(#arrow)" />
+                        <text x="510" y="280" fill="#94a3b8" font-size="11">[Sim]</text>
+                        <path id="s-lYes2" d="M500 330 L500 350 L200 350 L200 370" class="conn-line" marker-end="url(#arrow)" fill="none" />
+                        <line id="s-lYesEnd" x1="200" y1="410" x2="200" y2="450" class="conn-line" marker-end="url(#arrow)" />
+                        <path id="s-lNo" d="M480 240 L350 240 L350 280 L200 280 L200 300" class="conn-line" marker-end="url(#arrow)" fill="none" />
+                        <path id="s-lNoEnd" d="M140 320 L100 320 L100 460 L188 460" class="conn-line" marker-end="url(#arrow)" fill="none" />
+
+                        <!-- Nodes -->
+                        <circle id="s-start" cx="200" cy="80" r="10" class="node-start" />
+                        <rect id="s-act1" x="140" y="130" width="120" height="40" class="node-action" />
+                        <text x="200" y="150" class="node-text">Receber Pedido</text>
+                        <path id="s-dec" d="M500 220 L520 240 L500 260 L480 240 Z" class="node-decision" />
+                        <text x="550" y="240" fill="#94a3b8" font-size="11">Estoque?</text>
+                        <rect id="s-act2" x="440" y="290" width="120" height="40" class="node-action" />
+                        <text x="500" y="310" class="node-text">Enviar Produto</text>
+                        <path id="s-sig1" d="M140,370 L245,370 L260,390 L245,410 L140,410 Z" class="node-signal-send" />
+                        <text x="200" y="390" class="node-text">Notificar Envio</text>
+                        <path id="s-sig2" d="M140,300 L245,300 L260,320 L245,340 L140,340 Z" class="node-signal-send" />
+                        <text x="200" y="320" class="node-text">Avisar Falta</text>
+                        <circle id="s-end-o" cx="200" cy="460" r="12" class="node-end-outer" />
+                        <circle id="s-end-i" cx="200" cy="460" r="8" class="node-end-inner" />
+                    </svg>
+                </div>
+
+                <!-- DIAGRAMA ALGORITMO & MEMÓRIA (NOVO) -->
+                <div id="tab-algo" class="tab-content" style="width: 100%; display: none;">
+                    <div class="algo-layout">
+                        
+                        <!-- Diagrama Fluxo -->
+                        <div class="algo-diagram">
+                            <svg class="activity-svg" viewBox="0 0 400 500" style="max-width: 400px;">
+                                <!-- Lines -->
+                                <line id="alg-l1" x1="200" y1="40" x2="200" y2="70" class="conn-line" marker-end="url(#arrow)" />
+                                <line id="alg-l2" x1="200" y1="110" x2="200" y2="150" class="conn-line" marker-end="url(#arrow)" />
+                                <line id="alg-lYes" x1="200" y1="190" x2="200" y2="230" class="conn-line" marker-end="url(#arrow)" />
+                                <text x="210" y="210" fill="#94a3b8" font-size="11">[Sim]</text>
+                                
+                                <line id="alg-lLoop1" x1="200" y1="270" x2="200" y2="300" class="conn-line" marker-end="url(#arrow)" />
+                                <path id="alg-lLoop2" d="M200 340 L200 360 L100 360 L100 170 L180 170" class="conn-line" marker-end="url(#arrow)" fill="none" />
+                                
+                                <path id="alg-lNo" d="M220 170 L320 170 L320 380" class="conn-line" marker-end="url(#arrow)" fill="none" />
+                                <text x="270" y="165" fill="#94a3b8" font-size="11">[Não]</text>
+                                <line id="alg-lEnd" x1="320" y1="420" x2="320" y2="450" class="conn-line" marker-end="url(#arrow)" />
+
+                                <!-- Nodes -->
+                                <circle id="alg-start" cx="200" cy="30" r="10" class="node-start" />
+                                
+                                <rect id="alg-init" x="140" y="70" width="120" height="40" class="node-action" />
+                                <text x="200" y="90" class="node-text">Soma=0, i=1</text>
+                                
+                                <path id="alg-dec" d="M200 150 L220 170 L200 190 L180 170 Z" class="node-decision" />
+                                <text x="150" y="170" fill="#94a3b8" font-size="11">i <= N?</text>
+                                
+                                <rect id="alg-calc" x="140" y="230" width="120" height="40" class="node-action" />
+                                <text x="200" y="250" class="node-text">Soma = Soma + i</text>
+
+                                <rect id="alg-inc" x="140" y="300" width="120" height="40" class="node-action" />
+                                <text x="200" y="320" class="node-text">i = i + 1</text>
+                                
+                                <path id="alg-print" d="M270,380 L370,380 L360,420 L260,420 Z" class="node-action" style="fill:#334155; stroke:#475569;" />
+                                <text x="315" y="400" class="node-text">Print(Soma)</text>
+
+                                <circle id="alg-end-o" cx="320" cy="460" r="12" class="node-end-outer" />
+                                <circle id="alg-end-i" cx="320" cy="460" r="8" class="node-end-inner" />
+
+                            </svg>
+                        </div>
+
+                        <!-- Sidebar (Memória) -->
+                        <div class="algo-sidebar">
+                            <h4 style="color:white; font-size:0.9rem; border-bottom:1px solid #475569; padding-bottom:0.5rem; margin-bottom:0.5rem;">Teste de Mesa</h4>
+                            
+                            <table class="mem-table">
+                                <thead>
+                                    <tr>
+                                        <th>N</th>
+                                        <th>Soma</th>
+                                        <th>i (Cont)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr id="mem-row">
+                                        <td id="val-n">-</td>
+                                        <td id="val-soma">-</td>
+                                        <td id="val-i">-</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            
+                            <div style="margin-top:1rem;">
+                                <h4 style="color:white; font-size:0.8rem; margin-bottom:0.25rem;">Saída (Console):</h4>
+                                <div id="console-box" class="algo-console">>_</div>
+                            </div>
+
+                            <button id="btn-run-algo" onclick="runAlgorithm()" class="btn btn-green" style="margin-top:auto; width:100%;">
+                                <i class="ph ph-play"></i> Executar (N=3)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controles Tradicional/Swimlane (Compartilhados) -->
+                <div style="margin-top: 1rem;" id="trad-swim-controls">
+                    <button id="btn-start" onclick="startFlow()" class="btn btn-indigo">
+                        <i class="ph ph-play"></i> Iniciar Fluxo
+                    </button>
+                </div>
+
+                <!-- Decisão Flutuante -->
+                <div id="decision-box" class="decision-controls">
+                    <div class="decision-title">Produto em Estoque?</div>
+                    <button onclick="makeDecision(true)" class="btn btn-indigo" style="font-size: 0.8rem; background: var(--color-green);">Sim</button>
+                    <button onclick="makeDecision(false)" class="btn btn-indigo" style="font-size: 0.8rem; background: var(--color-red);">Não</button>
+                </div>
+            </div>
+
+            <!-- Navegação Fim -->
+            <div class="next-section">
+                <a href="uml.html" class="btn-next">
+                    <i class="ph ph-house"></i> Voltar ao Menu
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // --- ESTADO GLOBAL ---
+        let currentMode = 'trad'; // 'trad', 'swim', 'algo'
+
+        // Elements
+        const statusEl = document.getElementById('flow-status');
+        const btnStart = document.getElementById('btn-start');
+        const decisionBox = document.getElementById('decision-box');
+        const tradSwimControls = document.getElementById('trad-swim-controls');
+
+        // --- Mapeamento IDs (Trad/Swim) ---
+        function getNodes() {
+            const p = currentMode === 'trad' ? 't-' : 's-';
+            return {
+                start: document.getElementById(p + 'start'),
+                act1: document.getElementById(p + 'act1'),
+                dec: document.getElementById(p + 'dec'),
+                sendProd: currentMode === 'trad' ? document.getElementById('t-act2') : document.getElementById('s-act2'),
+                notifySend: document.getElementById(p + 'sig1'),
+                endOuter: document.getElementById(p + 'end-o'),
+                endInner: document.getElementById(p + 'end-i'),
+                warn: document.getElementById(p + 'sig2'),
+                wait: currentMode === 'trad' ? document.getElementById('t-sig3') : null
+            };
+        }
+
+        function getLines() {
+            const p = currentMode === 'trad' ? 't-' : 's-';
+            const lines = {
+                l1: document.getElementById(p + 'l1'),
+                l2: document.getElementById(p + 'l2'),
+                lYes: document.getElementById(p + 'lYes'),
+                lYes2: document.getElementById(p + 'lYes2'),
+                lYesEnd: document.getElementById(p + 'lYesEnd'),
+                lNo: document.getElementById(p + 'lNo')
+            };
+            if(currentMode === 'trad') {
+                lines.lLoop1 = document.getElementById('t-lLoop1');
+                lines.lLoopBack = document.getElementById('t-lLoopBack');
+            } else {
+                lines.lNoEnd = document.getElementById('s-lNoEnd');
+            }
+            return lines;
+        }
+
+        // --- TAB SWITCHING ---
+        function switchTab(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => {
+                c.classList.remove('active');
+                c.style.display = 'none';
+            });
+            
+            // Identify active button index manually since we don't have refs
+            const btns = document.querySelectorAll('.tab-btn');
+            if(mode === 'trad') { btns[0].classList.add('active'); document.getElementById('tab-trad').style.display='flex'; }
+            else if(mode === 'swim') { btns[1].classList.add('active'); document.getElementById('tab-swim').style.display='flex'; }
+            else { btns[2].classList.add('active'); document.getElementById('tab-algo').style.display='block'; }
+
+            // Toggle controls visibility
+            if(mode === 'algo') {
+                tradSwimControls.style.display = 'none';
+                statusEl.innerText = "Simulação de Algoritmo: Soma de 1 a N.";
+            } else {
+                tradSwimControls.style.display = 'block';
+                resetFlow();
+            }
+        }
+
+        // --- TRAD/SWIM LOGIC ---
+        function resetFlow() {
+            document.querySelectorAll('.active-node').forEach(n => n.classList.remove('active-node'));
+            document.querySelectorAll('.active-line').forEach(l => {
+                l.classList.remove('active-line');
+                l.setAttribute('marker-end', 'url(#arrow)');
+            });
+            // Reset ends
+            ['t-end-o', 't-end-i', 's-end-o', 's-end-i'].forEach(id => {
+                const el = document.getElementById(id);
+                if(el) { if(id.endsWith('o')) el.style.stroke="white"; else el.style.fill="white"; }
+            });
+            decisionBox.classList.remove('visible');
+            statusEl.innerText = "Clique em 'Iniciar Fluxo' para começar.";
+            btnStart.disabled = false;
+            btnStart.style.opacity = '1';
+        }
+
+        async function startFlow() {
+            resetFlow();
+            btnStart.disabled = true;
+            btnStart.style.opacity = '0.5';
+            const N = getNodes();
+            const L = getLines();
+
+            statusEl.innerText = "Iniciando processo...";
+            N.start.classList.add('active-node'); await wait(500);
+            activateLine(L.l1); await wait(500);
+            statusEl.innerText = "Recebendo Pedido...";
+            N.act1.classList.add('active-node'); await wait(1000);
+            activateLine(L.l2); await wait(600);
+            statusEl.innerText = "Verificando Estoque...";
+            N.dec.classList.add('active-node');
+            decisionBox.classList.add('visible');
+        }
+
+        async function makeDecision(isYes) {
+            decisionBox.classList.remove('visible');
+            const N = getNodes();
+            const L = getLines();
+            
+            if (isYes) {
+                statusEl.innerText = "Estoque OK. Enviando...";
+                activateLine(L.lYes); await wait(600);
+                N.sendProd.classList.add('active-node'); await wait(1000);
+                activateLine(L.lYes2); await wait(600);
+                statusEl.innerText = "Notificando cliente...";
+                N.notifySend.classList.add('active-node'); await wait(1000);
+                activateLine(L.lYesEnd); await wait(600);
+                finishNode(currentMode === 'trad' ? 't' : 's');
+            } else {
+                statusEl.innerText = "Falta de Estoque...";
+                activateLine(L.lNo); await wait(600);
+                statusEl.innerText = "Avisando cliente sobre falta...";
+                N.warn.classList.add('active-node'); await wait(1000);
+                
+                if (currentMode === 'trad') {
+                    activateLine(L.lLoop1); await wait(600);
+                    N.wait.classList.add('active-node');
+                    statusEl.innerText = "Aguardando Reposição...";
+                    await wait(1500);
+                    activateLine(L.lLoopBack); await wait(1000);
+                    N.wait.classList.remove('active-node');
+                    N.dec.classList.add('active-node');
+                    decisionBox.classList.add('visible');
+                } else {
+                    activateLine(L.lNoEnd); await wait(600);
+                    finishNode('s');
+                }
+            }
+        }
+
+        function finishNode(p) {
+            statusEl.innerText = "Processo Finalizado.";
+            document.getElementById(p + '-end-o').style.stroke = "var(--color-blue)";
+            document.getElementById(p + '-end-i').style.fill = "var(--color-blue)";
+            btnStart.disabled = false;
+            btnStart.style.opacity = '1';
+        }
+
+        // --- ALGORITHM LOGIC ---
+        const algoNodes = {
+            start: 'alg-start', init: 'alg-init', dec: 'alg-dec', 
+            calc: 'alg-calc', inc: 'alg-inc', print: 'alg-print', 
+            endO: 'alg-end-o', endI: 'alg-end-i'
+        };
+        const algoLines = {
+            l1: 'alg-l1', l2: 'alg-l2', lYes: 'alg-lYes', 
+            lLoop1: 'alg-lLoop1', lLoop2: 'alg-lLoop2', 
+            lNo: 'alg-lNo', lEnd: 'alg-lEnd'
+        };
+
+        async function runAlgorithm() {
+            const btn = document.getElementById('btn-run-algo');
+            const consoleBox = document.getElementById('console-box');
+            
+            // Reset Algo UI
+            btn.disabled = true; btn.style.opacity = '0.5';
+            consoleBox.innerHTML = '>_';
+            updateMem('-', '-', '-');
+            
+            // Reset classes
+            Object.values(algoNodes).forEach(id => document.getElementById(id).classList.remove('active-node'));
+            Object.values(algoLines).forEach(id => {
+                const l = document.getElementById(id);
+                l.classList.remove('active-line');
+                l.setAttribute('marker-end', 'url(#arrow)');
+            });
+            document.getElementById(algoNodes.endO).style.stroke = "white";
+            document.getElementById(algoNodes.endI).style.fill = "white";
+
+            // Variables
+            const N = 3;
+            let soma = 0;
+            let i = 1;
+
+            // Start
+            activateAlgoNode(algoNodes.start); await wait(500);
+            activateAlgoLine(algoLines.l1); await wait(500);
+            
+            // Init
+            activateAlgoNode(algoNodes.init);
+            updateMem(N, soma, i, 'mem-changed'); await wait(1000);
+            activateAlgoLine(algoLines.l2); await wait(500);
+
+            // Loop
+            while(i <= N) {
+                // Decision (Yes)
+                activateAlgoNode(algoNodes.dec); await wait(800);
+                activateAlgoLine(algoLines.lYes); await wait(500);
+
+                // Calc
+                activateAlgoNode(algoNodes.calc);
+                soma = soma + i;
+                updateMem(N, soma, i, 'mem-changed'); await wait(1000);
+                
+                activateAlgoLine(algoLines.lLoop1); await wait(500);
+
+                // Inc
+                activateAlgoNode(algoNodes.inc);
+                i = i + 1;
+                updateMem(N, soma, i, 'mem-changed'); await wait(1000);
+
+                activateAlgoLine(algoLines.lLoop2); await wait(500);
+            }
+
+            // Decision (No)
+            activateAlgoNode(algoNodes.dec); await wait(800);
+            activateAlgoLine(algoLines.lNo); await wait(500);
+
+            // Print
+            activateAlgoNode(algoNodes.print);
+            consoleBox.innerHTML = `> Soma Final: ${soma}`; await wait(1000);
+            
+            activateAlgoLine(algoLines.lEnd); await wait(500);
+
+            // End
+            document.getElementById(algoNodes.endO).style.stroke = "var(--color-blue)";
+            document.getElementById(algoNodes.endI).style.fill = "var(--color-blue)";
+            
+            btn.disabled = false; btn.style.opacity = '1';
+        }
+
+        function updateMem(n, s, i, animClass) {
+            document.getElementById('val-n').innerText = n;
+            const sEl = document.getElementById('val-soma');
+            const iEl = document.getElementById('val-i');
+            sEl.innerText = s; iEl.innerText = i;
+            
+            if(animClass) {
+                sEl.parentElement.classList.add(animClass);
+                setTimeout(() => sEl.parentElement.classList.remove(animClass), 500);
+            }
+        }
+
+        function activateAlgoNode(id) {
+            document.querySelectorAll('.active-node').forEach(n => n.classList.remove('active-node'));
+            document.getElementById(id).classList.add('active-node');
+        }
+        function activateAlgoLine(id) {
+            const l = document.getElementById(id);
+            l.classList.add('active-line');
+            l.setAttribute('marker-end', 'url(#arrow-active)');
+        }
+
+        function activateLine(line) {
+            if(!line) return;
+            line.classList.add('active-line');
+            line.setAttribute('marker-end', 'url(#arrow-active)');
+        }
+
+        function wait(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+        
+        // Init
+        document.getElementById('tab-trad').style.display = 'flex';
+    </script>
+</body>
+</html>
