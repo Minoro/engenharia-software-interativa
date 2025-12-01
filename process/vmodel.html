@@ -117,14 +117,15 @@
                     <line id="line-3" x1="43%" y1="50%" x2="57%" y2="50%" class="svg-line-connect opacity-0" />
 
                     <!-- Linhas de Erro (Vermelhas Tracejadas) -->
-                    <path id="error-path-1" d="M 66% 12% Q 50% 25% 33% 12%" class="svg-line-error opacity-0" marker-end="url(#arrowhead)" />
-                    <path id="error-path-2" d="M 62% 35% Q 50% 45% 38% 35%" class="svg-line-error opacity-0" marker-end="url(#arrowhead)" />
-                    <path id="error-path-3" d="M 57% 58% Q 50% 65% 43% 58%" class="svg-line-error opacity-0" marker-end="url(#arrowhead)" />
+                    <line id="error-path-1" x1="33%" y1="12%" x2="66%" y2="12%" class="svg-line-error opacity-0" marker-start="url(#arrowhead)" />
+                    <line id="error-path-2" x1="38%" y1="32%" x2="62%" y2="32%" class="svg-line-error opacity-0" marker-start="url(#arrowhead)" />
+                    <line id="error-path-3" x1="43%" y1="50%" x2="57%" y2="50%" class="svg-line-error opacity-0" marker-start="url(#arrowhead)" />
+
 
                     <!-- Definição da seta -->
                     <defs>
-                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-                          <polygon points="0 0, 10 3.5, 0 7" fill="#ef4444" />
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto">
+                          <polygon points="10 0, 0 3.5, 10 7" fill="#ef4444" />
                         </marker>
                     </defs>
                 </svg>

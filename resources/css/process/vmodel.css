@@ -150,6 +150,19 @@
 .run-status { margin-top: 0.75rem; font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); height: 1.5rem; }
 .sim-controls-wrapper { text-align: center; margin-bottom: 1.5rem; }
 
+
+.svg-absolute { 
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; 
+}
+
+.svg-line-connect { 
+    stroke: #4ade80; stroke-width: 2; transition: opacity 0.3s;
+}
+
+.svg-line-error { 
+    fill: none; stroke: #ef4444; stroke-width: 3; stroke-dasharray: 8,4; transition: opacity 0.3s;
+}
+
 /* Animações Keyframes */
 @keyframes pulse-fix {
     0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
