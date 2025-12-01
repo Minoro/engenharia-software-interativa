@@ -12,240 +12,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     
     <!-- Estilos Globais -->
-    <link rel="stylesheet" href="resources/css/style.css">
-
-    <style>
-        /* ==========================================================================
-           ESTILOS COMUNS / ESTRUTURAIS DA PÁGINA
-           ========================================================================== */
-        
-        /* Espaçamento e Utilitários de Layout */
-        .mt-header { margin-top: 1.5rem; }
-        .mb-header { margin-bottom: 0.5rem; }
-        .mb-section { margin-bottom: 3rem; }
-        .mb-small { margin-bottom: 1rem; }
-        .text-center { text-align: center; }
-        
-        /* Utilitários de Exibição */
-        .hidden { display: none !important; }
-        .block { display: block !important; }
-        .invisible { opacity: 0; pointer-events: none; }
-        .visible { opacity: 1; pointer-events: auto; }
-        
-        /* Tipografia Auxiliar */
-        .section-subtitle {
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-        }
-
-        .text-desc-light {
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-        
-        .text-small-muted {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-top: 0.5rem;
-        }
-
-        /* Botões de Navegação Específicos */
-        .next-section-container {
-            margin-top: 3rem;
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        /* ==========================================================================
-           ESTILOS ESPECÍFICOS (MODELO CASCATA)
-           ========================================================================== */
-
-        /* Container da Simulação */
-        .waterfall-container {
-            position: relative;
-            max-width: 600px;
-            margin: 0 auto;
-            background: var(--bg-white);
-            padding: 2rem;
-            border-radius: 1rem;
-            border: 1px solid var(--border-color);
-            margin-bottom: 3rem;
-        }
-        
-        /* Linha Vertical Conectora */
-        .waterfall-line { 
-            position: absolute; 
-            left: 3rem; 
-            top: 2rem; 
-            bottom: 2rem; 
-            width: 4px; 
-            background: var(--border-color);
-            z-index: 0; 
-        }
-        
-        /* Item da Fase (Caixa) */
-        .phase-item {
-            position: relative;
-            margin-left: 3rem;
-            margin-bottom: 1.5rem;
-            padding: 1rem;
-            border-radius: 0.5rem;
-            border: 2px solid;
-            transition: all 0.5s ease;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            z-index: 1; /* Fica acima da linha */
-        }
-        
-        /* Ponto (Bolinha numerada) */
-        .phase-dot {
-            position: absolute;
-            left: -3.6rem;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 2.5rem;
-            height: 2.5rem;
-            border-radius: 50%;
-            background: white;
-            border: 4px solid;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            z-index: 10;
-            transition: all 0.3s;
-        }
-
-        /* --- Estados das Fases --- */
-        
-        /* Ativo (Fase Atual) */
-        .phase-active { 
-            border-color: var(--color-blue); 
-            background: white; 
-            opacity: 1; 
-            transform: translateX(0);
-        }
-        .phase-active .phase-dot { 
-            border-color: var(--color-blue); 
-            color: var(--text-primary); 
-        }
-        
-        /* Pendente (Futuro) */
-        .phase-pending { 
-            border-color: var(--border-color); 
-            background: #f1f5f9; 
-            opacity: 0.6; 
-            filter: grayscale(1); 
-        }
-        .phase-pending .phase-dot { 
-            border-color: #cbd5e1; 
-            color: var(--text-muted); 
-        }
-        
-        /* Concluído (Passado) */
-        .phase-done { 
-            border-color: var(--color-green); 
-            background: var(--color-green-light); 
-            opacity: 1; 
-        }
-        .phase-done .phase-dot { 
-            border-color: var(--color-green); 
-            background: var(--color-green-light); 
-            color: var(--color-green-dark); 
-        }
-
-        /* Texto da Fase */
-        .phase-title { font-weight: 700; font-size: 1rem; color: inherit; }
-        .phase-desc { font-size: 0.85rem; margin-top: 0.25rem; color: var(--text-secondary); }
-
-        /* Controles da Fase */
-        .phase-controls {
-            display: flex;
-            gap: 0.5rem;
-            transition: opacity 0.3s;
-        }
-        .phase-btn-text { font-size: 0.75rem; }
-        
-        /* Label "Final" */
-        .phase-label-final {
-            font-size: 0.75rem;
-            color: var(--color-green);
-            font-weight: 700;
-        }
-
-        /* --- Componentes de Aviso e Feedback --- */
-        
-        .waterfall-warning-banner {
-            background: #fffbeb;
-            border: 1px solid #fcd34d;
-            color: #92400e;
-            padding: 0.75rem;
-            border-radius: 0.5rem;
-            font-size: 0.85rem;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .warning-icon { font-size: 1.1rem; }
-
-        .error-explanation-box {
-            background-color: var(--color-red-light);
-            border-left: 4px solid var(--color-red);
-            color: #991b1b;
-            padding: 1.5rem;
-            border-radius: 0 0.5rem 0.5rem 0;
-            margin-bottom: 1.5rem;
-            animation: slideDown 0.3s ease-out;
-        }
-        .error-title { font-weight: 700; margin-bottom: 0.5rem; }
-        .error-desc { font-size: 0.9rem; margin-bottom: 1rem; }
-
-        .feedback-container {
-            text-align: center;
-            margin-top: 1.5rem;
-            animation: fadeIn 0.5s;
-        }
-        .feedback-badge {
-            display: inline-block;
-            background: var(--color-green-light);
-            color: var(--color-green-dark);
-            padding: 0.75rem 1.5rem;
-            border-radius: 2rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-
-        /* Cards de Prós e Contras */
-        .card-pros { background: var(--color-green-light); border-color: #dcfce7; }
-        .card-cons { background: var(--color-red-light); border-color: #fee2e2; }
-        
-        .pros-title { 
-            font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; color: var(--color-green-dark); 
-        }
-        .cons-title { 
-            font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; color: var(--color-red-dark); 
-        }
-        
-        .list-pros { color: #14532d; list-style: none; line-height: 1.6; }
-        .list-cons { color: #7f1d1d; list-style: none; line-height: 1.6; }
-        .list-item { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
-        .list-icon { margin-top: 4px; }
-
-        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-    </style>
+    <link rel="stylesheet" href="../resources/css/style.css">
+    <link rel="stylesheet" href="../resources/css/process/waterfall.css">
+    
 </head>
 <body>
 
-    <!-- Sidebar de Navegação -->
     <aside class="sidebar">
         <div class="sidebar-header">
             <i class="ph ph-code"></i>
@@ -253,47 +25,47 @@
         </div>
         
         <nav class="sidebar-nav">
-            <a href="index.html" class="nav-link">
+            <a href="../index.html" class="nav-link">
                 <i class="ph ph-house"></i> <span>Início</span>
             </a>
             
-            <div class="nav-category">Teoria Geral</div>
-            <a href="fundamentals.html" class="nav-link">
+            <div class="nav-category">Processos</div>
+            <a href="../process/fundamentals.html" class="nav-link">
                 <i class="ph ph-book-open"></i> <span>Fundamentos</span>
             </a>
-            <a href="requirements.html" class="nav-link">
-                <i class="ph ph-list-checks"></i> <span>Requisitos</span>
-            </a>
 
-            <div class="nav-category">Processos</div>
-            <!-- Link Ativo -->
-            <a href="waterfall.html" class="nav-link active">
+            <a href="../process/waterfall.html" class="nav-link active">
                 <i class="ph ph-steps"></i> <span>Modelo Cascata</span>
             </a>
-            <a href="vmodel.html" class="nav-link">
+            <a href="../process/vmodel.html" class="nav-link">
                 <i class="ph ph-letter-circle-v"></i> <span>Modelo V</span>
             </a>
-            <a href="scrum.html" class="nav-link">
+            <a href="../process/scrum.html" class="nav-link">
                 <i class="ph ph-arrows-clockwise"></i> <span>Agile / Scrum</span>
             </a>
-            <a href="xp.html" class="nav-link">
+            <a href="../process/xp.html" class="nav-link">
                 <i class="ph ph-lightning"></i> <span>XP (Extreme)</span>
             </a>
             
+            <div class="nav-category">Requisitos</div>
+            <a href="../requirements/requirements.html" class="nav-link ">
+                <i class="ph ph-list-checks"></i> <span>Requisitos</span>
+            </a>
+            
             <div class="nav-category">Modelagem</div>
-            <a href="uml/class.html" class="nav-link">
+            <a href="../uml/class.html" class="nav-link">
                 <i class="ph ph-tree-structure"></i> <span>Diagrama Classes</span>
             </a>
-            <a href="usecase.html" class="nav-link">
+            <a href="../uml/usecase.html" class="nav-link">
                 <i class="ph ph-users-three"></i> <span>Casos de Uso</span>
             </a>
-            <a href="expanded-usecase.html" class="nav-link">
+            <a href="../uml/expanded-usecase.html" class="nav-link">
                 <i class="ph ph-file-text"></i> <span>Caso de Uso Exp.</span>
             </a>
-            <a href="activity.html" class="nav-link">
+            <a href="../uml/activity.html" class="nav-link">
                 <i class="ph ph-git-commit"></i> <span>Atividades</span>
             </a>
-            <a href="sequence.html" class="nav-link">
+            <a href="../uml/sequence.html" class="nav-link">
                 <i class="ph ph-arrows-left-right"></i> <span>Sequência</span>
             </a>
         </nav>
@@ -303,7 +75,6 @@
         </div>
     </aside>
 
-    <!-- Conteúdo Principal -->
     <main class="content">
         <div class="container">
             
@@ -363,7 +134,7 @@
             </div>
 
             <!-- Prós e Contras -->
-            <div class="grid-2">
+            <div class="grid-2 u-mt-lg">
                 <div class="card card-pros">
                     <h4 class="pros-title">
                         <i class="ph ph-thumbs-up"></i> Vantagens

@@ -16,7 +16,6 @@
     <link rel="stylesheet" href="resources/css/index.css">
 </head>
 <body>
-<!-- (O conteúdo HTML permanece o mesmo, apenas o CSS foi movido) -->
     <aside class="sidebar">
         <div class="sidebar-header">
             <i class="ph ph-code"></i>
@@ -28,26 +27,27 @@
                 <i class="ph ph-house"></i> <span>Início</span>
             </a>
             
-            <div class="nav-category">Teoria Geral</div>
-            <a href="fundamentals.html" class="nav-link">
+            <div class="nav-category">Processos</div>
+            <a href="process/fundamentals.html" class="nav-link">
                 <i class="ph ph-book-open"></i> <span>Fundamentos</span>
             </a>
-            <a href="requirements.html" class="nav-link">
-                <i class="ph ph-list-checks"></i> <span>Requisitos</span>
-            </a>
 
-            <div class="nav-category">Processos</div>
-            <a href="waterfall.html" class="nav-link">
+            <a href="process/waterfall.html" class="nav-link">
                 <i class="ph ph-steps"></i> <span>Modelo Cascata</span>
             </a>
-            <a href="vmodel.html" class="nav-link">
+            <a href="process/vmodel.html" class="nav-link">
                 <i class="ph ph-letter-circle-v"></i> <span>Modelo V</span>
             </a>
-            <a href="scrum.html" class="nav-link">
+            <a href="process/scrum.html" class="nav-link">
                 <i class="ph ph-arrows-clockwise"></i> <span>Agile / Scrum</span>
             </a>
-            <a href="xp.html" class="nav-link">
+            <a href="process/xp.html" class="nav-link">
                 <i class="ph ph-lightning"></i> <span>XP (Extreme)</span>
+            </a>
+            
+            <div class="nav-category">Requisitos</div>
+            <a href="requirements/requirements.html" class="nav-link">
+                <i class="ph ph-list-checks"></i> <span>Requisitos</span>
             </a>
             
             <div class="nav-category">Modelagem</div>
@@ -87,14 +87,14 @@
 
             <h3 class="section-title text-indigo"><i class="ph ph-book-bookmark"></i> Teoria Geral</h3>
             <div class="grid-2">
-                <a href="fundamentals.html" class="card border-indigo">
+                <a href="process/fundamentals.html" class="card border-indigo">
                     <div class="card-header">
                         <div class="card-icon bg-indigo"><i class="ph ph-book-open"></i></div>
                         <div class="card-title">Fundamentos</div>
                     </div>
                     <p class="card-desc">Entenda o que é Engenharia de Software, as 4 atividades fundamentais e os tipos de processos.</p>
                 </a>
-                <a href="requirements.html" class="card border-red">
+                <a href="requirements/requirements.html" class="card border-red">
                     <div class="card-header">
                         <div class="card-icon bg-red"><i class="ph ph-list-checks"></i></div>
                         <div class="card-title">Engenharia de Requisitos</div>
@@ -105,28 +105,28 @@
 
             <h3 class="section-title text-blue"><i class="ph ph-arrows-clockwise"></i> Processos de Software</h3>
             <div class="grid-2">
-                <a href="waterfall.html" class="card border-blue">
+                <a href="process/waterfall.html" class="card border-blue">
                     <div class="card-header">
                         <div class="card-icon bg-blue"><i class="ph ph-steps"></i></div>
                         <div class="card-title">Modelo Cascata</div>
                     </div>
                     <p class="card-desc">O modelo clássico sequencial. Simule as fases e entenda o alto custo de mudança e rigidez.</p>
                 </a>
-                <a href="vmodel.html" class="card border-purple">
+                <a href="process/vmodel.html" class="card border-purple">
                     <div class="card-header">
                         <div class="card-icon bg-purple"><i class="ph ph-letter-circle-v"></i></div>
                         <div class="card-title">Modelo V</div>
                     </div>
                     <p class="card-desc">Foco em Verificação e Validação. Veja como cada fase de desenvolvimento se conecta aos testes.</p>
                 </a>
-                <a href="scrum.html" class="card border-green">
+                <a href="process/scrum.html" class="card border-green">
                     <div class="card-header">
                         <div class="card-icon bg-green"><i class="ph ph-arrows-clockwise"></i></div>
                         <div class="card-title">Agile & Scrum</div>
                     </div>
                     <p class="card-desc">Gerencie um quadro Kanban interativo, entenda Sprints, papéis e cerimônias ágeis.</p>
                 </a>
-                <a href="xp.html" class="card border-orange">
+                <a href="process/xp.html" class="card border-orange">
                     <div class="card-header">
                         <div class="card-icon bg-orange"><i class="ph ph-lightning"></i></div>
                         <div class="card-title">Extreme Programming (XP)</div>
@@ -144,28 +144,28 @@
                     </div>
                     <p class="card-desc">Estrutura estática. Classes, atributos, métodos e relacionamentos (Herança, Composição).</p>
                 </a>
-                <a href="usecase.html" class="card border-purple">
+                <a href="uml/usecase.html" class="card border-purple">
                     <div class="card-header">
                         <div class="card-icon bg-purple"><i class="ph ph-users-three"></i></div>
                         <div class="card-title">Casos de Uso</div>
                     </div>
                     <p class="card-desc">Visão funcional. Atores, sistema, includes e extends.</p>
                 </a>
-                <a href="expanded-usecase.html" class="card border-purple">
+                <a href="uml/expanded-usecase.html" class="card border-purple">
                     <div class="card-header">
                         <div class="card-icon bg-purple"><i class="ph ph-file-text"></i></div>
                         <div class="card-title">Caso de Uso Expandido</div>
                     </div>
                     <p class="card-desc">Especificação textual detalhada. Simule fluxos principais e alternativos de um cenário real.</p>
                 </a>
-                <a href="activity.html" class="card border-purple">
+                <a href="uml/activity.html" class="card border-purple">
                     <div class="card-header">
                         <div class="card-icon bg-purple"><i class="ph ph-git-commit"></i></div>
                         <div class="card-title">Diagrama de Atividades</div>
                     </div>
                     <p class="card-desc">Fluxo de controle. Decisões, loops e raias (swimlanes). Simule a execução de um algoritmo.</p>
                 </a>
-                <a href="sequence.html" class="card border-purple">
+                <a href="uml/sequence.html" class="card border-purple">
                     <div class="card-header">
                         <div class="card-icon bg-purple"><i class="ph ph-arrows-left-right"></i></div>
                         <div class="card-title">Diagrama de Sequência</div>
