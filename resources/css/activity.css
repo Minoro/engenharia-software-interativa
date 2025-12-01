@@ -1,0 +1,120 @@
+/* --- Estilos Activity Diagram --- */
+.text-purple { color: var(--color-purple); }
+
+/* TABS */
+.tabs-header {
+    display: flex; gap: 1rem; margin-bottom: 1rem; border-bottom: 2px solid #334155;
+}
+.tab-btn {
+    background: none; border: none; color: #94a3b8; padding: 0.75rem 1.5rem;
+    font-weight: 600; cursor: pointer; transition: all 0.2s; border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+}
+.tab-btn:hover { color: white; }
+.tab-btn.active { color: var(--color-blue); border-bottom-color: var(--color-blue); }
+
+/* Conteúdo das Abas */
+.tab-content { display: none; animation: fadeIn 0.3s; }
+.tab-content.active { display: block; }
+
+/* Box de Simulação */
+.sim-container {
+    background: #1e293b; border-radius: 1rem; padding: 2rem;
+    position: relative; overflow: hidden; min-height: 650px;
+    box-shadow: var(--shadow-lg); display: flex; flex-direction: column; align-items: center;
+}
+
+/* SVG Diagrama */
+.activity-svg { width: 100%; height: 500px; max-width: 700px; }
+
+/* Estilos dos Nós SVG */
+.node-start { fill: white; }
+.node-end-outer { fill: none; stroke: white; stroke-width: 2; }
+.node-end-inner { fill: white; }
+
+.node-action { 
+    fill: #334155; stroke: #475569; stroke-width: 2; rx: 10; ry: 10; 
+    transition: all 0.3s;
+}
+.node-decision { 
+    fill: #334155; stroke: #475569; stroke-width: 2; 
+    transition: all 0.3s;
+}
+.node-signal-send { fill: #334155; stroke: #475569; stroke-width: 2; transition: all 0.3s; }
+.node-signal-recv { fill: #334155; stroke: #475569; stroke-width: 2; transition: all 0.3s; }
+
+/* Raias (Swimlanes) */
+.swimlane-rect { fill: none; stroke: #475569; stroke-width: 2; stroke-dasharray: 5,5; }
+.swimlane-label { fill: #94a3b8; font-weight: bold; font-size: 14px; text-anchor: middle; text-transform: uppercase; }
+.swimlane-bg { fill: rgba(255,255,255,0.02); }
+
+.node-text { 
+    fill: #cbd5e1; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; 
+    text-anchor: middle; dominant-baseline: middle; pointer-events: none;
+}
+
+.conn-line { 
+    stroke: #94a3b8; stroke-width: 2; fill: none; transition: stroke 0.3s;
+}
+
+/* Estados Ativos (Animação) */
+.active-node { 
+    fill: var(--color-blue); stroke: var(--color-blue-light); 
+    filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.6));
+}
+.active-node + .node-text { fill: white; }
+
+.active-line { stroke: var(--color-green); stroke-width: 3; }
+
+/* Controles de Decisão (Sobrepostos) */
+.decision-controls {
+    position: absolute; top: 290px; left: 50%; transform: translateX(-50%);
+    background: rgba(255,255,255,0.1); backdrop-filter: blur(4px);
+    padding: 1rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.1);
+    display: none; flex-direction: column; gap: 0.5rem; animation: fadeIn 0.3s; z-index: 10;
+}
+.decision-controls.visible { display: flex; }
+.decision-title { color: white; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.5rem; text-align: center; }
+
+/* Info Panel */
+.info-panel {
+    margin-top: 1rem; color: #cbd5e1; font-size: 0.95rem; text-align: center; height: 1.5rem;
+}
+
+/* Marcadores SVG */
+marker path { fill: #94a3b8; }
+.active-line-marker path { fill: var(--color-green); }
+
+/* ALGORITMO LAYOUT */
+.algo-layout {
+    display: flex; width: 100%; gap: 2rem; align-items: flex-start; justify-content: center;
+}
+.algo-diagram { flex: 1; display: flex; justify-content: center; }
+
+.algo-sidebar { 
+    width: 250px; display: flex; flex-direction: column; gap: 1rem; 
+    background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 0.5rem; border: 1px solid #334155;
+}
+
+/* Tabela de Memória */
+.mem-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; color: white; }
+.mem-table th, .mem-table td { border: 1px solid #475569; padding: 0.5rem; text-align: center; }
+.mem-table th { background: #334155; color: #94a3b8; }
+.mem-changed { background: rgba(34, 197, 94, 0.2); transition: background 0.5s; }
+
+/* Console Simulador */
+.algo-console {
+    background: black; color: #22c55e; font-family: monospace; padding: 0.75rem;
+    border-radius: 0.5rem; border: 1px solid #334155; min-height: 60px; font-size: 0.85rem;
+}
+
+/* Elementos da Anatomia */
+.anat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 3rem; }
+.anat-item { 
+    text-align: center; padding: 1rem; border: 1px solid var(--border-color); 
+    border-radius: 0.5rem; transition: transform 0.2s; cursor: default; background: white;
+}
+.anat-item:hover { transform: translateY(-3px); border-color: var(--color-purple); }
+.anat-icon { height: 40px; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; }
+.anat-label { font-weight: bold; font-size: 0.85rem; color: var(--text-primary); }
+.anat-desc { font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem; }

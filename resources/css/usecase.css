@@ -1,0 +1,154 @@
+
+/* Layout Interativo */
+.uc-layout {
+    display: flex; flex-direction: column; gap: 1.5rem; align-items: center;
+    margin-bottom: 3rem;
+}
+/* Breakpoint ajustado para 850px para permitir lado a lado em telas menores */
+@media(min-width: 850px) {
+    .uc-layout { flex-direction: row; align-items: flex-start; justify-content: center; }
+}
+
+/* Área do Diagrama Visual */
+.uc-visual-box {
+    width: 340px; height: 380px; background: white; border: 2px dashed #94a3b8;
+    border-radius: 0.5rem; position: relative; box-shadow: var(--shadow-lg);
+    flex-shrink: 0; /* Impede que o diagrama encolha demais */
+    max-width: 100%; /* Segurança para mobile */
+    overflow-x: auto; /* Scroll se muito pequeno */
+}
+
+/* Linhas SVG no fundo */
+.uc-connections {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+}
+.uc-conn-line { stroke: var(--text-primary); stroke-width: 1.5; }
+.uc-dashed-line { stroke: var(--text-secondary); stroke-width: 1.5; stroke-dasharray: 5,5; }
+
+/* Labels nas linhas */
+.conn-label { font-size: 0.7rem; fill: var(--text-secondary); font-family: monospace; background: white; }
+
+/* Elementos do Diagrama */
+.uc-system-boundary {
+    position: absolute; top: 5%; right: 5px; width: 160px; height: 90%;
+    border: 2px solid var(--text-primary); border-radius: 4px; pointer-events: auto;
+    cursor: pointer; transition: all 0.2s; z-index: 1; background: rgba(255,255,255,0.3);
+}
+.uc-system-label {
+    position: absolute; top: -12px; left: 10px; background: white; padding: 0 5px;
+    font-weight: bold; font-size: 0.8rem; border: 1px solid transparent;
+}
+.uc-system-boundary:hover { border-color: var(--color-purple); background: rgba(168, 85, 247, 0.05); }
+
+/* Atores */
+.uc-actor {
+    position: absolute; cursor: pointer; text-align: center;
+    transition: transform 0.2s; width: 50px; z-index: 2;
+}
+.uc-actor svg { width: 35px; height: 55px; stroke: var(--text-primary); stroke-width: 2; fill: white; }
+.uc-actor-label { font-size: 0.75rem; font-weight: bold; margin-top: 2px; text-shadow: 0 1px 2px white; }
+.uc-actor:hover { transform: scale(1.1); }
+.uc-actor:hover svg { stroke: var(--color-orange); }
+
+/* Posições dos Atores */
+.actor-client { left: 10px; top: 20%; }
+.actor-admin { left: 10px; bottom: 20%; }
+
+/* Casos de Uso */
+.uc-usecase {
+    position: absolute; width: 110px; height: 50px; border: 2px solid var(--text-primary);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: bold; cursor: pointer; background: white;
+    transition: all 0.2s; text-align: center; padding: 0.25rem; z-index: 2;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.uc-usecase:hover { 
+    border-color: var(--color-green); background: var(--color-green-light); 
+    transform: scale(1.05); box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Posições dos Casos de Uso */
+.uc-pos-1 { right: 30px; top: 15%; } /* Fazer Pedido */
+.uc-pos-2 { right: 30px; top: 45%; } /* Login */
+.uc-pos-3 { right: 30px; bottom: 15%; } /* Gerenciar Estoque */
+
+/* Painel de Informações */
+.uc-info-panel {
+    flex: 1; 
+    min-width: 300px; /* Garante tamanho mínimo legível antes de quebrar para coluna */
+    background: var(--bg-sidebar); color: white;
+    padding: 2rem; border-radius: 1rem; text-align: center;
+    display: flex; flex-direction: column; justify-content: center; min-height: 400px;
+    box-shadow: var(--shadow-lg);
+}
+.uc-icon-main { font-size: 4rem; margin-bottom: 1rem; color: var(--color-purple); }
+.uc-info-title { font-weight: 700; font-size: 1.5rem; margin-bottom: 1rem; }
+.uc-info-desc { font-size: 1rem; color: #cbd5e1; line-height: 1.6; }
+
+/* Cards de Relacionamento */
+.rel-card {
+    border-top: 4px solid; padding: 1.25rem; background: white;
+    border-radius: 0.5rem; box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.3s;
+}
+.rel-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+
+.rel-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+.rel-title { font-weight: 700; margin-bottom: 0.5rem; font-size: 1rem; }
+.rel-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4; }
+
+/* Painel de Exemplo */
+.ex-panel {
+    background: #1e293b; color: white; padding: 1.5rem; border-radius: 1rem;
+    margin-bottom: 3rem; animation: fadeIn 0.5s ease-out; display: none;
+}
+.ex-panel.visible { display: block; }
+
+.ex-visual {
+    display: flex; align-items: center; justify-content: center; gap: 8rem;
+    background: #334155; padding: 2rem; border-radius: 0.5rem; margin-top: 1rem;
+    position: relative;
+}
+
+.ex-uc-circle {
+    width: 100px; height: 60px; border: 2px solid #e2e8f0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 0.8rem;
+    text-align: center; background: #0f172a; z-index: 2; padding: 0.25rem;
+}
+
+.ex-line-container {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;
+}
+
+#rel-include {
+    border-color: var(--color-blue);
+}
+
+#rel-extend {
+    border-color: var(--color-orange);
+}
+
+#rel-inheritance {
+    border-color: var(--color-purple);
+}
+
+#ex-panel {
+    margin-top: 1rem;
+}
+
+#ex-panel-header {
+    border-bottom: 1px solid #334155; padding-bottom: 1rem; margin-bottom: 1rem;
+}
+
+#ex-panel-header h4 {
+    margin: 0; font-size: 1.25rem;
+}
+
+#ex-panel p {
+    color: #cbd5e1; margin-bottom: 1rem;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 768px) {
+    .uc-visual-box { width: 100%; max-width: 350px; overflow-x: auto; }
+}

@@ -328,7 +328,7 @@
             <a href="vmodel.html" class="nav-link">
                 <i class="ph ph-letter-circle-v"></i> <span>Modelo V</span>
             </a>
-            <!-- Link Ativo -->
+
             <a href="scrum.html" class="nav-link active">
                 <i class="ph ph-arrows-clockwise"></i> <span>Agile / Scrum</span>
             </a>
@@ -359,7 +359,6 @@
         </div>
     </aside>
 
-    <!-- Conteúdo Principal -->
     <main class="content">
         <div class="container">
             
@@ -376,28 +375,26 @@
                 </div>
             </header>
 
-            <!-- Conceitos do Scrum -->
             <h4 class="text-label mb-label">Estrutura do Scrum</h4>
             <div class="grid-4 mb-section">
-                <!-- PO -->
                 <div class="card scrum-concept-card card-role-po">
                     <div class="concept-icon icon-bg-po"><i class="ph ph-user-gear"></i></div>
                     <h4 class="font-bold">Product Owner</h4>
                     <p class="text-secondary mt-sm">Define "O Que" deve ser feito. Gerencia o Backlog e maximiza o valor.</p>
                 </div>
-                <!-- SM -->
+
                 <div class="card scrum-concept-card card-role-sm">
                     <div class="concept-icon icon-bg-sm"><i class="ph ph-shield-check"></i></div>
                     <h4 class="font-bold">Scrum Master</h4>
                     <p class="text-secondary mt-sm">Guardião do processo. Remove impedimentos e facilita as cerimônias.</p>
                 </div>
-                <!-- Dev -->
+                
                 <div class="card scrum-concept-card card-role-dev">
                     <div class="concept-icon icon-bg-dev"><i class="ph ph-users-three"></i></div>
                     <h4 class="font-bold">Time de Dev</h4>
                     <p class="text-secondary mt-sm">Define "Como" fazer. Auto-organizável e multifuncional.</p>
                 </div>
-                <!-- Sprint -->
+                
                 <div class="card scrum-concept-card card-role-sprint">
                     <div class="concept-icon icon-bg-sprint"><i class="ph ph-package"></i></div>
                     <h4 class="font-bold">Sprint</h4>
@@ -405,10 +402,9 @@
                 </div>
             </div>
 
-            <!-- CERIMÔNIAS -->
             <h4 class="text-label mb-label">Cerimônias (Eventos)</h4>
             <div class="grid-2 mb-section">
-                <!-- Planning -->
+
                 <div class="card card-ceremony ceremony-planning">
                     <h4 class="font-bold mb-sm">Sprint Planning</h4>
                     <p class="text-secondary mb-sm">Onde o trabalho da Sprint é definido. O PO apresenta o que é prioridade e o time define quanto consegue entregar.</p>
@@ -416,7 +412,7 @@
                         <strong>Envolvidos:</strong> PO, Scrum Master, Dev Team
                     </div>
                 </div>
-                <!-- Daily -->
+
                 <div class="card card-ceremony ceremony-daily">
                     <h4 class="font-bold mb-sm">Daily Scrum</h4>
                     <p class="text-secondary mb-sm">Reunião diária de 15 minutos para sincronizar atividades e identificar impedimentos.</p>
@@ -424,7 +420,7 @@
                         <strong>Envolvidos:</strong> Dev Team (SM facilita)
                     </div>
                 </div>
-                <!-- Review -->
+
                 <div class="card card-ceremony ceremony-review">
                     <h4 class="font-bold mb-sm">Sprint Review</h4>
                     <p class="text-secondary mb-sm">Inspeção do incremento gerado. O time apresenta o que foi feito aos stakeholders e recebe feedback.</p>
@@ -432,7 +428,7 @@
                         <strong>Envolvidos:</strong> Time Scrum + Stakeholders
                     </div>
                 </div>
-                <!-- Retrospective -->
+
                 <div class="card card-ceremony ceremony-retro">
                     <h4 class="font-bold mb-sm">Sprint Retrospective</h4>
                     <p class="text-secondary mb-sm">Focada na melhoria do processo. O que funcionou? O que pode melhorar na próxima Sprint?</p>
@@ -442,12 +438,11 @@
                 </div>
             </div>
 
-            <!-- Quadro Kanban Interativo -->
             <div class="board-container">
                 <div class="sprint-info">
                     <div>
-                        <h3 class="font-bold" style="font-size: 1.25rem;">Quadro da Sprint 4</h3>
-                        <p class="text-desc-light" style="font-size: 0.9rem;">Arraste as tarefas para atualizar o status.</p>
+                        <h3 class="font-bold" >Quadro da Sprint 4</h3>
+                        <p class="u-text-desc-light">Arraste as tarefas para atualizar o status.</p>
                     </div>
                     <div class="sprint-timer-wrapper">
                         <span class="sprint-timer-label">Tempo Restante</span>
@@ -455,7 +450,6 @@
                     </div>
                 </div>
 
-                <!-- Input de Tarefa -->
                 <div class="board-controls">
                     <input type="text" id="new-task-input" placeholder="Nova tarefa (ex: Corrigir bug no login)..." class="task-input" onkeypress="handleEnter(event)">
                     <select id="task-priority" class="priority-select">
@@ -468,10 +462,8 @@
                     </button>
                 </div>
 
-                <!-- Colunas Kanban -->
                 <div class="kanban-board">
                     
-                    <!-- Coluna: A Fazer -->
                     <div class="kanban-col col-todo">
                         <div class="col-header">
                             <span>Product Backlog</span>
@@ -492,7 +484,6 @@
                         </div>
                     </div>
 
-                    <!-- Coluna: Fazendo -->
                     <div class="kanban-col col-doing">
                         <div class="col-header">
                             <span>Sprint Backlog</span>
@@ -512,7 +503,6 @@
                         </div>
                     </div>
 
-                    <!-- Coluna: Feito -->
                     <div class="kanban-col col-done">
                         <div class="col-header">
                             <span>Incremento</span>
@@ -531,7 +521,6 @@
                 </div>
             </div>
 
-            <!-- SEÇÃO: PRÓS E CONTRAS -->
             <div class="grid-2 mt-header">
                 <div class="card card-pros">
                     <h4 class="pros-title">
@@ -555,7 +544,6 @@
                 </div>
             </div>
 
-            <!-- Navegação Próximo -->
             <div class="next-section">
                 <a href="xp.html" class="btn-next">
                     Próximo: Extreme Programming <i class="ph ph-arrow-right"></i>
@@ -566,7 +554,6 @@
     </main>
 
     <script>
-        // --- KANBAN LOGIC ---
 
         function allowDrop(ev) {
             ev.preventDefault();

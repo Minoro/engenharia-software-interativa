@@ -14,45 +14,6 @@
     <!-- Estilos Globais -->
     <link rel="stylesheet" href="resources/css/style.css">
     <link rel="stylesheet" href="resources/css/vmodel.css">
-
-    <style>
-        /* ==========================================================================
-           1. ESTILOS COMUNS / UTILITÁRIOS (Aplicáveis a layouts gerais)
-           ========================================================================== */
-        
-        /* Espaçamento e Layout */
-        .mt-header { margin-top: 1.5rem; }
-        .mb-header { margin-bottom: 0.5rem; }
-        .mb-desc { margin-bottom: 1rem; }
-        .mb-large { margin-bottom: 1.5rem; }
-        
-        .text-center { text-align: center; }
-        
-        /* Tipografia Auxiliar */
-        .text-desc-light { color: var(--text-secondary); line-height: 1.6; }
-        .text-sm-bold { font-weight: 700; font-size: 1.1rem; }
-        .font-bold { font-weight: 700; }
-        
-        /* Estados de Exibição e Interação */
-        .hidden { display: none; }
-        .opacity-0 { opacity: 0; }
-        .opacity-100 { opacity: 1; }
-        .cursor-pointer { cursor: pointer; }
-        .cursor-not-allowed { cursor: not-allowed; }
-        
-        /* Utilitários de Transição */
-        .transition-opacity { transition: opacity 0.3s; }
-
-        /* Botões e Controles */
-        .btn-disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
-        
-        /* Cores de Texto Adicionais */
-        .text-color-green { color: var(--color-green-dark); }
-        .text-color-red { color: var(--color-red); }
-        .text-color-secondary { color: var(--text-secondary); }
-        .text-color-orange { color: var(--color-orange); }
-        
-    </style>
 </head>
 <body>
 
@@ -140,7 +101,7 @@
             <!-- Controles da Simulação -->
             <div class="sim-controls-wrapper">
                 <button onclick="runVModelSimulation()" id="v-run-btn" class="btn btn-indigo btn-lg">
-                    <i class="ph ph-play-circle" style="font-size: 1.25rem;"></i> Executar Ciclo
+                    <i class="ph ph-play-circle"></i> Executar Ciclo
                 </button>
                 <div id="v-status" class="run-status">Aguardando início...</div>
             </div>
@@ -288,7 +249,7 @@
             btn.disabled = true;
             btn.classList.add('btn-disabled');
             btn.className = "btn btn-indigo btn-lg btn-disabled"; // Resetar e aplicar disabled
-            btn.innerHTML = '<i class="ph ph-play-circle" style="font-size: 1.25rem;"></i> Executando...';
+            btn.innerHTML = '<i class="ph ph-play-circle"></i> Executando...';
             
             // Limpar classes
             if (startStepIndex === 0) {
@@ -361,7 +322,7 @@
             btn.disabled = false;
             btn.classList.remove('btn-disabled');
             btn.classList.add('cursor-pointer');
-            btn.innerHTML = '<i class="ph ph-arrow-counter-clockwise" style="font-size: 1.25rem;"></i> Reiniciar';
+            btn.innerHTML = '<i class="ph ph-arrow-counter-clockwise"></i> Reiniciar';
             btn.onclick = () => runVModelSimulation(0);
         }
 
@@ -389,7 +350,7 @@
                 btn.disabled = false;
                 btn.classList.remove('btn-disabled', 'btn-indigo');
                 btn.classList.add('btn-danger', 'cursor-pointer');
-                btn.innerHTML = '<i class="ph ph-wrench" style="font-size: 1.25rem;"></i> Corrigir e Retestar';
+                btn.innerHTML = '<i class="ph ph-wrench"></i> Corrigir e Retestar';
                 
                 let resumeIndex = 0;
                 if (returnId === 'dev-2') resumeIndex = 1;

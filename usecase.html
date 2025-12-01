@@ -9,352 +9,9 @@
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            /* --- VARIAVEIS GLOBAIS --- */
-            --bg-body: #f8fafc;
-            --bg-white: #ffffff;
-            --bg-sidebar: #0f172a;
-            
-            --text-primary: #1e293b;
-            --text-secondary: #475569;
-            --text-muted: #94a3b8;
-            --text-white: #ffffff;
-            
-            --border-color: #e2e8f0;
-
-            /* Cores */
-            --color-blue: #3b82f6;
-            --color-blue-dark: #2563eb;
-            --color-blue-light: #eff6ff;
-            
-            --color-green: #22c55e;
-            --color-green-dark: #15803d;
-            --color-green-light: #f0fdf4;
-            
-            --color-red: #ef4444;
-            --color-red-light: #fef2f2;
-            
-            --color-orange: #f97316;
-            --color-orange-light: #fff7ed;
-            
-            --color-purple: #a855f7;
-            --color-purple-light: #f3e8ff;
-            --color-purple-dark: #7e22ce;
-            
-            --color-indigo: #6366f1;
-            
-            --radius-md: 0.5rem;
-            --radius-lg: 1rem;
-            
-            /* Sombra */
-            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-body);
-            color: var(--text-primary);
-            height: 100vh;
-            display: flex;
-            overflow: hidden;
-        }
-
-        a { text-decoration: none; color: inherit; }
-
-        /* --- LAYOUT PRINCIPAL --- */
-        aside.sidebar {
-            width: 260px;
-            background-color: var(--bg-sidebar);
-            color: var(--text-white);
-            display: flex;
-            flex-direction: column;
-            flex-shrink: 0;
-            box-shadow: var(--shadow-lg);
-            z-index: 20;
-            transition: width 0.3s;
-        }
-
-        .sidebar-header {
-            padding: 1.5rem;
-            border-bottom: 1px solid #334155;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-        .sidebar-header i { color: var(--color-blue); font-size: 1.875rem; }
-        .sidebar-header h1 { font-size: 1.25rem; font-weight: 700; }
-
-        .sidebar-nav {
-            flex: 1;
-            overflow-y: auto;
-            padding: 1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .nav-category {
-            padding: 0 1rem;
-            margin-top: 1rem;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-        }
-
-        .nav-link {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            padding: 0.75rem 1rem;
-            border-radius: var(--radius-md);
-            color: #cbd5e1;
-            gap: 0.75rem;
-            transition: all 0.2s;
-            font-size: 0.95rem;
-        }
-        .nav-link:hover { background-color: #1e293b; color: white; }
-        
-        .nav-link.active {
-            background-color: #1e293b;
-            color: var(--color-blue);
-            font-weight: 600;
-            border-left: 3px solid var(--color-blue);
-        }
-
-        .sidebar-footer {
-            padding: 1rem;
-            border-top: 1px solid #334155;
-            text-align: center;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-
-        main.content {
-            flex: 1;
-            overflow-y: auto;
-            padding: 2rem;
-            scroll-behavior: smooth;
-        }
-
-        .container { max-width: 1200px; margin: 0 auto; }
-
-        /* --- COMPONENTES --- */
-        .section-header { margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; }
-        .section-title { font-size: 2rem; font-weight: 700; display: flex; align-items: center; gap: 0.75rem; color: var(--text-primary); }
-        .section-desc { color: var(--text-secondary); margin-top: 0.5rem; line-height: 1.6; max-width: 800px; }
-
-        .card {
-            background: var(--bg-white);
-            border-radius: var(--radius-lg);
-            padding: 1.5rem;
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        
-        .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
-        .grid-3 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
-        .grid-4 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-        @media (min-width: 768px) { 
-            .grid-2 { grid-template-columns: 1fr 1fr; } 
-            .grid-3 { grid-template-columns: 1fr 1fr 1fr; } 
-            .grid-4 { grid-template-columns: repeat(4, 1fr); }
-        }
-
-        .btn-next {
-            background-color: var(--color-blue); color: white; padding: 0.75rem 1.5rem;
-            border-radius: 2rem; font-weight: 600; display: inline-flex; align-items: center;
-            gap: 0.5rem; transition: background-color 0.2s; margin-top: 3rem; float: right;
-        }
-        .btn-next:hover { background-color: var(--color-blue-dark); }
-
-        /* --- Estilos Casos de Uso --- */
-        .text-purple { color: var(--color-purple); }
-        .text-blue { color: var(--color-blue); }
-        .text-red { color: var(--color-red); }
-        .text-orange { color: var(--color-orange); }
-        
-        /* Layout Interativo */
-        .uc-layout {
-            display: flex; flex-direction: column; gap: 1.5rem; align-items: center;
-            margin-bottom: 3rem;
-        }
-        /* Breakpoint ajustado para 850px para permitir lado a lado em telas menores */
-        @media(min-width: 850px) {
-            .uc-layout { flex-direction: row; align-items: flex-start; justify-content: center; }
-        }
-
-        /* Área do Diagrama Visual */
-        .uc-visual-box {
-            width: 340px; height: 380px; background: white; border: 2px dashed #94a3b8;
-            border-radius: 0.5rem; position: relative; box-shadow: var(--shadow-lg);
-            flex-shrink: 0; /* Impede que o diagrama encolha demais */
-            max-width: 100%; /* Segurança para mobile */
-            overflow-x: auto; /* Scroll se muito pequeno */
-        }
-
-        /* Linhas SVG no fundo */
-        .uc-connections {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
-        }
-        .uc-conn-line { stroke: var(--text-primary); stroke-width: 1.5; }
-        .uc-dashed-line { stroke: var(--text-secondary); stroke-width: 1.5; stroke-dasharray: 5,5; }
-        
-        /* Labels nas linhas */
-        .conn-label { font-size: 0.7rem; fill: var(--text-secondary); font-family: monospace; background: white; }
-
-        /* Elementos do Diagrama */
-        .uc-system-boundary {
-            position: absolute; top: 5%; right: 5px; width: 160px; height: 90%;
-            border: 2px solid var(--text-primary); border-radius: 4px; pointer-events: auto;
-            cursor: pointer; transition: all 0.2s; z-index: 1; background: rgba(255,255,255,0.3);
-        }
-        .uc-system-label {
-            position: absolute; top: -12px; left: 10px; background: white; padding: 0 5px;
-            font-weight: bold; font-size: 0.8rem; border: 1px solid transparent;
-        }
-        .uc-system-boundary:hover { border-color: var(--color-purple); background: rgba(168, 85, 247, 0.05); }
-
-        /* Atores */
-        .uc-actor {
-            position: absolute; cursor: pointer; text-align: center;
-            transition: transform 0.2s; width: 50px; z-index: 2;
-        }
-        .uc-actor svg { width: 35px; height: 55px; stroke: var(--text-primary); stroke-width: 2; fill: white; }
-        .uc-actor-label { font-size: 0.75rem; font-weight: bold; margin-top: 2px; text-shadow: 0 1px 2px white; }
-        .uc-actor:hover { transform: scale(1.1); }
-        .uc-actor:hover svg { stroke: var(--color-orange); }
-
-        /* Posições dos Atores */
-        .actor-client { left: 10px; top: 20%; }
-        .actor-admin { left: 10px; bottom: 20%; }
-
-        /* Casos de Uso */
-        .uc-usecase {
-            position: absolute; width: 110px; height: 50px; border: 2px solid var(--text-primary);
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-size: 0.7rem; font-weight: bold; cursor: pointer; background: white;
-            transition: all 0.2s; text-align: center; padding: 0.25rem; z-index: 2;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-        .uc-usecase:hover { 
-            border-color: var(--color-green); background: var(--color-green-light); 
-            transform: scale(1.05); box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        /* Posições dos Casos de Uso */
-        .uc-pos-1 { right: 30px; top: 15%; } /* Fazer Pedido */
-        .uc-pos-2 { right: 30px; top: 45%; } /* Login */
-        .uc-pos-3 { right: 30px; bottom: 15%; } /* Gerenciar Estoque */
-
-        /* Painel de Informações */
-        .uc-info-panel {
-            flex: 1; 
-            min-width: 300px; /* Garante tamanho mínimo legível antes de quebrar para coluna */
-            background: var(--bg-sidebar); color: white;
-            padding: 2rem; border-radius: 1rem; text-align: center;
-            display: flex; flex-direction: column; justify-content: center; min-height: 400px;
-            box-shadow: var(--shadow-lg);
-        }
-        .uc-icon-main { font-size: 4rem; margin-bottom: 1rem; color: var(--color-purple); }
-        .uc-info-title { font-weight: 700; font-size: 1.5rem; margin-bottom: 1rem; }
-        .uc-info-desc { font-size: 1rem; color: #cbd5e1; line-height: 1.6; }
-
-        /* Cards de Relacionamento */
-        .rel-card {
-            border-top: 4px solid; padding: 1.25rem; background: white;
-            border-radius: 0.5rem; box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.3s;
-        }
-        .rel-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
-        
-        .rel-icon { font-size: 2rem; margin-bottom: 0.5rem; }
-        .rel-title { font-weight: 700; margin-bottom: 0.5rem; font-size: 1rem; }
-        .rel-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4; }
-
-        /* Painel de Exemplo */
-        .ex-panel {
-            background: #1e293b; color: white; padding: 1.5rem; border-radius: 1rem;
-            margin-bottom: 3rem; animation: fadeIn 0.5s ease-out; display: none;
-        }
-        .ex-panel.visible { display: block; }
-        
-        .ex-visual {
-            display: flex; align-items: center; justify-content: center; gap: 8rem;
-            background: #334155; padding: 2rem; border-radius: 0.5rem; margin-top: 1rem;
-            position: relative;
-        }
-        
-        .ex-uc-circle {
-            width: 100px; height: 60px; border: 2px solid #e2e8f0; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; font-size: 0.8rem;
-            text-align: center; background: #0f172a; z-index: 2; padding: 0.25rem;
-        }
-        
-        .ex-line-container {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;
-        }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* Mobile */
-        @media (max-width: 768px) {
-            aside.sidebar { width: 60px; }
-            .sidebar-header h1, .nav-link span, .nav-category, .sidebar-footer { display: none; }
-            .sidebar-header { justify-content: center; padding: 1rem; }
-            .nav-link { justify-content: center; padding: 1rem; }
-            main.content { padding: 1rem; }
-            .uc-visual-box { width: 100%; max-width: 350px; overflow-x: auto; }
-        }
-    </style>
-<!-- Code injected by Five-server -->
-  <script async="" data-id="five-server" data-file="c:\Users\minor\Documents\workspace\engenharia-de-software.github.io\index.html" type="application/javascript" src="/fiveserver.js"></script>
-  <style>      
-      /* Injected by five-server */
-      /*[data-highlight="true"] {
-        border: 1px rgb(90,170,255) solid !important;
-        background-color: rgba(155,215,255,0.5);
-        animation: fadeOutHighlight 1s forwards 0.5s;
-      }
-      img[data-highlight="true"] {
-        filter: sepia(100%) hue-rotate(180deg) saturate(200%);
-        animation: fadeOutHighlightIMG 0.5s forwards 0.5s;
-      }*/
-      @keyframes fadeOutHighlight {
-        from {background-color: rgba(155,215,255,0.5);}
-        to {background-color: rgba(155,215,255,0);}
-      }      
-      @keyframes fadeOutHighlightIMG {
-        0% {filter: sepia(100%) hue-rotate(180deg) saturate(200%);}
-        33% {filter: sepia(66%) hue-rotate(180deg) saturate(100%);}
-        50% {filter: sepia(50%) hue-rotate(90deg) saturate(50%);}
-        66% {filter: sepia(33%) hue-rotate(0deg) saturate(100%);}
-        100% {filter: sepia(0%) hue-rotate(0deg) saturate(100%);}
-      }
-      @keyframes fiveserverInfoPopup {
-        0%   {top:-40px;}
-        15%  {top:4px;}
-        85%  {top:4px;}
-        100% {top:-40px;}
-      }
-      /*smaller*/
-      @media (max-width: 640px) {
-        #fiveserver-info-wrapper {
-          max-width: 98%;
-        }
-        #fiveserver-info {
-          border-radius: 0px;
-        }      
-      }
-
-      </style></head>
+    <link rel="stylesheet" href="resources/css/style.css">
+    <link rel="stylesheet" href="resources/css/usecase.css">
+</head>
 <body>
 
     <!-- Sidebar de Navegação -->
@@ -418,16 +75,16 @@
                     <span class="text-purple">Diagrama de Casos de Uso</span>
                     <i class="ph ph-users-three text-purple"></i>
                 </h2>
-                <div class="card" style="margin-top: 1.5rem;">
-                    <h3 style="font-weight: 700; margin-bottom: 0.5rem;">O que é?</h3>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                <div class="card section-explanation">
+                    <h3>O que é?</h3>
+                    <p>
                         O <strong>Diagrama de Casos de Uso</strong> descreve a funcionalidade do sistema do ponto de vista do usuário. Ele mostra <strong>quem</strong> interage com o sistema (Atores) e <strong>o que</strong> eles podem fazer (Casos de Uso), sem entrar em detalhes técnicos de implementação.
                     </p>
                 </div>
             </header>
 
             <!-- Anatomia Interativa -->
-            <h4 style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem;">Anatomia (Clique nos Elementos)</h4>
+            <h4 class="section-subtitle">Anatomia (Clique nos Elementos)</h4>
             
             <div class="uc-layout">
                 
@@ -494,7 +151,7 @@
 
                 <!-- Painel de Informação -->
                 <div class="uc-info-panel">
-                    <i id="uc-icon" class="ph ph-oval uc-icon-main" style="transform: scale(1); color: var(--color-green);"></i>
+                    <i id="uc-icon" class="ph ph-oval uc-icon-main"></i>
                     <h4 id="uc-title" class="uc-info-title">Caso de Uso</h4>
                     <p id="uc-desc" class="uc-info-desc">Uma elipse que representa uma funcionalidade do sistema. Ex: 'Fazer Pedido' é uma meta do Cliente. 'Login' é uma funcionalidade comum a vários atores.</p>
                 </div>
@@ -502,26 +159,26 @@
             </div>
 
             <!-- Relacionamentos Especiais -->
-            <h4 style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem;">Relacionamentos (Clique para Exemplo)</h4>
+            <h4 class="section-subtitle">Relacionamentos (Clique para Exemplo)</h4>
             
-            <div class="grid-3" style="margin-bottom: 2rem;">
+            <div class="grid-3" >
                 
                 <!-- Include -->
-                <div id="rel-include" class="card rel-card" onclick="showExample('include')" style="border-color: var(--color-blue);">
+                <div id="rel-include" class="card rel-card" onclick="showExample('include')">
                     <div class="rel-icon text-blue"><i class="ph ph-arrows-in-line-horizontal"></i></div>
                     <h4 class="rel-title">&lt;&lt;include&gt;&gt;</h4>
                     <p class="rel-desc">Obrigatório. O caso de uso base SEMPRE executa o incluído.</p>
                 </div>
 
                 <!-- Extend -->
-                <div id="rel-extend" class="card rel-card" onclick="showExample('extend')" style="border-color: var(--color-orange);">
+                <div id="rel-extend" class="card rel-card" onclick="showExample('extend')">
                     <div class="rel-icon text-orange"><i class="ph ph-arrows-out-line-horizontal"></i></div>
                     <h4 class="rel-title">&lt;&lt;extend&gt;&gt;</h4>
                     <p class="rel-desc">Opcional. O caso de uso estendido SÓ é executado sob condições.</p>
                 </div>
 
-                <!-- Herança (Novo) -->
-                <div id="rel-inheritance" class="card rel-card" onclick="showExample('inheritance')" style="border-color: var(--color-purple);">
+                <!-- Herança -->
+                <div id="rel-inheritance" class="card rel-card" onclick="showExample('inheritance')">
                     <div class="rel-icon text-purple"><i class="ph ph-tree-structure"></i></div>
                     <h4 class="rel-title">Herança</h4>
                     <p class="rel-desc">Especialização. O filho herda e especializa o comportamento do pai.</p>
@@ -531,11 +188,11 @@
 
             <!-- Painel de Exemplo (Oculto inicialmente) -->
             <div id="ex-panel" class="ex-panel">
-                <div style="border-bottom: 1px solid #334155; padding-bottom: 1rem; margin-bottom: 1rem;">
-                    <h4 id="ex-title" class="uc-info-title" style="margin: 0; font-size: 1.25rem;">Exemplo</h4>
+                <div class="ex-panel-header">
+                    <h4 id="ex-title" class="uc-info-title">Exemplo</h4>
                 </div>
                 
-                <p id="ex-desc" style="color: #cbd5e1; margin-bottom: 1rem;">Descrição...</p>
+                <p id="ex-desc">Descrição...</p>
 
                 <div class="ex-visual">
                     <!-- SVG para setas -->
